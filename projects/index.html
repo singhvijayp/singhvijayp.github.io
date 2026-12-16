@@ -2,77 +2,123 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects • Vijay Pratap Singh</title>
-  <link rel="icon" href="/assets/favicon.jpg" type="image/svg+xml" />
-  <link rel="stylesheet" href="/css/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Vijay Pratap Singh</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
 <body>
-  <button class="mode-toggle" id="modeToggle" aria-label="Toggle color mode">
-    light mode
-  </button>
 
-  <main class="page">
-    <a href="/" class="back-link">Back</a>
-
-    <h1 class="page-title">Projects</h1>
-    <p class="page-description">
-      A collection of projects demonstrating practical problem-solving,
-      technical learning and real-world application of core computing concepts.
-    </p>
-
-    <span class="section-label">Highlights</span>
-
-    <div class="project-card">
-      <div class="project-image" style="background-image: url('/assets/images/project-1.png')" role="img"
-        aria-label="ApexGrid project preview"></div>
-      <div class="project-content">
-        <h2 class="project-content-title">ApexGrid - Motorsports Management System</h2>
-        <p class="project-content-text">
-          A full-stack web application designed to manage cars, teams, drivers
-          and performance statistics featuring authentication, dashboards and structured data management.
-        </p>
-        <div class="project-stack">
-          <p class="project-stack-label">Tech stack</p>
-          <ul class="stack-pills">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>PHP</li>
-            <li>MySQL</li>
-            <li>JavaScript</li>
-          </ul>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/singhvijayp/ApexGrid" target="_blank" rel="noreferrer">Repository</a>
-        </div>
-      </div>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="../index.html" class="back-link">← back</a>
+        <div class="theme-icon"><i class="fas fa-moon"></i></div>
     </div>
-    <div class="project-card">
-      <div class="project-image" style="background-image: url('/assets/images/project-2.png')" role="img"
-        aria-label="RapidFetch project preview"></div>
-      <div class="project-content">
-        <h2 class="project-content-title">RapidFetch - Fast CLI Downloads</h2>
-        <p class="project-content-text">
-          Lightweight CLI tool for fast file downloads with resumable downloads and speed limits.
-          Powered by curl. Easy and efficient.
-        </p>
-        <div class="project-stack">
-          <p class="project-stack-label">Tech stack</p>
-          <ul class="stack-pills">
-            <li>Curl</li>
-            <li>Bash</li>
-          </ul>
-        </div>
-        <div class="project-links">
-          <a href="https://github.com/singhvijayp/rapidfetch" target="_blank" rel="noreferrer">Repository</a>
-        </div>
-      </div>
-    </div>
-  </main>
 
-  <script src="/js/script.js"></script>
+    <!-- PROJECTS WRAPPER -->
+    <div class="projects-wrapper">
+
+        <!-- TITLE -->
+        <div class="projects-heading">
+            <h1>projects</h1>
+            <p>things i built, experimented with, or learned from</p>
+        </div>
+
+        <!-- PROJECT 1 -->
+        <div class="project-card">
+
+            <div class="project-top">
+
+                <div class="project-title">
+                    FilmArchive
+                </div>
+
+                <div class="project-links">
+                    <a href="https://github.com/singhvijayp/FilmArchive">github</a>
+                </div>
+
+            </div>
+
+            <div class="project-grid">
+
+                <div class="project-question">
+                    <span>what is this?</span>
+                    <p>
+                        a personal movie manager for organizing my film collection.
+                    </p>
+                </div>
+
+                <div class="project-question">
+                    <span>why?</span>
+                    <p>
+                        i wanted a dedicated place to manage my personal collection of movies.
+                    </p>
+                </div>
+
+                <div class="project-question">
+                    <span>how?</span>
+                    <p>
+                        built with VB.NET.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PROJECT 2 -->
+        <div class="project-card">
+
+            <div class="project-top">
+
+                <div class="project-title">
+                    ApexGrid
+                </div>
+
+                <div class="project-links">
+                    <a href="https://github.com/singhvijayp/ApexGrid">github</a>
+                </div>
+
+            </div>
+
+            <div class="project-grid">
+
+                <div class="project-question">
+                    <span>what is this?</span>
+                    <p>
+                        a motorsports management system for organizing teams, cars, drivers and their stats.
+                    </p>
+                </div>
+
+                <div class="project-question">
+                    <span>why?</span>
+                    <p>
+                        i wanted a practical way to bring core motorsports data into one place.
+                    </p>
+                </div>
+
+                <div class="project-question">
+                    <span>how?</span>
+                    <p>
+                        built with PHP, MySQL and plain CSS, with authentication, a dashboard and modules for teams,
+                        cars, drivers and stats.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="quick-nav">
+        <a href="../about/index.html">about</a>
+        <a href="../experience/index.html">experience</a>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+
 </body>
 
 </html>

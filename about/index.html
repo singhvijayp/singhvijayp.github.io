@@ -1,64 +1,196 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="About Vijay Pratap Singh — security researcher, programmer, and student."
-    />
-    <title>About • Vijay Pratap Singh</title>
-    <link rel="icon" href="/assets/favicon.jpg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/css/style.css" />
-  </head>
-  <body>
-    <button class="mode-toggle" id="modeToggle" aria-label="Toggle color mode">
-      light mode
-    </button>
 
-    <main class="page">
-      <a href="/" class="back-link">Back</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Vijay Pratap Singh</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
 
-      <h1 class="page-title">About</h1>
-      <p class="page-description">
-        Hi — I'm <strong>Vijay Pratap Singh</strong>. I operate at the messy intersection where code meets
-        paranoia (the healthy kind): threat modelling web apps, poking endpoints until they confess and chasing
-        the next level up in Capture The Flag or a bug bounty hallway.
-      </p>
+<body>
+    <div class="top-bar">
+        <a href="../index.html" class="back-link">← back</a>
 
-      <span class="section-label">Today</span>
-      <p class="page-description">
-        I am sharpening my craft as a <strong>security researcher</strong>: manual testing, scripted checks
-        and learning from tooling that mirrors how real engagements run. On the laptop next to that homework,
-        I push <strong>BCA coursework</strong> at SEMCOM (CVM University, Anand)—databases, OOP logic, networking
-        theory and deliberately wire those fundamentals back into offence and defence thinking.
-      </p>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
 
-      <span class="section-label">How I grew into this</span>
-      <p class="page-description">
-        Earlier years in Vapi added discipline from science streams with Biology and Computer Science—not the
-        most common pairing, yet it sharpened curiosity about systems inside and outside the silicon. Structured
-        rooms on platforms like TryHackMe, community CTF chatter, lonely nights against broken PHP apps, early
-        web pet projects—all of that compounded into confidence with Linux terminals, protocols, HTTP oddities
-        and humility about how much remains unknown.
-      </p>
+    <main class="about-page">
+        <figure class="photo-card" tabindex="0">
+            <img src="../assets/images/usual.jpg" alt="Me in casual clothes">
+            <figcaption class="photo-caption">me, usually</figcaption>
+        </figure>
 
-      <span class="section-label">What I gravitate toward</span>
-      <p class="page-description">
-        <strong>Vulnerability discovery & mitigation</strong> for web-facing systems, reproducible exploits,
-        clear write-ups instead of folklore, small tools that save minutes off repetitious work,
-        mentoring-style notes for anyone still climbing the beginner wall. Languages and stacks shift; the reflex
-        to verify claims and cite evidence sticks.
-      </p>
+        <section class="about-intro" aria-labelledby="about-name">
+            <h1 id="about-name">Vijay Pratap Singh</h1>
+            <p class="about-handle">singhvijayp on most of the internet</p>
+        </section>
 
-      <span class="section-label">When the screens dim</span>
-      <p class="page-description">
-        I decompress with music-heavy walks, tinkering playlists, scribbling roadmap ideas across Notion remnants
-        and occasionally reminding friends that patching is affection. If anything here resonates, the
-        <a href="/contact/">contact page</a> points to sane ways to reach me—no interrogation chambers, merely email and links.
-      </p>
+        <div class="about-wrapper">
+            <div class="about-left">
+                <div class="about-text">
+                    <p>
+                        hi, i'm a security researcher and programmer interested in how systems work, how they fail,
+                        and how to secure them better.
+                    </p>
+
+                    <p>
+                        most of my time goes into learning web security, exploring bug bounty hunting and building
+                        small projects that help me understand technology more deeply.
+                    </p>
+
+                    <p>
+                        when i'm away from a screen, you'll usually find me reading, wandering around the city,
+                        watching movies, playing video games or looking for the perfect spot for my favourite food.
+                    </p>
+
+                    <p>
+                        outside of work, i take <a href="../gallery/index.html">photos</a>, read
+                        <a href="../philosophy/index.html">philosophy</a>, build things
+                        <a href="../playground/index.html">for fun</a> and love getting out on the road—whether on
+                        <span class="about-note-anchor">
+                            my bike or in a car
+                            <span class="about-note">
+                                <svg viewBox="0 0 64 52" aria-hidden="true" focusable="false">
+                                    <path d="M58 47 C45 43 31 36 22 25 C15 17 10 11 8 5" />
+                                    <path d="M19 11 L8 5 L13 20" />
+                                </svg>
+                                <span>the long way home</span>
+                            </span>
+                        </span>.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="about-panels">
+            <section class="about-section">
+                <div class="section-heading">notes:</div>
+
+                <div class="notes-text">
+                    <p>
+                        i do not embed contact forms because they rot quietly once spam arrives.
+                        the links below are preferred instead — each opens externally where sensible.
+                    </p>
+
+                    <p>
+                        for anything sensitive like disclosure timelines, mentorship questions or collaborations,
+                        email remains the authoritative channel.
+                        just keep subject lines descriptive so messages survive triage.
+                    </p>
+
+                    <div class="contact-block">
+                        <div class="contact-title">email</div>
+
+                        <a href="mailto:singhvijayp1010@gmail.com" class="mail-link">
+                            singhvijayp1010@gmail.com
+                        </a>
+
+                        <p class="contact-note">
+                            expect thoughtful responses, not instantaneous ones.
+                            replies usually happen between lab sessions and classes.
+                        </p>
+                    </div>
+
+                    <div class="contact-block">
+                        <div class="contact-title">what to send</div>
+
+                        <p class="contact-note">
+                            ethical collaborations, mentorship asks with context,
+                            typo reports, portfolio feedback or responsibly disclosed issues are always welcome.
+                        </p>
+
+                        <p class="contact-note">
+                            requests to “just test my site quick” without scope or permission
+                            will politely bounce — security work deserves clarity, not improvised chaos.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="find-wrapper">
+                <div class="section-heading">find me:</div>
+
+                <div class="find-grid">
+                    <div class="find-item">
+                        <div class="find-label">[code]</div>
+                        <div class="find-content">
+                            <div class="find-top">
+                                <i class="fab fa-github"></i>
+                                <span>GitHub</span>
+                            </div>
+                            <div class="find-bottom">
+                                <a href="https://github.com/singhvijayp" target="_blank" rel="noopener noreferrer">@singhvijayp</a> — mostly open source projects, forks &amp; tooling experiments
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="find-item">
+                        <div class="find-label">[writing]</div>
+                        <div class="find-content">
+                            <div class="find-top">
+                                <i class="fab fa-medium"></i>
+                                <span>Medium</span>
+                            </div>
+                            <div class="find-bottom">
+                                <a href="https://singhvijayp.medium.com" target="_blank" rel="noopener noreferrer">@singhvijayp</a> — mirrors longer narratives; on-site blogs live under Blogs
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="find-item">
+                        <div class="find-label">[social]</div>
+                        <div class="find-content">
+                            <div class="find-top">
+                                <i class="fab fa-twitter"></i>
+                                <span>Twitter/X</span>
+                            </div>
+                            <div class="find-bottom">
+                                <a href="https://x.com/singhv1jay" target="_blank" rel="noopener noreferrer">@singhv1jay</a> — shitposting and occasional tech thoughts
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="find-item">
+                        <div class="find-label empty"></div>
+                        <div class="find-content">
+                            <div class="find-top">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                            </div>
+                            <div class="find-bottom">
+                                <a href="https://instagram.com/singhv1jay" target="_blank" rel="noopener noreferrer">@singhv1jay</a> — mostly coffee and architecture
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="find-item">
+                        <div class="find-label">[prof]</div>
+                        <div class="find-content">
+                            <div class="find-top">
+                                <i class="fab fa-linkedin"></i>
+                                <span>LinkedIn</span>
+                            </div>
+                            <div class="find-bottom">
+                                <a href="https://linkedin.com/in/singhvijayp" target="_blank" rel="noopener noreferrer">in/singhvijayp</a> — for recruiters
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+        <div class="quick-nav">
+            <a href="../education/index.html">education</a>
+            <a href="../experience/index.html">experience</a>
+        </div>
     </main>
 
-    <script src="/js/script.js"></script>
-  </body>
+    <script src="../assets/js/script.js"></script>
+</body>
+
 </html>

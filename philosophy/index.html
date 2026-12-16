@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philosophy | Vijay Pratap Singh</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- TOP -->
+    <div class="top-bar">
+        <a href="../index.html" class="back-link">← back</a>
+
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="philosophy-heading">
+        <h1>philosophy</h1>
+        <p>small thoughts on building, learning, and life.</p>
+    </header>
+
+    <!-- TOPICS -->
+    <div class="philosophy-layout">
+
+        <nav class="philosophy-sidebar" aria-label="Philosophy topics">
+            <div class="philosophy-sidebar-heading">
+                <span>the notes</span>
+                <span>01 - 05</span>
+            </div>
+
+            <button class="philosophy-link active" type="button" aria-pressed="true" data-number="01"
+                data-title="building"
+                data-text="good software should feel invisible. the interface disappears and only intent remains.">
+                <span class="philosophy-topic-number">01</span>
+                <span>building</span>
+                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
+            </button>
+
+            <button class="philosophy-link" type="button" aria-pressed="false" data-number="02" data-title="learning"
+                data-text="depth matters more than speed. understanding something slowly is still understanding.">
+                <span class="philosophy-topic-number">02</span>
+                <span>learning</span>
+                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
+            </button>
+
+            <button class="philosophy-link" type="button" aria-pressed="false" data-number="03" data-title="internet"
+                data-text="the internet rewards noise but meaningful work usually happens quietly.">
+                <span class="philosophy-topic-number">03</span>
+                <span>internet</span>
+                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
+            </button>
+
+            <button class="philosophy-link" type="button" aria-pressed="false" data-number="04" data-title="life"
+                data-text="most people need less information and more uninterrupted time.">
+                <span class="philosophy-topic-number">04</span>
+                <span>life</span>
+                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
+            </button>
+
+            <button class="philosophy-link" type="button" aria-pressed="false" data-number="05" data-title="design"
+                data-text="simplicity is difficult because clarity requires thought.">
+                <span class="philosophy-topic-number">05</span>
+                <span>design</span>
+                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
+            </button>
+        </nav>
+
+        <article class="philosophy-content" aria-live="polite">
+            <div class="philosophy-card-meta">
+                <span>current thought</span>
+                <span id="philosophyNumber">01 / 05</span>
+            </div>
+
+            <h2 id="philosophyTitle">building</h2>
+            <p class="philosophy-text" id="philosophyText">
+                good software should feel invisible. the interface disappears and only intent remains.
+            </p>
+
+            <div class="philosophy-card-footer">
+                <span class="philosophy-card-mark" aria-hidden="true"></span>
+                <span>ideas change as i do</span>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="quick-nav">
+        <a href="../about/index.html">about</a>
+        <a href="../projects/index.html">projects</a>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+
+    <script>
+
+        const philosophyLinks = [...document.querySelectorAll('.philosophy-link')];
+        const philosophyTitle = document.getElementById('philosophyTitle');
+        const philosophyText = document.getElementById('philosophyText');
+        const philosophyNumber = document.getElementById('philosophyNumber');
+        let philosophyTransition;
+
+        philosophyLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (link.classList.contains('active')) return;
+
+                philosophyLinks.forEach(topic => {
+                    topic.classList.remove('active');
+                    topic.setAttribute('aria-pressed', 'false');
+                });
+
+                link.classList.add('active');
+                link.setAttribute('aria-pressed', 'true');
+                philosophyText.classList.add('is-changing');
+                clearTimeout(philosophyTransition);
+
+                philosophyTransition = setTimeout(() => {
+                    philosophyTitle.textContent = link.dataset.title;
+                    philosophyText.textContent = link.dataset.text;
+                    philosophyNumber.textContent = `${link.dataset.number} / ${String(philosophyLinks.length).padStart(2, '0')}`;
+                    philosophyText.classList.remove('is-changing');
+                }, 150);
+            });
+        });
+
+    </script>
+
+</body>
+
+</html>
