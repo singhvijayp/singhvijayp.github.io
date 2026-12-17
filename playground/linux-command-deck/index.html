@@ -1,71 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Linux Command Deck | Build Idea</title>
-    <link rel="stylesheet" href="../../assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A small practice deck for learning Linux commands, permissions, processes, and the ideas behind them.">
+  <title>linux command deck</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
 </head>
-
 <body>
+<div class="top-bar">
+  <a href="/playground/" class="back-link">← back</a>
+  <div class="theme-icon">
+    <i class="fas fa-moon"></i>
+  </div>
+</div>
+<main class="deck">
+  <h1>linux command deck</h1>
+  <p class="sub">a small practice deck for learning Linux commands, permissions, processes, and the ideas behind them.</p>
 
-    <div class="top-bar">
-        <a href="/" class="back-link">← back</a>
-        <div class="theme-icon">
-            <i class="fas fa-moon"></i>
-        </div>
-    </div>
+  <div class="controls" id="controls"></div>
+  <div id="stage" aria-live="off"></div>
 
-    <article class="post-wrapper">
-        <div class="post-meta">
-            <span>build idea</span>
-            <span>not built</span>
-        </div>
-
-        <h1 class="post-title">linux command deck</h1>
-
-        <p class="post-intro">
-            a small practice deck for learning Linux commands, permissions,
-            processes, and the ideas behind them.
-        </p>
-
-        <div class="post-content">
-            <p>
-                instead of running commands, the deck would show a question,
-                offer a few choices, and explain the answer using safe sample
-                output. that keeps the focus on understanding rather than
-                memorizing.
-            </p>
-
-            <p><strong>first version:</strong></p>
-            <ul>
-                <li>start with a short set of beginner topics</li>
-                <li>add a quiz mode with instant explanations</li>
-                <li>track which cards need another review</li>
-            </ul>
-
-            <p>
-                start with a JavaScript list of questions and answers, then add
-                keyboard-friendly cards and a simple progress counter.
-            </p>
-        </div>
-
-        <div class="post-footer">
-            <div class="post-tags">
-                <span>#idea</span>
-                <span>#linux</span>
-                <span>#learning</span>
-            </div>
-        </div>
-    </article>
-
-    <div class="quick-nav post-links">
-        <a href="/">all ideas</a>
-    </div>
-
-    <script src="../../assets/js/script.js"></script>
-
+  <p class="hint">keys: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>enter</kbd> or <kbd>→</kbd> next · <kbd>f</kbd> flag for review</p>
+  <noscript>this deck needs JavaScript to run.</noscript>
+</main>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/ideas.js"></script>
 </body>
-
 </html>
