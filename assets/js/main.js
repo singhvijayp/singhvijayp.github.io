@@ -31,12 +31,12 @@ if (photoCard) {
     const photo = photoCard.querySelector('img');
     const photos = [
         {
-            src: '../assets/images/usual.jpg',
+            src: '../assets/images/me/usual.jpg',
             alt: 'Me in casual clothes',
             caption: 'me, usually'
         },
         {
-            src: '../assets/images/traditionals.jpg',
+            src: '../assets/images/me/traditionals.jpg',
             alt: 'Me wearing traditional clothes',
             caption: 'me but in traditionals'
         }
