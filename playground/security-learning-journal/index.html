@@ -2,71 +2,83 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Security Learning Journal | Build Idea</title>
-    <link rel="stylesheet" href="/assets/css/main.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description"
+    content="A private, searchable notebook for security concepts, questions, and lessons from legal practice labs.">
+  <title>security learning journal</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
 </head>
 
-<body>
-
-    <div class="top-bar">
-        <a href="/playground/" class="back-link">← back
-        </a>
-        <div class="theme-icon">
-            <i class="fas fa-moon"></i>
-        </div>
+<body class="security-journal-page">
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <div class="theme-icon">
+      <i class="fas fa-moon"></i>
     </div>
+  </div>
+  <main class="security-journal-main">
+    <h1>security learning journal</h1>
+    <p class="sub">a private, searchable notebook for security concepts, questions, and lessons from legal practice
+      labs.</p>
 
-    <article class="post-wrapper">
-        <div class="post-meta">
-            <span>build idea</span>
-            <span>not built</span>
+    <p class="goal">the goal is to make learning easier to revisit. each note captures what a concept means, where it
+      was practised, and what to explore next.</p>
+    <p class="warn">keep entries focused on authorized labs and systems you have permission to test.</p>
+
+    <section class="card" aria-labelledby="new-h">
+      <h2 id="new-h">new note</h2>
+      <form class="note-form" id="note-form" autocomplete="off">
+        <div class="row">
+          <label for="note-topic">topic
+            <input id="note-topic" list="topic-list" maxlength="40" placeholder="e.g. sql injection" required>
+            <datalist id="topic-list"></datalist>
+          </label>
+          <label for="note-lab">source lab
+            <input id="note-lab" maxlength="80" placeholder="e.g. practice lab name" required>
+          </label>
         </div>
+        <label for="note-summary">short summary
+          <textarea id="note-summary" maxlength="600"
+            placeholder="what it means, what was confusing, what to explore next" required></textarea>
+        </label>
+        <button class="btn" type="submit">save note</button>
+      </form>
+    </section>
 
-        <h1 class="post-title idea-title">security learning journal</h1>
+    <section class="stack" aria-labelledby="notes-h">
+      <h2 id="notes-h">notes</h2>
+      <div class="bar">
+        <input id="search" type="search" placeholder="search notes" aria-label="search notes">
+        <div class="chips" id="chips" role="group" aria-label="filter by topic"></div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="notes" id="notes"></ul>
+    </section>
 
-        <p class="post-intro">
-            a private, searchable notebook for security concepts, questions,
-            and lessons from legal practice labs.
-        </p>
+    <section class="stack" aria-labelledby="q-h">
+      <h2 id="q-h">questions to come back to</h2>
+      <form class="qform" id="q-form" autocomplete="off">
+        <input id="q-input" maxlength="160" placeholder="add a question" aria-label="add a question" required>
+        <button class="btn" type="submit">add</button>
+      </form>
+      <ul class="qs" id="qs"></ul>
+    </section>
 
-        <div class="post-content">
-            <p>
-                the goal is to make learning easier to revisit. each note could
-                capture what a concept means, where it was practised, what was
-                confusing, and what to explore next.
-            </p>
-
-            <p><strong>first version:</strong></p>
-            <ul>
-                <li>save a note with a topic, short summary, and source lab</li>
-                <li>search notes or filter them by topic</li>
-                <li>keep a small list of questions to come back to</li>
-            </ul>
-
-            <p>
-                start with HTML, CSS, JavaScript, and localStorage so the notes
-                stay in the browser. keep entries focused on authorized labs
-                and systems you have permission to test.
-            </p>
-        </div>
-
-        <div class="post-footer">
-            <div class="post-tags">
-                <span>#idea</span>
-                <span>#security</span>
-                <span>#learning</span>
-            </div>
-        </div>
-    </article>
-
-    <div class="quick-nav post-links">
-        <a href="/playground/">all ideas</a>
-    </div>
-
-    <script src="/assets/js/main.js"></script>
-
+    <footer class="sj-foot">
+      <span class="hint">notes stay in this browser on this device. clearing site data removes them.</span>
+      <span class="sj-actions">
+        <button class="btn ghost" id="copy" type="button">copy all as text</button>
+        <span id="copied" aria-live="polite"></span>
+      </span>
+    </footer>
+    <noscript>this journal needs JavaScript to save and search notes.</noscript>
+  </main>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/ideas.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocols Explained</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <!-- TOP -->
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">
+            ← back
+        </a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <!-- ARTICLE -->
+    <article class="post-wrapper">
+        <!-- META -->
+        <div class="post-meta">
+            <span>december 2026</span>
+            <span>5 min read</span>
+        </div>
+
+        <!-- TITLE -->
+        <h1 class="post-title">
+            protocols explained
+        </h1>
+
+        <!-- INTRO -->
+        <p class="post-intro">
+            if networks are the roads, protocols are the rules of the road. they
+            define how devices start a conversation, format messages, check for
+            errors, and decide whether the traffic stays private.
+        </p>
+
+        <!-- CONTENT -->
+        <div class="post-content">
+            <p>
+                a protocol is simply an agreed-upon way for two systems to
+                communicate. instead of cramming every job into one giant
+                standard, the internet layers smaller protocols on top of each
+                other. one layer handles addressing, another handles delivery,
+                and another defines what the actual message means—such as a web
+                page or an email.
+            </p>
+            <p>
+                at the transport layer, most traffic uses either TCP or UDP. TCP
+                is careful and reliable: before sending real data, both sides
+                perform a three-way handshake (SYN, SYN-ACK, ACK) to agree on
+                the connection. if a packet goes missing or arrives out of
+                order, TCP asks for it again and puts everything back together.
+                that makes it ideal for web pages, file transfers, and remote
+                logins.
+            </p>
+            <p>
+                UDP takes the opposite approach. it sends packets without
+                setting up a connection or waiting for confirmation. because it
+                has less overhead, UDP is faster—which is why video calls,
+                online games, and standard DNS queries rely on it when speed
+                matters more than retransmitting every dropped packet.
+            </p>
+            <blockquote>
+                every protocol trades something off—usually speed, reliability,
+                or security.
+            </blockquote>
+            <p>
+                above TCP and UDP sit the application protocols you encounter
+                every day. knowing what each one does—and its default port—helps
+                you quickly read logs, firewall rules, and traffic captures:
+            </p>
+            <ul>
+                <li>DNS (port 53) translates domain names into IP addresses so devices know where to connect</li>
+                <li>HTTP and HTTPS (ports 80 and 443) carry web pages and APIs between browsers and servers</li>
+                <li>SSH (port 22) provides an encrypted command-line connection to remote machines</li>
+                <li>SMTP, IMAP, and POP3 handle sending and retrieving email across mail servers and clients</li>
+                <li>FTP and SFTP transfer files, though SFTP secures the session inside SSH</li>
+                <li>ARP and ICMP work lower down: ARP maps IP addresses to local MAC addresses, while ICMP powers diagnostics like ping</li>
+            </ul>
+            <p>
+                from a security perspective, one of the most important
+                differences between protocols is whether they send data in
+                plaintext or encrypt it. older protocols like HTTP, FTP, and
+                Telnet transmit usernames, passwords, and messages in a form
+                anyone on the path can read or alter.
+            </p>
+            <p>
+                modern equivalents wrap that conversation in encryption. HTTPS
+                runs HTTP over TLS, which verifies the server's identity with a
+                certificate and encrypts the traffic so eavesdroppers cannot
+                read or quietly tamper with it. SSH does a similar job for
+                remote administration, replacing unencrypted Telnet.
+            </p>
+            <p>
+                a simple way to build intuition is to open your browser's
+                developer tools, visit a page, and inspect the Network tab. you
+                can watch individual HTTP requests, headers, and status codes
+                move back and forth in real time. if any of the addressing or
+                port terms feel fuzzy, revisit
+                <a href="/blog/networking-basics/">networking basics</a>
+                and pair the two guides together.
+            </p>
+        </div>
+
+        <!-- FOOT -->
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#protocols</span>
+                <span>#networking</span>
+                <span>#cybersecurity</span>
+                <span>#learning</span>
+            </div>
+        </div>
+    </article>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-nav post-links">
+        <a href="/blog/">
+            all posts
+        </a>
+        <a href="/projects/">
+            projects
+        </a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

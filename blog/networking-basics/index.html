@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking Basics</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <!-- TOP -->
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">
+            ← back
+        </a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <!-- ARTICLE -->
+    <article class="post-wrapper">
+        <!-- META -->
+        <div class="post-meta">
+            <span>december 2026</span>
+            <span>5 min read</span>
+        </div>
+
+        <!-- TITLE -->
+        <h1 class="post-title">
+            networking basics
+        </h1>
+
+        <!-- INTRO -->
+        <p class="post-intro">
+            every website you open, message you send, and security issue you
+            investigate happens over a network. understanding how devices find
+            each other and move data is one of the highest-value foundations in
+            cybersecurity.
+        </p>
+
+        <!-- CONTENT -->
+        <div class="post-content">
+            <p>
+                at its simplest, a network is two or more devices connected so
+                they can share data. your home Wi-Fi linking a phone, a laptop,
+                and a router is a local area network (LAN). when your router
+                connects that home network to the wider internet through your
+                service provider, you are reaching across a wide area network
+                (WAN).
+            </p>
+            <p>
+                to send data to the right place, devices rely on two kinds of
+                addresses. a MAC address is a hardware identifier used to reach
+                devices sitting on the same local network. an IP address is a
+                logical address that lets traffic travel across different
+                networks. inside your home you usually have a private IP (such
+                as 192.168.1.10), while your router shares one public IP with
+                the outside world using a translation step called NAT.
+            </p>
+            <p>
+                most networks today still use IPv4 (four numbers separated by
+                dots), though IPv6 exists to provide a much larger pool of
+                addresses. a subnet mask tells your device whether another IP
+                lives right beside it on the local network or whether the
+                message needs to be handed off to the default gateway—usually
+                your router.
+            </p>
+            <p>
+                reaching the right computer is only half the job. a single
+                machine can run a browser, a chat app, and a remote login
+                service all at once. ports (numbered 0 through 65535) tell the
+                receiving system which program should handle incoming data. for
+                example, port 80 is commonly used for HTTP, port 443 for HTTPS,
+                and port 22 for SSH.
+            </p>
+            <blockquote>
+                an IP address gets traffic to the right device; a port gets it
+                to the right conversation.
+            </blockquote>
+            <p>
+                because humans prefer names over strings of numbers, DNS acts
+                like the internet's phonebook. when you type a domain name into
+                a browser, your device asks a DNS server for the matching IP
+                address before opening a connection.
+            </p>
+            <p>
+                data does not travel as one giant block. it gets split into
+                small packets, each wrapped with headers containing source and
+                destination information so routers know where to forward it. the
+                whole sequence for loading a web page looks roughly like this:
+            </p>
+            <ul>
+                <li>your browser uses DNS to look up the server's IP address</li>
+                <li>your device checks whether that IP is local or sends packets to the router</li>
+                <li>the router forwards those packets across the internet toward the destination</li>
+                <li>the server receives the packets on the right port and sends a response back</li>
+                <li>your device reassembles the incoming packets and renders the page</li>
+            </ul>
+            <p>
+                you do not need a complex lab to see these ideas in action. on
+                your own computer, built-in commands like ip a (or ipconfig on
+                Windows) show your local address and gateway, ping checks basic
+                reachability, nslookup or dig reveals DNS lookups, and
+                traceroute (or tracert) lists the hops packets take across
+                networks.
+            </p>
+            <p>
+                once you can picture addresses, ports, DNS, and packets, network
+                security stops feeling abstract. seeing what normal traffic
+                looks like makes unusual connections, open ports, and
+                misconfigurations much easier to spot. when this mental map
+                feels comfortable, the next natural step is reading
+                <a href="/blog/protocols-explained/">protocols explained</a>
+                to see the rules devices follow while talking.
+            </p>
+        </div>
+
+        <!-- FOOT -->
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#networking</span>
+                <span>#cybersecurity</span>
+                <span>#beginners</span>
+                <span>#fundamentals</span>
+            </div>
+        </div>
+    </article>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-nav post-links">
+        <a href="/blog/">
+            all posts
+        </a>
+        <a href="/projects/">
+            projects
+        </a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>

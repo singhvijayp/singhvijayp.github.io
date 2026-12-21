@@ -1,5 +1,12 @@
+/* =================================================================
+   linux command deck
+   ================================================================= */
 (function () {
   'use strict';
+
+  var controlsEl = document.getElementById('controls');
+  var stageEl = document.getElementById('stage');
+  if (!controlsEl || !stageEl) return;
 
   /* ---------------------------------------------------------------
      question bank
@@ -479,9 +486,6 @@
   /* ---------------------------------------------------------------
      rendering
   ---------------------------------------------------------------- */
-  var controlsEl = document.getElementById('controls');
-  var stageEl = document.getElementById('stage');
-
   function renderControls() {
     controlsEl.textContent = '';
 
@@ -521,9 +525,9 @@
         h('p', { text: msg }),
         state.mode === 'review'
           ? h('button', {
-              class: 'btn primary', type: 'button', id: 'again-btn',
-              onclick: function () { state.mode = 'all'; startSession('mode-all'); }
-            }, 'back to all cards')
+            class: 'btn primary', type: 'button', id: 'again-btn',
+            onclick: function () { state.mode = 'all'; startSession('mode-all'); }
+          }, 'back to all cards')
           : null
       )
     );
@@ -550,9 +554,9 @@
           }, 'go again'),
           rc > 0 && state.mode !== 'review'
             ? h('button', {
-                class: 'btn', type: 'button',
-                onclick: function () { state.mode = 'review'; startSession('mode-review'); }
-              }, 'review flagged (' + rc + ')')
+              class: 'btn', type: 'button',
+              onclick: function () { state.mode = 'review'; startSession('mode-review'); }
+            }, 'review flagged (' + rc + ')')
             : null
         )
       )
@@ -653,4 +657,1844 @@
   });
 
   startSession();
+})();
+
+/* =================================================================
+   protocol postcards
+   ================================================================= */
+(function () {
+  'use strict';
+
+  if (!document.querySelector('[data-diagram="dns"]')) return;
+
+  /* ---------------------------------------------------------------
+     postcard data
+  ---------------------------------------------------------------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var FONT = 'Comfortaa,system-ui,sans-serif';
+
+  var DATA = {
+    dns: {
+      actors: ['you', 'resolver', 'root', '.test tld', 'example.test'],
+      steps: [
+        { f: 0, t: 1, q: 1, title: 'ask for the address', note: 'your browser asks the resolver where example.test lives.', msg: '<em>query</em>  example.test  type A' },
+        { f: 1, t: 2, q: 1, title: 'ask a root server', note: 'the resolver has no answer cached, so it starts at the top.', msg: '<em>query</em>  example.test  type A' },
+        { f: 2, t: 1, q: 0, title: 'root points to .test', note: 'the root does not know the address. it names the servers in charge of .test.', msg: '<em>referral</em>  .test  ->  a.nic.test\n            a.nic.test  =  198.51.100.1' },
+        { f: 1, t: 3, q: 1, title: 'ask the .test servers', note: 'same question, one level down.', msg: '<em>query</em>  example.test  type A' },
+        { f: 3, t: 1, q: 0, title: 'tld points to the owner', note: 'the .test servers name who runs example.test.', msg: '<em>referral</em>  example.test  ->  ns1.example.test\n            ns1.example.test  =  198.51.100.53' },
+        { f: 1, t: 4, q: 1, title: "ask the owner's server", note: 'now the resolver asks the server that holds the real records.', msg: '<em>query</em>  example.test  type A' },
+        { f: 4, t: 1, q: 0, title: 'the real answer', note: 'the authoritative server returns the address and how long it may be reused.', msg: '<em>answer</em>  example.test  300  IN  A  203.0.113.42\n            ttl = 300 seconds' },
+        { f: 1, t: 0, q: 0, title: 'answer comes back to you', note: 'the resolver caches the result and hands it over. your browser can now connect.', msg: '<em>answer</em>  203.0.113.42\n            cached for 300 seconds' }
+      ]
+    },
+    http: {
+      actors: ['browser', 'server'],
+      steps: [
+        { f: 0, t: 1, q: 1, short: 'syn', title: 'knock on the door', note: 'tcp handshake, part 1. the browser asks to open a connection.', msg: '<em>tcp syn</em>  seq=1000\n         to 203.0.113.42 port 80' },
+        { f: 1, t: 0, q: 0, short: 'syn-ack', title: 'door opens', note: 'part 2. the server agrees and sends its own starting number.', msg: '<em>tcp syn-ack</em>  seq=5000  ack=1001' },
+        { f: 0, t: 1, q: 1, short: 'ack', title: 'connection ready', note: 'part 3. the browser confirms. both sides can now send data.', msg: '<em>tcp ack</em>  ack=5001\nconnection open' },
+        { f: 0, t: 1, q: 1, short: 'GET /hello.html', title: 'ask for the page', note: 'a plain text request: a method, a path, and a few headers.', msg: '<em>GET</em> /hello.html HTTP/1.1\nHost: example.test\nAccept: text/html' },
+        { f: 1, t: 0, q: 0, short: '200 ok + html', title: 'server replies', note: 'a status code, headers about the content, a blank line, then the content itself.', msg: 'HTTP/1.1 <em>200 OK</em>\nContent-Type: text/html\nContent-Length: 32\n\n<h1>hello from example.test</h1>' }
+      ]
+    }
+  };
+
+  var OSI_NAMES = ['application', 'presentation', 'session', 'transport', 'network', 'data link', 'physical'];
+  var OSI_UNITS = ['data', 'data', 'data', 'segment', 'packet', 'frame', 'bits'];
+  var OSI_COLS = ['#ff8fa3', '#ffa98f', '#ffc98f', '#e6e08f', '#a8e08f', '#8fe0c8', '#8fc4ff'];
+  var OSI_CHIPS = [
+    { l: 2, t: 'mac', c: 5 },
+    { l: 3, t: 'ip', c: 4 },
+    { l: 4, t: 'tcp', c: 3 },
+    { l: 5, t: 'sess', c: 2 }
+  ];
+  var OSI_STEPS = [
+    { title: 'the app writes the message', note: 'you type a message and press send. the chat app packs it into a small structured message.', msg: '<em>data</em>  {"to":"phone","text":"dinner at 8?"}' },
+    { title: 'encode and encrypt', note: 'text becomes bytes, then gets scrambled so only the phone can read it.', msg: '<em>data</em>  utf-8 text -> encrypted\n9f 3a c1 77 04 e8 5b 2d ...' },
+    { title: 'keep the conversation open', note: 'a session tracks which chat this belongs to and keeps the link alive.', msg: '<em>data</em>  session id 7c21  state open' },
+    { title: 'split and label for delivery', note: 'tcp adds ports so the right app gets it, and numbers so pieces arrive in order.', msg: '<em>segment</em>  src port 51234  dst port 7000\nseq 1  flags PSH,ACK  len 41' },
+    { title: 'add addresses', note: 'ip stamps the sender and receiver addresses so routers know where it is going.', msg: '<em>packet</em>  src 192.168.1.20  dst 192.168.1.35\nttl 64  protocol tcp' },
+    { title: 'frame it for the next hop', note: 'the data link adds hardware addresses for the next device on this network, and a check value to spot damage.', msg: '<em>frame</em>  dst mac aa:bb:cc:44:55:66\nsrc mac aa:bb:cc:11:22:33\ncheck value 0x5e1c' },
+    { title: 'send it as a signal', note: "the wifi chip turns bits into radio waves. the phone's chip turns them back into bits.", msg: '<em>bits</em>  1011 0010 0110 1100 ...\nsent as radio waves, 5 ghz wifi' }
+  ];
+
+  /* ---------------------------------------------------------------
+     svg & text helpers
+  ---------------------------------------------------------------- */
+  function el(name, attrs, parent) {
+    var node = document.createElementNS(NS, name);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function esc(msg) {
+    return msg
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/&lt;em>|<em>/g, '<em>')
+      .replace(/&lt;\/em>/g, '</em>');
+  }
+
+  function createStepItem(num, title, subtitle, note, msg, onPick) {
+    var li = document.createElement('li');
+    li.className = 'step';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+
+    var badge = document.createElement('span');
+    badge.className = 'n';
+    badge.textContent = num;
+
+    var body = document.createElement('span');
+    var heading = document.createElement('span');
+    heading.className = 't';
+    heading.textContent = title;
+
+    var who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = subtitle;
+
+    var desc = document.createElement('span');
+    desc.className = 'note';
+    desc.textContent = note;
+
+    heading.appendChild(who);
+    body.appendChild(heading);
+    body.appendChild(desc);
+    btn.appendChild(badge);
+    btn.appendChild(body);
+
+    var pre = document.createElement('pre');
+    pre.innerHTML = esc(msg);
+
+    li.appendChild(btn);
+    li.appendChild(pre);
+    btn.addEventListener('click', onPick);
+    return li;
+  }
+
+  /* ---------------------------------------------------------------
+     sequence diagrams (dns & http)
+  ---------------------------------------------------------------- */
+  function drawSequence(box, id) {
+    var d = DATA[id];
+    var n = d.actors.length;
+    var W = 400;
+    var rowH = n > 2 ? 42 : 54;
+    var top = 58;
+    var H = top + d.steps.length * rowH + 8;
+    var mx = n > 2 ? 44 : 70;
+    var gap = (W - 2 * mx) / (n - 1);
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+    var xs = d.actors.map(function (_, i) { return mx + i * gap; });
+
+    d.actors.forEach(function (name, i) {
+      var x = xs[i];
+      var w = Math.max(60, name.length * 7.2 + 22);
+      el('line', { x1: x, y1: 38, x2: x, y2: H - 4, stroke: 'var(--pp-guide)', 'stroke-width': 1.5, 'stroke-dasharray': '3 5' }, svg);
+      el('rect', { x: x - w / 2, y: 8, width: w, height: 28, rx: 14, fill: 'var(--pp-surface)', stroke: 'var(--c)', 'stroke-width': 1.5 }, svg);
+      var t = el('text', { x: x, y: 26, 'text-anchor': 'middle', fill: 'var(--pp-text)', 'font-size': 11, 'font-weight': 700, 'font-family': FONT }, svg);
+      t.textContent = name;
+    });
+
+    d.steps.forEach(function (s, i) {
+      var g = el('g', { 'data-i': i, class: 'arrow' }, svg);
+      var y = top + i * rowH + rowH / 2 - 4;
+      var x1 = xs[s.f];
+      var x2 = xs[s.t];
+      var dir = x2 > x1 ? 1 : -1;
+      var ex = x2 - dir * 3;
+      var tip = x2 - dir * 9;
+
+      el('line', { x1: x1 + dir * 3, y1: y, x2: tip + dir * 1, y2: y, class: 'ln', stroke: 'var(--c)', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-dasharray': s.q ? 'none' : '6 5' }, g);
+      el('path', { d: 'M' + ex + ' ' + y + ' L' + (ex - dir * 9) + ' ' + (y - 5) + ' L' + (ex - dir * 9) + ' ' + (y + 5) + ' Z', fill: 'var(--c)', class: 'hd' }, g);
+
+      var mxp = (x1 + x2) / 2;
+      if (Math.abs(x2 - x1) >= 150 && s.short) {
+        var lt = el('text', { x: mxp, y: y - 12, 'text-anchor': 'middle', fill: 'var(--pp-label)', 'font-size': 10.5, 'font-family': FONT }, g);
+        lt.textContent = s.short;
+        el('circle', { cx: x1 + dir * 20, cy: y, r: 0 }, g);
+      }
+
+      var bx = Math.abs(x2 - x1) >= 150 ? x1 + dir * 22 : mxp;
+      el('circle', { cx: bx, cy: y, r: 10, fill: 'var(--pp-badge)', stroke: 'var(--c)', 'stroke-width': 1.5, class: 'bd' }, g);
+      var nt = el('text', { x: bx, y: y + 3.8, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: 'var(--c)', 'font-family': FONT, class: 'bt' }, g);
+      nt.textContent = i + 1;
+    });
+
+    box.appendChild(svg);
+    return svg;
+  }
+
+  function buildSequence(id) {
+    var box = document.querySelector('[data-diagram="' + id + '"]');
+    var list = document.querySelector('[data-steps="' + id + '"]');
+    var d = DATA[id];
+    var svg = drawSequence(box, id);
+    var items = [];
+
+    function pick(k) {
+      items.forEach(function (li, i) {
+        var on = i === k;
+        li.setAttribute('data-on', on ? '1' : '0');
+        li.firstChild.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      svg.querySelectorAll('.arrow').forEach(function (g, i) {
+        var on = i === k;
+        g.style.opacity = on ? '1' : '.4';
+        g.querySelector('.ln').setAttribute('stroke-width', on ? 4 : 2.5);
+        g.querySelector('.bd').setAttribute('fill', on ? 'var(--c)' : 'var(--pp-badge)');
+        g.querySelector('.bt').setAttribute('fill', on ? 'var(--pp-on-accent)' : 'var(--c)');
+      });
+    }
+
+    d.steps.forEach(function (s, i) {
+      var li = createStepItem(
+        i + 1,
+        s.title,
+        d.actors[s.f] + '  to  ' + d.actors[s.t],
+        s.note,
+        s.msg,
+        function () { pick(i); }
+      );
+      list.appendChild(li);
+      items.push(li);
+    });
+
+    svg.querySelectorAll('.arrow').forEach(function (g, i) {
+      g.style.cursor = 'pointer';
+      g.addEventListener('click', function () { pick(i); });
+    });
+
+    pick(0);
+  }
+
+  /* ---------------------------------------------------------------
+     osi model stack & chips
+  ---------------------------------------------------------------- */
+  function buildOsi() {
+    var box = document.querySelector('[data-diagram="osi"]');
+    var list = document.querySelector('[data-steps="osi"]');
+    var chipBox = document.getElementById('osi-chips');
+    var W = 400;
+    var rowH = 44;
+    var bh = 36;
+    var top = 52;
+    var H = top + 7 * rowH + 36;
+    var bw = 168;
+    var lx = 8;
+    var rx = 224;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+
+    [['laptop', lx + bw / 2], ['phone', rx + bw / 2]].forEach(function (d) {
+      el('rect', { x: d[1] - 40, y: 8, width: 80, height: 28, rx: 14, fill: 'var(--pp-surface)', stroke: 'var(--c)', 'stroke-width': 1.5 }, svg);
+      var t = el('text', { x: d[1], y: 26, 'text-anchor': 'middle', fill: 'var(--pp-text)', 'font-size': 11, 'font-weight': 700, 'font-family': FONT }, svg);
+      t.textContent = d[0];
+    });
+
+    var rows = [];
+    for (var i = 0; i < 7; i++) {
+      var y = top + i * rowH;
+      var col = OSI_COLS[i];
+      var layer = 7 - i;
+      var g = el('g', { 'data-i': i, style: 'cursor:pointer' }, svg);
+      var peer = el('line', {
+        x1: lx + bw, y1: y + bh / 2, x2: rx, y2: y + bh / 2,
+        stroke: col, 'stroke-width': i === 6 ? 3 : 1.5,
+        'stroke-dasharray': i === 6 ? 'none' : '4 4',
+        opacity: i === 6 ? 1 : .5, 'stroke-linecap': 'round'
+      }, g);
+
+      var row = { peer: peer, bars: [], txt: [], chev: [], col: col };
+      [0, 1].forEach(function (side) {
+        var x = side ? rx : lx;
+        var r = el('rect', { x: x, y: y, width: bw, height: bh, rx: 12, fill: 'var(--pp-surface)', stroke: col, 'stroke-width': 1.5 }, g);
+        var t = el('text', { x: x + 14, y: y + 22.5, fill: 'var(--pp-text)', 'font-size': 11.5, 'font-weight': 700, 'font-family': FONT }, g);
+        t.textContent = layer + '  ' + OSI_NAMES[i];
+        var cx = x + bw - 18;
+        var cy = y + bh / 2;
+        var dPath = side
+          ? 'M' + (cx - 5) + ' ' + (cy + 3) + ' L' + cx + ' ' + (cy - 3) + ' L' + (cx + 5) + ' ' + (cy + 3)
+          : 'M' + (cx - 5) + ' ' + (cy - 3) + ' L' + cx + ' ' + (cy + 3) + ' L' + (cx + 5) + ' ' + (cy - 3);
+        var c = el('path', { d: dPath, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+        row.bars.push(r);
+        row.txt.push(t);
+        row.chev.push(c);
+      });
+      rows.push(row);
+    }
+
+    var air = el('text', { x: 200, y: top + 6 * rowH + bh + 16, 'text-anchor': 'middle', fill: 'var(--pp-muted)', 'font-size': 10, 'font-family': FONT }, svg);
+    air.textContent = 'wifi';
+    box.appendChild(svg);
+
+    function renderChips(k) {
+      var layer = 7 - k;
+      var out = [];
+      OSI_CHIPS.forEach(function (d) { if (layer <= d.l) out.push([d.t, OSI_COLS[d.c]]); });
+      out.push([layer === 7 ? 'msg' : 'msg*', OSI_COLS[layer === 7 ? 0 : 1]]);
+      if (layer <= 2) out.push(['fcs', OSI_COLS[5]]);
+      if (layer === 1) out.push(['~ wifi ~', OSI_COLS[6]]);
+
+      chipBox.innerHTML = '';
+      out.forEach(function (o) {
+        var s = document.createElement('span');
+        s.className = 'chip';
+        s.style.background = o[1];
+        s.textContent = o[0];
+        chipBox.appendChild(s);
+      });
+
+      var note = document.createElement('span');
+      note.style.cssText = 'color:var(--pp-muted);font-weight:400;padding:6px 4px';
+      note.textContent = layer === 7 ? '' : '* encrypted';
+      chipBox.appendChild(note);
+    }
+
+    var items = [];
+    function pick(k) {
+      items.forEach(function (li, i) {
+        li.setAttribute('data-on', i === k ? '1' : '0');
+        li.firstChild.setAttribute('aria-expanded', i === k ? 'true' : 'false');
+      });
+      rows.forEach(function (r, i) {
+        var on = i === k;
+        r.bars.forEach(function (b, s) {
+          b.setAttribute('fill', on ? r.col : 'var(--pp-surface)');
+          b.setAttribute('stroke-width', on ? 2.5 : 1.5);
+          b.style.opacity = on ? '1' : '.7';
+          r.txt[s].setAttribute('fill', on ? '#0b0b10' : 'var(--pp-text)');
+          r.chev[s].setAttribute('stroke', on ? '#0b0b10' : r.col);
+        });
+        if (i !== 6) {
+          r.peer.setAttribute('stroke-dasharray', on ? 'none' : '4 4');
+          r.peer.setAttribute('opacity', on ? 1 : .5);
+          r.peer.setAttribute('stroke-width', on ? 3 : 1.5);
+        }
+      });
+      renderChips(k);
+    }
+
+    OSI_STEPS.forEach(function (s, i) {
+      var li = createStepItem(
+        7 - i,
+        s.title,
+        'layer ' + (7 - i) + ' ' + OSI_NAMES[i] + '  ·  unit: ' + OSI_UNITS[i],
+        s.note,
+        s.msg,
+        function () { pick(i); }
+      );
+      li.style.setProperty('--c', OSI_COLS[i]);
+      list.appendChild(li);
+      items.push(li);
+    });
+
+    svg.querySelectorAll('g[data-i]').forEach(function (g) {
+      g.addEventListener('click', function () { pick(+g.getAttribute('data-i')); });
+    });
+
+    pick(0);
+  }
+
+  /* ---------------------------------------------------------------
+     init
+  ---------------------------------------------------------------- */
+  buildSequence('dns');
+  buildSequence('http');
+  buildOsi();
+})();
+
+/* =================================================================
+   security learning journal
+   ================================================================= */
+(function () {
+  'use strict';
+
+  if (!document.getElementById('note-form') || !document.getElementById('notes')) return;
+
+  /* ---------------------------------------------------------------
+     storage & state
+  ---------------------------------------------------------------- */
+  var KEY = 'security-journal-v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { notes: [], questions: [], filter: 'all', seeded: false };
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && Array.isArray(d.notes)) {
+          state.notes = d.notes;
+          state.questions = Array.isArray(d.questions) ? d.questions : [];
+          state.seeded = !!d.seeded;
+          return;
+        }
+      }
+    } catch (e) { /* storage unavailable */ }
+    state.notes = [
+      {
+        id: 'ex1',
+        topic: 'sql injection',
+        lab: 'example lab',
+        summary: 'untrusted input ends up inside a database query. parameterised queries keep data and commands separate. still unsure how second-order injection differs.',
+        ts: Date.now(),
+        example: true
+      },
+      {
+        id: 'ex2',
+        topic: 'cross-site scripting',
+        lab: 'example lab',
+        summary: 'a page reflects or stores user input without encoding, so it runs as script in another visitor\u2019s browser. next: compare output encoding with content security policy.',
+        ts: Date.now() - 1,
+        example: true
+      }
+    ];
+    state.questions = [
+      {
+        id: 'exq1',
+        text: 'when does input validation help, and when is output encoding the real fix?',
+        done: false
+      }
+    ];
+    save();
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({
+        notes: state.notes,
+        questions: state.questions,
+        seeded: true
+      }));
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  /* ---------------------------------------------------------------
+     helpers
+  ---------------------------------------------------------------- */
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function fmt(ts) {
+    try {
+      return new Date(ts).toLocaleDateString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).toLowerCase();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function topics() {
+    var seen = {};
+    state.notes.forEach(function (n) { seen[n.topic.toLowerCase()] = 1; });
+    return Object.keys(seen).sort();
+  }
+
+  /* ---------------------------------------------------------------
+     rendering
+  ---------------------------------------------------------------- */
+  function renderChips() {
+    var box = $('chips');
+    box.textContent = '';
+    var list = ['all'].concat(topics());
+    if (list.indexOf(state.filter) < 0) state.filter = 'all';
+
+    list.forEach(function (t) {
+      var b = el('button', 'chip', t);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.filter === t));
+      b.onclick = function () { state.filter = t; render(); };
+      box.appendChild(b);
+    });
+
+    var dl = $('topic-list');
+    dl.textContent = '';
+    topics().forEach(function (t) {
+      var opt = document.createElement('option');
+      opt.value = t;
+      dl.appendChild(opt);
+    });
+  }
+
+  function renderNotes() {
+    var q = $('search').value.trim().toLowerCase();
+    var out = state.notes.filter(function (n) {
+      if (state.filter !== 'all' && n.topic.toLowerCase() !== state.filter) return false;
+      if (!q) return true;
+      return (n.topic + ' ' + n.lab + ' ' + n.summary).toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) { return b.ts - a.ts; });
+
+    var ul = $('notes');
+    ul.textContent = '';
+    $('count').textContent = state.notes.length ? (out.length + ' of ' + state.notes.length + ' notes') : '';
+
+    if (!out.length) {
+      var msg = state.notes.length
+        ? 'no notes match. try another search or topic.'
+        : 'no notes yet. save your first one above.';
+      ul.appendChild(el('li', 'empty', msg));
+      return;
+    }
+
+    out.forEach(function (n) {
+      var li = el('li', 'note');
+      li.appendChild(el('h3', null, n.topic.toLowerCase()));
+      li.appendChild(el('p', null, n.summary));
+
+      var meta = el('div', 'meta');
+      meta.appendChild(el('span', 'tag', '#' + n.topic.toLowerCase().replace(/\s+/g, '-')));
+      meta.appendChild(el('span', null, 'from ' + n.lab));
+      meta.appendChild(el('span', null, fmt(n.ts)));
+      if (n.example) meta.appendChild(el('span', 'ex', 'example'));
+      meta.appendChild(el('span', 'spacer'));
+
+      var del = el('button', 'btn ghost', 'delete');
+      del.type = 'button';
+      del.setAttribute('aria-label', 'delete note ' + n.topic);
+      del.onclick = function () {
+        state.notes = state.notes.filter(function (x) { return x.id !== n.id; });
+        save();
+        render();
+      };
+
+      meta.appendChild(del);
+      li.appendChild(meta);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderQs() {
+    var ul = $('qs');
+    ul.textContent = '';
+    if (!state.questions.length) {
+      ul.appendChild(el('li', 'empty', 'no open questions.'));
+      return;
+    }
+
+    state.questions.forEach(function (x) {
+      var li = el('li', 'q' + (x.done ? ' done' : ''));
+      var c = document.createElement('input');
+      c.type = 'checkbox';
+      c.checked = !!x.done;
+      c.setAttribute('aria-label', 'mark answered');
+      c.onchange = function () { x.done = c.checked; save(); renderQs(); };
+
+      var s = el('span', null, x.text);
+      var del = el('button', 'btn ghost', 'remove');
+      del.type = 'button';
+      del.onclick = function () {
+        state.questions = state.questions.filter(function (y) { return y.id !== x.id; });
+        save();
+        renderQs();
+      };
+
+      li.appendChild(c);
+      li.appendChild(s);
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  function render() {
+    renderChips();
+    renderNotes();
+    renderQs();
+  }
+
+  /* ---------------------------------------------------------------
+     events
+  ---------------------------------------------------------------- */
+  $('note-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('note-topic').value.trim();
+    var l = $('note-lab').value.trim();
+    var s = $('note-summary').value.trim();
+    if (!t || !l || !s) return;
+
+    state.notes.push({ id: uid(), topic: t, lab: l, summary: s, ts: Date.now() });
+    save();
+    $('note-topic').value = '';
+    $('note-lab').value = '';
+    $('note-summary').value = '';
+    state.filter = 'all';
+    $('search').value = '';
+    render();
+  });
+
+  $('q-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('q-input').value.trim();
+    if (!v) return;
+    state.questions.unshift({ id: uid(), text: v, done: false });
+    save();
+    $('q-input').value = '';
+    renderQs();
+  });
+
+  $('search').addEventListener('input', renderNotes);
+
+  $('copy').addEventListener('click', function () {
+    var txt = state.notes.map(function (n) {
+      return n.topic + ' (' + n.lab + ', ' + fmt(n.ts) + ')\n' + n.summary;
+    }).join('\n\n') + (
+      state.questions.length
+        ? '\n\nquestions\n' + state.questions.map(function (q) { return (q.done ? '[x] ' : '[ ] ') + q.text; }).join('\n')
+        : ''
+    );
+    var note = $('copied');
+    try {
+      navigator.clipboard.writeText(txt).then(
+        function () { note.textContent = 'copied'; },
+        function () { note.textContent = 'copy was blocked'; }
+      );
+    } catch (e) {
+      note.textContent = 'copy was blocked';
+    }
+    setTimeout(function () { note.textContent = ''; }, 2500);
+  });
+
+  /* ---------------------------------------------------------------
+     init
+  ---------------------------------------------------------------- */
+  load();
+  render();
+})();
+
+/* =================================================================
+   daily habit audit (20-question survey)
+   ================================================================= */
+(function () {
+  'use strict';
+
+  var stageEl = document.getElementById('ha-survey');
+  if (!stageEl) return;
+
+  /* ---------------------------------------------------------------
+     20-question bank across 5 pillars (each option scored 0..3)
+  ---------------------------------------------------------------- */
+  var STORE_KEY = 'daily-habit-audit-v2';
+  var HISTORY_KEY = 'daily-habit-audit-history-v1';
+  var MAX_HISTORY = 30;
+
+  var PILLARS = [
+    {
+      id: 'sleep', label: 'sleep', color: 'var(--ha-sleep)',
+      items: [
+        {
+          id: 'wake',
+          q: 'how consistent is your wake-up time across the week?',
+          effort: 'quick win', impact: 3,
+          win: 'anchor one wake-up window',
+          tip: 'keep wake times within a 30-minute window for 7 days — your body clock aligns far faster than chasing early bedtimes.',
+          options: [
+            { score: 0, label: 'changes by 2+ hours', sub: 'big weekday/weekend swing' },
+            { score: 1, label: 'shifts by 1–2 hours', sub: 'irregular mornings' },
+            { score: 2, label: 'within ~45 minutes', sub: 'mostly steady' },
+            { score: 3, label: 'same time daily', sub: 'within 15–30 minutes' }
+          ]
+        },
+        {
+          id: 'duration',
+          q: 'on a typical night, how much actual sleep do you get?',
+          effort: 'medium', impact: 3,
+          win: 'protect a 7+ hour sleep window',
+          tip: 'set a bedtime alarm 45 minutes before sleep instead of waiting until you feel exhausted.',
+          options: [
+            { score: 0, label: 'under 5.5 hours' },
+            { score: 1, label: '5.5 to 6.5 hours' },
+            { score: 2, label: '6.5 to 7.5 hours' },
+            { score: 3, label: '7.5 to 9 hours' }
+          ]
+        },
+        {
+          id: 'screens',
+          q: 'when do you usually put your phone or laptop away before sleep?',
+          effort: 'easy', impact: 2,
+          win: 'park screens 30 min earlier',
+          tip: 'charge your phone across the room and swap the last half hour for music, reading, or stretching.',
+          options: [
+            { score: 0, label: 'right before closing my eyes' },
+            { score: 1, label: 'about 10–20 min before' },
+            { score: 2, label: '30–45 min before' },
+            { score: 3, label: '1 hour+ screen-free' }
+          ]
+        },
+        {
+          id: 'caffeine',
+          q: 'when is your last coffee, tea, energy drink, or cola?',
+          effort: 'quick win', impact: 3,
+          win: 'move your caffeine cutoff to 2 pm',
+          tip: 'caffeine can stay active 8+ hours later and quietly flatten deep sleep even when you fall asleep fine.',
+          options: [
+            { score: 0, label: 'after 5 pm' },
+            { score: 1, label: 'between 2 pm and 5 pm' },
+            { score: 2, label: 'before 2 pm' },
+            { score: 3, label: 'morning only / none' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'energy', label: 'energy', color: 'var(--ha-energy)',
+      items: [
+        {
+          id: 'sun',
+          q: 'do you get outdoor daylight within an hour of waking up?',
+          effort: 'quick win', impact: 3,
+          win: 'catch morning daylight outside',
+          tip: '5–15 minutes of real sky light (even cloudy) wakes up alertness now and improves melatonin timing tonight.',
+          options: [
+            { score: 0, label: 'rarely go outside early' },
+            { score: 1, label: 'mostly through a window' },
+            { score: 2, label: '5–10 min outdoors' },
+            { score: 3, label: '15+ min outdoors' }
+          ]
+        },
+        {
+          id: 'water',
+          q: 'how steady is your water intake across the day?',
+          effort: 'easy', impact: 2,
+          win: 'hydrate before your first drink',
+          tip: 'leave a filled bottle on your desk at night so the first 500 ml takes zero willpower.',
+          options: [
+            { score: 0, label: 'only when very thirsty' },
+            { score: 1, label: 'a couple of glasses' },
+            { score: 2, label: 'fairly steady' },
+            { score: 3, label: 'water on waking + steady' }
+          ]
+        },
+        {
+          id: 'move',
+          q: 'how much intentional movement or exercise fits into most days?',
+          effort: 'easy', impact: 3,
+          win: 'lock in one 15–20 min daily walk',
+          tip: 'attach a short walk right after lunch or work — consistency beats waiting for perfect gym days.',
+          options: [
+            { score: 0, label: 'mostly sitting all day' },
+            { score: 1, label: 'light chores or stretching' },
+            { score: 2, label: '20–40 min brisk activity' },
+            { score: 3, label: '45+ min workout or sport' }
+          ]
+        },
+        {
+          id: 'meals',
+          q: 'how often do your meals keep your energy steady instead of crashing?',
+          effort: 'medium', impact: 2,
+          win: 'upgrade one meal with protein',
+          tip: 'add eggs, curd, paneer, dal, or nuts to your first meal to smooth out afternoon fog and sugar swings.',
+          options: [
+            { score: 0, label: 'mostly skipped or sugary/fried' },
+            { score: 1, label: 'hit or miss each day' },
+            { score: 2, label: 'mostly balanced meals' },
+            { score: 3, label: 'protein + whole foods daily' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'mood', label: 'mood & mind', color: 'var(--ha-mood)',
+      items: [
+        {
+          id: 'outside',
+          q: 'how much guilt-free, screen-free downtime do you get daily?',
+          effort: 'easy', impact: 2,
+          win: 'carve out 15 screen-free minutes',
+          tip: 'take one walk, chai break, or reading pause without bringing a screen along.',
+          options: [
+            { score: 0, label: 'almost none' },
+            { score: 1, label: 'under 10 minutes' },
+            { score: 2, label: '15–30 minutes' },
+            { score: 3, label: '30+ minutes daily' }
+          ]
+        },
+        {
+          id: 'social',
+          q: 'how connected do you feel to friends or family on a typical week?',
+          effort: 'easy', impact: 2,
+          win: 'send one real check-in',
+          tip: 'swap five minutes of passive scrolling for one quick voice note, call, or in-person chat.',
+          options: [
+            { score: 0, label: 'pretty isolated lately' },
+            { score: 1, label: 'quick texts only' },
+            { score: 2, label: 'a few real chats' },
+            { score: 3, label: 'regular meaningful catch-ups' }
+          ]
+        },
+        {
+          id: 'winddown',
+          q: 'do you have a clear finish line where work or study truly stops?',
+          effort: 'quick win', impact: 2,
+          win: 'create a 2-minute shutdown ritual',
+          tip: 'write tomorrow\u2019s top 2 priorities, close loose tabs, and physically step away from your desk.',
+          options: [
+            { score: 0, label: 'never really switches off' },
+            { score: 1, label: 'often spills into bedtime' },
+            { score: 2, label: 'mostly stops on time' },
+            { score: 3, label: 'clean cutoff every evening' }
+          ]
+        },
+        {
+          id: 'stress',
+          q: 'when stress spikes, do you have a go-to way to reset your head?',
+          effort: 'easy', impact: 2,
+          win: 'try 4 slow breaths on stress spikes',
+          tip: 'a 60-second pause (inhale 4s, exhale 6s) lowers tension faster than pushing straight through.',
+          options: [
+            { score: 0, label: 'i just spiral or doomscroll' },
+            { score: 1, label: 'distract myself until it fades' },
+            { score: 2, label: 'sometimes step back & reset' },
+            { score: 3, label: 'reliable reset habit' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'focus', label: 'focus & friction', color: 'var(--ha-focus)',
+      items: [
+        {
+          id: 'phone-away',
+          q: 'where does your phone sit while you study, code, or read?',
+          effort: 'quick win', impact: 3,
+          win: 'move the phone out of arm\u2019s reach',
+          tip: 'even a silent phone on the desk drains attention — putting it in a drawer or another room works noticeably better.',
+          options: [
+            { score: 0, label: 'right beside me, lighting up' },
+            { score: 1, label: 'face down within reach' },
+            { score: 2, label: 'silent in a bag or drawer' },
+            { score: 3, label: 'in another room' }
+          ]
+        },
+        {
+          id: 'notifs',
+          q: 'how noisy are your phone and laptop notifications right now?',
+          effort: 'quick win', impact: 3,
+          win: 'silence non-human notifications',
+          tip: 'turn off banners and badges for everything except calls, direct messages, and calendar reminders.',
+          options: [
+            { score: 0, label: 'everything pings constantly' },
+            { score: 1, label: 'some muted, still noisy' },
+            { score: 2, label: 'mostly quiet during focus' },
+            { score: 3, label: 'only real people & alerts' }
+          ]
+        },
+        {
+          id: 'blocks',
+          q: 'how often do you stick to one task without switching tabs?',
+          effort: 'easy', impact: 2,
+          win: 'run one 25-minute single-task block',
+          tip: 'pick a single finishable step, close extra tabs, and wait until the timer rings before checking anything else.',
+          options: [
+            { score: 0, label: 'jumping every few minutes' },
+            { score: 1, label: 'rarely past 10 minutes' },
+            { score: 2, label: '20–30 min stretches' },
+            { score: 3, label: '45+ min deep blocks' }
+          ]
+        },
+        {
+          id: 'prep',
+          q: 'do you set up tomorrow\u2019s workspace or first task the night before?',
+          effort: 'easy', impact: 2,
+          win: 'do a 2-minute evening reset',
+          tip: 'clear your desk, fill your water bottle, and name the very first task so mornings need zero decision energy.',
+          options: [
+            { score: 0, label: 'never — wing it each morning' },
+            { score: 1, label: 'only before big deadlines' },
+            { score: 2, label: 'most weeknights' },
+            { score: 3, label: 'part of my nightly routine' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'recovery', label: 'recovery & environment', color: 'var(--ha-recovery)',
+      items: [
+        {
+          id: 'breaks',
+          q: 'during long desk sessions, how often do you stand up and rest your eyes?',
+          effort: 'quick win', impact: 2,
+          win: 'add micro-breaks every hour',
+          tip: 'stand for 60 seconds and look 20 feet away once an hour — prevents neck stiffness and mental drag.',
+          options: [
+            { score: 0, label: 'sit 3+ hours straight' },
+            { score: 1, label: 'only when sore or tired' },
+            { score: 2, label: 'roughly every 60–90 min' },
+            { score: 3, label: 'regular stretch & eye breaks' }
+          ]
+        },
+        {
+          id: 'room',
+          q: 'how sleep-friendly is your bedroom (dark, quiet, cool)?',
+          effort: 'easy', impact: 2,
+          win: 'make your bedroom darker & cooler',
+          tip: 'even tiny fixes — masking stray LEDs, cracking a window, or a cheap sleep mask — noticeably cut wake-ups.',
+          options: [
+            { score: 0, label: 'bright, warm, or noisy' },
+            { score: 1, label: 'one thing keeps bugging me' },
+            { score: 2, label: 'mostly comfortable' },
+            { score: 3, label: 'dialed in: dark, cool, quiet' }
+          ]
+        },
+        {
+          id: 'evening-light',
+          q: 'do you dim harsh overhead lights in the evening?',
+          effort: 'quick win', impact: 2,
+          win: 'switch to warm lamps after 9 pm',
+          tip: 'dimming bright ceiling bulbs at night cues your brain to wind down without needing strict discipline.',
+          options: [
+            { score: 0, label: 'bright overheads till bed' },
+            { score: 1, label: 'only dim at the last minute' },
+            { score: 2, label: 'often use softer light' },
+            { score: 3, label: 'warm, dim evening lighting' }
+          ]
+        },
+        {
+          id: 'late-meals',
+          q: 'how close to bedtime do you finish your last heavy meal?',
+          effort: 'easy', impact: 2,
+          win: 'finish dinner 2+ hours before bed',
+          tip: 'going to bed while digesting a heavy meal raises heart rate overnight and leaves mornings sluggish.',
+          options: [
+            { score: 0, label: 'late snacking right before bed' },
+            { score: 1, label: 'about 1 hour before' },
+            { score: 2, label: '2 hours before' },
+            { score: 3, label: '3+ hours before sleep' }
+          ]
+        }
+      ]
+    }
+  ];
+
+  var STEPS = [];
+  PILLARS.forEach(function (p) {
+    p.items.forEach(function (item) {
+      STEPS.push({ pillar: p, item: item });
+    });
+  });
+
+  var RING_CIRCUMFERENCE = 2 * Math.PI * 52;
+
+  /* ---------------------------------------------------------------
+     state & helpers
+  ---------------------------------------------------------------- */
+  var state = {
+    view: 'intro',     // 'intro' | 'question' | 'results' | 'history'
+    prevView: 'intro', // return target when closing history
+    openId: null,      // expanded saved entry id
+    viewingSaved: null,// saved entry currently shown in full analysis
+    dir: 'next',       // 'next' | 'prev'
+    index: 0,
+    answers: {},       // item.id -> option index
+    advancing: false,
+    timer: null
+  };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function loadHistory() {
+    try {
+      var raw = window.localStorage.getItem(HISTORY_KEY);
+      if (raw) {
+        var list = JSON.parse(raw);
+        if (Array.isArray(list)) return list;
+      }
+      // Migrate single v2 saved score if present
+      var oldRaw = window.localStorage.getItem(STORE_KEY);
+      if (oldRaw) {
+        var old = JSON.parse(oldRaw);
+        if (old && typeof old.score === 'number') {
+          var migrated = [{
+            id: 'legacy-1',
+            score: old.score,
+            date: old.date || 'saved',
+            time: '',
+            answered: 20,
+            tier: tierFor(old.score).label,
+            pillars: [],
+            wins: []
+          }];
+          window.localStorage.setItem(HISTORY_KEY, JSON.stringify(migrated));
+          return migrated;
+        }
+      }
+      return [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveHistory(list) {
+    try {
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, MAX_HISTORY)));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function loadLast() {
+    var list = loadHistory();
+    return list.length ? list[0] : null;
+  }
+
+  function openHistory(fromView) {
+    clearAdvanceTimer();
+    state.viewingSaved = null;
+    state.prevView = fromView || state.view;
+    state.dir = 'next';
+    state.view = 'history';
+    var list = loadHistory();
+    state.openId = list.length ? list[0].id : null;
+    render();
+  }
+
+  function openSavedAnalysis(entry) {
+    clearAdvanceTimer();
+    state.viewingSaved = entry;
+    state.dir = 'next';
+    state.view = 'results';
+    render();
+  }
+
+  function optScore(item, optIdx) {
+    var opt = item.options[optIdx];
+    return opt ? opt.score : 0;
+  }
+
+  function computeMetrics() {
+    var answered = 0;
+    var earned = 0;
+    var possible = 0;
+    var pillarStats = [];
+
+    PILLARS.forEach(function (p) {
+      var pEarned = 0;
+      var pPossible = 0;
+      var pDone = 0;
+      p.items.forEach(function (item) {
+        if (Object.prototype.hasOwnProperty.call(state.answers, item.id)) {
+          var s = optScore(item, state.answers[item.id]);
+          pEarned += s;
+          pPossible += 3;
+          pDone++;
+          earned += s;
+          possible += 3;
+          answered++;
+        }
+      });
+      var pct = pPossible ? Math.round((pEarned / pPossible) * 100) : 0;
+      pillarStats.push({ pillar: p, earned: pEarned, possible: pPossible, done: pDone, pct: pct });
+    });
+
+    var score100 = possible ? Math.round((earned / possible) * 100) : 0;
+    return { answered: answered, earned: earned, possible: possible, score: score100, pillars: pillarStats };
+  }
+
+  function tierFor(score) {
+    if (score >= 82) return { label: 'thriving baseline', line: 'your core routines are working together well. focus on protecting them and tweaking just one small edge.' };
+    if (score >= 65) return { label: 'solid — easy upgrades ahead', line: 'you already have strong anchors in place. fixing one or two friction points should lift energy and focus noticeably.' };
+    if (score >= 45) return { label: 'high-leverage room to grow', line: 'several daily habits are dragging against each other. don\u2019t overhaul everything — pick the top quick win below for one week.' };
+    return { label: 'reset mode — start tiny', line: 'you don\u2019t need a strict routine right now. pick one tiny anchor habit (daylight, water, or a phone-free wind-down) and make it effortless.' };
+  }
+
+  function pillarStatus(pct, done) {
+    if (!done) return 'skipped';
+    if (pct >= 80) return 'strong';
+    if (pct >= 55) return 'steady';
+    return 'focus here';
+  }
+
+  function buildInsights() {
+    var insights = [];
+    var scoreOf = function (id) {
+      if (!Object.prototype.hasOwnProperty.call(state.answers, id)) return null;
+      var found = STEPS.find(function (s) { return s.item.id === id; });
+      return found ? optScore(found.item, state.answers[id]) : null;
+    };
+
+    var caf = scoreOf('caffeine');
+    var dur = scoreOf('duration');
+    if (caf !== null && dur !== null && caf <= 1 && dur <= 1) {
+      insights.push({
+        title: 'sleep-debt + late caffeine loop',
+        body: 'short sleep drives afternoon caffeine, and late caffeine reduces deep sleep tonight. moving your cutoff to 2 pm breaks the loop fastest.'
+      });
+    }
+
+    var sun = scoreOf('sun');
+    var scr = scoreOf('screens');
+    var elight = scoreOf('evening-light');
+    if ((sun !== null && sun <= 1) && ((scr !== null && scr <= 1) || (elight !== null && elight <= 1))) {
+      insights.push({
+        title: 'light signals are flipped',
+        body: 'dim mornings plus bright evenings confuse your internal clock. step outside briefly after waking and dim overheads after 9 pm.'
+      });
+    }
+
+    var ph = scoreOf('phone-away');
+    var nf = scoreOf('notifs');
+    if ((ph !== null && ph <= 1) && (nf !== null && nf <= 1)) {
+      insights.push({
+        title: 'focus tax from notification drag',
+        body: 'keeping a noisy phone within reach forces dozens of tiny context switches every hour. silence non-human pings and park it out of sight.'
+      });
+    }
+
+    var mv = scoreOf('move');
+    var brk = scoreOf('breaks');
+    if ((mv !== null && mv <= 1) && (brk !== null && brk <= 1)) {
+      insights.push({
+        title: 'sedentary slump pattern',
+        body: 'long stretches of sitting without breaks stall circulation and alertness. one short walk plus 60-second hourly stand-ups help right away.'
+      });
+    }
+
+    var wd = scoreOf('winddown');
+    var lm = scoreOf('late-meals');
+    if ((wd !== null && wd <= 1) || (lm !== null && lm <= 1)) {
+      insights.push({
+        title: 'blurred evening recovery',
+        body: 'your brain and body stay in daytime mode right up to bedtime. a clear stop-work cue and earlier dinner make falling asleep smoother.'
+      });
+    }
+
+    var soc = scoreOf('social');
+    var out = scoreOf('outside');
+    if ((soc !== null && soc <= 1) && (out !== null && out <= 1)) {
+      insights.push({
+        title: 'low offline recharge',
+        body: 'most downtime is happening solo on screens. one short offline walk or quick real conversation adds a disproportionate mood lift.'
+      });
+    }
+
+    if (!insights.length) {
+      insights.push({
+        title: 'no major compounding drag detected',
+        body: 'your answers don\u2019t show two habits actively pulling each other down. keep your best anchors steady and pick one upgrade from the list below.'
+      });
+    }
+    return insights.slice(0, 3);
+  }
+
+  function topWins() {
+    var candidates = [];
+    STEPS.forEach(function (entry) {
+      if (!Object.prototype.hasOwnProperty.call(state.answers, entry.item.id)) return;
+      var idx = state.answers[entry.item.id];
+      var s = optScore(entry.item, idx);
+      if (s >= 3) return;
+      var effortBonus = entry.item.effort === 'quick win' ? 3 : (entry.item.effort === 'easy' ? 2 : 0);
+      var priority = (3 - s) * 10 + entry.item.impact * 3 + effortBonus;
+      candidates.push({
+        pillar: entry.pillar,
+        item: entry.item,
+        currentLabel: entry.item.options[idx].label,
+        targetLabel: entry.item.options[entry.item.options.length - 1].label,
+        priority: priority
+      });
+    });
+    candidates.sort(function (a, b) { return b.priority - a.priority; });
+    return candidates.slice(0, 4);
+  }
+
+  function clearAdvanceTimer() {
+    if (state.timer) {
+      clearTimeout(state.timer);
+      state.timer = null;
+    }
+    state.advancing = false;
+  }
+
+  function goToNext() {
+    clearAdvanceTimer();
+    state.dir = 'next';
+    if (state.index + 1 >= STEPS.length) {
+      state.view = 'results';
+    } else {
+      state.index++;
+    }
+    render();
+  }
+
+  function goBack() {
+    clearAdvanceTimer();
+    state.dir = 'prev';
+    if (state.view === 'results') {
+      state.view = 'question';
+      state.index = STEPS.length - 1;
+      render();
+      return;
+    }
+    if (state.view === 'question') {
+      if (state.index === 0) state.view = 'intro';
+      else state.index--;
+      render();
+    }
+  }
+
+  function pickAnswer(optIdx, btn) {
+    if (state.view !== 'question' || state.advancing) return;
+    var step = STEPS[state.index];
+    if (!step.item.options[optIdx]) return;
+    state.answers[step.item.id] = optIdx;
+    if (btn) {
+      stageEl.querySelectorAll('.ha-choice').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+    }
+    state.advancing = true;
+    state.timer = setTimeout(goToNext, 220);
+  }
+
+  /* ---------------------------------------------------------------
+     rendering
+  ---------------------------------------------------------------- */
+  function makeTrack(pct, color) {
+    var track = el('div', 'ha-track');
+    track.setAttribute('aria-hidden', 'true');
+    var fill = el('span');
+    fill.style.width = pct + '%';
+    if (color) stageEl.style.setProperty('--c', color);
+    else stageEl.style.removeProperty('--c');
+    track.appendChild(fill);
+    return track;
+  }
+
+  function renderIntro() {
+    stageEl.textContent = '';
+    stageEl.appendChild(makeTrack(0, 'var(--ha-accent)'));
+
+    var body = el('div', 'ha-step-body ha-step-enter');
+    body.appendChild(el('p', 'ha-prompt', '20 quick questions. zero fluff.'));
+    body.appendChild(el('p', 'ha-intro-copy', 'answer based on your typical week — each question adapts its choices so it feels natural. at the end you\u2019ll get a /100 score, pillar breakdown, pattern analysis, low-hanging fruit, and a 7-day starter plan.'));
+
+    var pills = el('div', 'ha-legend');
+    PILLARS.forEach(function (p) {
+      var pill = el('span', 'ha-pill');
+      var dot = el('span', 'ha-dot');
+      dot.style.background = p.color;
+      pill.appendChild(dot);
+      pill.appendChild(document.createTextNode(p.label));
+      pills.appendChild(pill);
+    });
+    body.appendChild(pills);
+
+    var last = loadLast();
+    if (last) {
+      body.appendChild(el('p', 'ha-last', 'last saved check-in: ' + last.score + '/100 (' + (last.date || 'saved') + ')'));
+    }
+
+    var history = loadHistory();
+    var nav = el('div', 'ha-nav');
+    var startBtn = el('button', 'btn', 'start survey →');
+    startBtn.type = 'button';
+    startBtn.addEventListener('click', function () {
+      state.dir = 'next';
+      state.view = 'question';
+      state.index = 0;
+      render();
+    });
+    nav.appendChild(startBtn);
+
+    if (history.length) {
+      var right = el('div', 'ha-nav-right');
+      var histBtn = el('button', 'btn ghost', 'view saved (' + history.length + ')');
+      histBtn.type = 'button';
+      histBtn.addEventListener('click', function () { openHistory('intro'); });
+      right.appendChild(histBtn);
+      nav.appendChild(right);
+    }
+    body.appendChild(nav);
+
+    stageEl.appendChild(body);
+  }
+
+  function renderQuestion() {
+    var step = STEPS[state.index];
+    var pct = Math.round((state.index / STEPS.length) * 100);
+    stageEl.textContent = '';
+    stageEl.appendChild(makeTrack(pct, step.pillar.color));
+
+    var wrap = el('div', 'ha-step-body ' + (state.dir === 'prev' ? 'ha-step-prev' : 'ha-step-next'));
+
+    var meta = el('div', 'ha-meta');
+    var tag = el('span', 'ha-pillar-tag');
+    tag.appendChild(el('span', 'ha-dot'));
+    tag.appendChild(document.createTextNode(step.pillar.label));
+    meta.appendChild(tag);
+
+    var dots = el('div', 'ha-step-dots');
+    dots.setAttribute('aria-hidden', 'true');
+    var pillarStart = PILLARS.indexOf(step.pillar) * 4;
+    for (var d = 0; d < 4; d++) {
+      var gIdx = pillarStart + d;
+      var cls = 'ha-sdot' + (gIdx === state.index ? ' now' : (gIdx < state.index ? ' done' : ''));
+      dots.appendChild(el('span', cls));
+    }
+    meta.appendChild(dots);
+
+    meta.appendChild(el('span', '', (state.index + 1) + ' / ' + STEPS.length));
+    wrap.appendChild(meta);
+
+    wrap.appendChild(el('p', 'ha-prompt', step.item.q));
+
+    var choices = el('div', 'ha-choices');
+    choices.setAttribute('role', 'group');
+    choices.setAttribute('aria-label', step.item.q);
+    var savedIdx = Object.prototype.hasOwnProperty.call(state.answers, step.item.id)
+      ? state.answers[step.item.id]
+      : null;
+
+    step.item.options.forEach(function (opt, idx) {
+      var btn = el('button', 'ha-choice');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', savedIdx === idx ? 'true' : 'false');
+      btn.appendChild(el('span', 'ha-key', String(idx + 1)));
+
+      var txt = el('span', 'ha-choice-text');
+      txt.appendChild(el('span', '', opt.label));
+      if (opt.sub) txt.appendChild(el('span', 'ha-choice-sub', opt.sub));
+      btn.appendChild(txt);
+
+      btn.addEventListener('click', function () { pickAnswer(idx, btn); });
+      choices.appendChild(btn);
+    });
+    wrap.appendChild(choices);
+
+    var nav = el('div', 'ha-nav');
+    var backBtn = el('button', 'btn ghost', '← back');
+    backBtn.type = 'button';
+    backBtn.addEventListener('click', goBack);
+    nav.appendChild(backBtn);
+
+    var right = el('div', 'ha-nav-right');
+    var skipBtn = el('button', 'btn ghost', state.index + 1 === STEPS.length ? 'see analysis →' : 'skip →');
+    skipBtn.type = 'button';
+    skipBtn.addEventListener('click', goToNext);
+    right.appendChild(skipBtn);
+    nav.appendChild(right);
+    wrap.appendChild(nav);
+
+    stageEl.appendChild(wrap);
+  }
+
+  function animateNumber(targetEl, endVal) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      targetEl.textContent = String(endVal);
+      return;
+    }
+    var start = performance.now();
+    var dur = 750;
+    function tick(now) {
+      var t = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      targetEl.textContent = String(Math.round(endVal * eased));
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function renderResults() {
+    var saved = state.viewingSaved;
+    var metrics;
+    var wins;
+    var insights;
+    var last = null;
+
+    if (saved) {
+      if (saved.answers && typeof saved.answers === 'object') {
+        var liveAnswers = state.answers;
+        state.answers = saved.answers;
+        metrics = computeMetrics();
+        wins = topWins();
+        insights = buildInsights();
+        state.answers = liveAnswers;
+      } else {
+        metrics = {
+          answered: saved.answered || STEPS.length,
+          score: saved.score || 0,
+          pillars: (saved.pillars || []).map(function (p) {
+            return { pillar: { id: p.id, label: p.label, color: p.color || 'var(--ha-accent)' }, pct: p.pct || 0, done: p.done || 0 };
+          })
+        };
+        wins = (saved.wins || []).map(function (w) {
+          return {
+            pillar: { label: w.pillar || '', color: 'var(--ha-accent)' },
+            item: { win: w.win, effort: w.effort || 'quick win', tip: w.tip || '' },
+            currentLabel: w.currentLabel || '',
+            targetLabel: w.targetLabel || ''
+          };
+        });
+        insights = saved.insights || [{
+          title: 'earlier check-in snapshot',
+          body: 'this saved run was recorded before full answer snapshots were enabled. retake and save again to store full pattern analysis.'
+        }];
+      }
+      var allHist = loadHistory();
+      var sIdx = allHist.findIndex(function (x) { return x.id === saved.id; });
+      if (sIdx >= 0 && allHist[sIdx + 1]) last = allHist[sIdx + 1];
+    } else {
+      metrics = computeMetrics();
+      wins = topWins();
+      insights = buildInsights();
+      last = loadLast();
+    }
+
+    var tier = tierFor(metrics.score);
+    var activePillars = metrics.pillars.filter(function (p) { return p.done > 0; });
+    var strongest = activePillars.slice().sort(function (a, b) { return b.pct - a.pct; })[0];
+    var weakest = activePillars.slice().sort(function (a, b) { return a.pct - b.pct; })[0];
+
+    stageEl.textContent = '';
+    stageEl.appendChild(makeTrack(100, 'var(--ha-accent)'));
+
+    var wrap = el('div', 'ha-step-body ha-step-enter');
+
+    // Hero with animated SVG ring
+    var hero = el('div', 'ha-hero');
+    var ringWrap = el('div', 'ha-ring');
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 124 124');
+    var bgCircle = document.createElementNS(svgNS, 'circle');
+    bgCircle.setAttribute('class', 'ha-ring-bg');
+    bgCircle.setAttribute('cx', '62');
+    bgCircle.setAttribute('cy', '62');
+    bgCircle.setAttribute('r', '52');
+    var fgCircle = document.createElementNS(svgNS, 'circle');
+    fgCircle.setAttribute('class', 'ha-ring-fg');
+    fgCircle.setAttribute('cx', '62');
+    fgCircle.setAttribute('cy', '62');
+    fgCircle.setAttribute('r', '52');
+    fgCircle.setAttribute('stroke-dasharray', String(RING_CIRCUMFERENCE));
+    fgCircle.setAttribute('stroke-dashoffset', String(RING_CIRCUMFERENCE));
+    svg.appendChild(bgCircle);
+    svg.appendChild(fgCircle);
+    ringWrap.appendChild(svg);
+
+    var ringLabel = el('div', 'ha-ring-label');
+    var numEl = el('span', 'ha-ring-num', '0');
+    ringLabel.appendChild(numEl);
+    ringLabel.appendChild(el('span', 'ha-ring-sub', 'of 100'));
+    ringWrap.appendChild(ringLabel);
+    hero.appendChild(ringWrap);
+
+    var copy = el('div', 'ha-hero-copy');
+    var eyebrowText = saved
+      ? 'saved check-in · ' + saved.date + (saved.time ? ' · ' + saved.time : '')
+      : (metrics.answered < STEPS.length ? 'survey snapshot (' + metrics.answered + '/' + STEPS.length + ' answered)' : 'your survey analysis');
+    copy.appendChild(el('span', 'ha-eyebrow', eyebrowText));
+    copy.appendChild(el('h2', 'ha-tier-title', tier.label));
+    var summaryText = tier.line;
+    if (strongest && weakest && strongest.pillar.id !== weakest.pillar.id) {
+      summaryText += ' strongest area: ' + strongest.pillar.label + ' (' + strongest.pct + '%). biggest opportunity: ' + weakest.pillar.label + ' (' + weakest.pct + '%).';
+    }
+    copy.appendChild(el('p', 'ha-summary', summaryText));
+
+    if (last) {
+      var diff = metrics.score - last.score;
+      var dCls = 'ha-delta' + (diff > 0 ? ' up' : (diff < 0 ? ' down' : ''));
+      var refLabel = saved ? 'previous check-in' : 'last check-in';
+      var dTxt = diff === 0 ? 'same as ' + refLabel + ' (' + last.date + ')' : (diff > 0 ? '+' : '') + diff + ' pts vs ' + refLabel + ' (' + last.date + ')';
+      copy.appendChild(el('span', dCls, dTxt));
+    }
+    hero.appendChild(copy);
+    wrap.appendChild(hero);
+
+    // Pillar breakdown
+    var secPillars = el('div', 'ha-section');
+    secPillars.appendChild(el('h3', '', 'pillar breakdown'));
+    var pillarsGrid = el('div', 'ha-pillars');
+    metrics.pillars.forEach(function (ps, i) {
+      var card = el('div', 'ha-pillar');
+      card.style.setProperty('--c', ps.pillar.color);
+      card.style.animationDelay = (i * 55) + 'ms';
+      var pt = el('div', 'ha-pillar-top');
+      pt.appendChild(el('span', '', ps.pillar.label));
+      var rightMeta = el('span', '', '');
+      rightMeta.appendChild(el('b', '', ps.done ? (ps.pct + '%') : '—'));
+      rightMeta.appendChild(el('span', 'ha-pillar-status', ' · ' + pillarStatus(ps.pct, ps.done)));
+      pt.appendChild(rightMeta);
+
+      var bar = el('div', 'ha-pillar-bar');
+      var fill = el('span');
+      bar.appendChild(fill);
+      card.appendChild(pt);
+      card.appendChild(bar);
+      pillarsGrid.appendChild(card);
+
+      requestAnimationFrame(function () {
+        setTimeout(function () { fill.style.width = ps.pct + '%'; }, 60 + i * 60);
+      });
+    });
+    secPillars.appendChild(pillarsGrid);
+    wrap.appendChild(secPillars);
+
+    // Pattern analysis
+    var secInsights = el('div', 'ha-section');
+    secInsights.appendChild(el('h3', '', 'patterns spotted'));
+    var insList = el('ul', 'ha-insights');
+    insights.forEach(function (ins) {
+      var li = el('li', 'ha-insight');
+      li.appendChild(el('b', '', ins.title));
+      li.appendChild(el('p', '', ins.body));
+      insList.appendChild(li);
+    });
+    secInsights.appendChild(insList);
+    wrap.appendChild(secInsights);
+
+    // Low-hanging fruit recommendations
+    var secWins = el('div', 'ha-section');
+    secWins.appendChild(el('h3', '', 'low-hanging fruit (recommended first)'));
+    secWins.appendChild(el('p', 'ha-note', 'ranked by gap, real-world payoff, and how easy it is to change this week:'));
+    var winsList = el('ul', 'ha-wins');
+    if (!wins.length) {
+      var empty = el('li', 'ha-win');
+      empty.appendChild(el('b', '', 'nothing urgent flagged.'));
+      empty.appendChild(el('p', '', 'your answered habits look strong across the board — keep protecting what already works.'));
+      winsList.appendChild(empty);
+    } else {
+      wins.forEach(function (w, i) {
+        var li = el('li', 'ha-win');
+        li.style.setProperty('--c', w.pillar.color);
+        li.style.animationDelay = (i * 65) + 'ms';
+        var head = el('div', 'ha-win-head');
+        head.appendChild(el('b', '', w.item.win));
+        head.appendChild(el('span', 'ha-effort', w.pillar.label + ' · ' + w.item.effort));
+        li.appendChild(head);
+        if (w.currentLabel && w.targetLabel) {
+          li.appendChild(el('span', 'ha-shift', w.currentLabel + '  →  ' + w.targetLabel));
+        }
+        if (w.item.tip) {
+          li.appendChild(el('p', '', w.item.tip));
+        }
+        winsList.appendChild(li);
+      });
+    }
+    secWins.appendChild(winsList);
+    wrap.appendChild(secWins);
+
+    // 7-day starter plan
+    if (wins.length) {
+      var secPlan = el('div', 'ha-section');
+      secPlan.appendChild(el('h3', '', '7-day starter plan'));
+      var planGrid = el('div', 'ha-plan');
+      var labels = ['today', 'days 2–4', 'days 5–7'];
+      var defaults = [
+        { win: 'keep it light', tip: 'pick the one habit above that feels easiest and notice how you feel tomorrow.' },
+        { win: 'repeat & protect', tip: 'tie your new habit to an existing anchor (right after waking, lunch, or dinner).' },
+        { win: 'review & adjust', tip: 'retake this survey in a week and see which pillar nudged up first.' }
+      ];
+      for (var pIdx = 0; pIdx < 3; pIdx++) {
+        var src = wins[pIdx] ? { win: wins[pIdx].item.win, tip: wins[pIdx].item.tip } : defaults[pIdx];
+        var stepCard = el('div', 'ha-plan-step');
+        stepCard.appendChild(el('small', '', labels[pIdx]));
+        stepCard.appendChild(el('b', '', src.win));
+        stepCard.appendChild(el('p', '', src.tip));
+        planGrid.appendChild(stepCard);
+      }
+      secPlan.appendChild(planGrid);
+      wrap.appendChild(secPlan);
+    }
+
+    // Actions
+    var feedback = el('span', 'ha-saved');
+    feedback.setAttribute('aria-live', 'polite');
+    function flash(msg) {
+      feedback.textContent = msg;
+      setTimeout(function () { feedback.textContent = ''; }, 2200);
+    }
+
+    var actions = el('div', 'ha-actions');
+    if (saved) {
+      var backSavedBtn = el('button', 'btn', '← back to saved');
+      backSavedBtn.type = 'button';
+      backSavedBtn.addEventListener('click', function () {
+        state.viewingSaved = null;
+        state.dir = 'prev';
+        state.view = 'history';
+        render();
+      });
+      actions.appendChild(backSavedBtn);
+    } else {
+      var saveBtn = el('button', 'btn', 'save check-in');
+      saveBtn.type = 'button';
+      var histBtn = el('button', 'btn ghost', 'view saved (' + loadHistory().length + ')');
+      histBtn.type = 'button';
+      histBtn.addEventListener('click', function () { openHistory('results'); });
+
+      saveBtn.addEventListener('click', function () {
+        var now = new Date();
+        var date = now.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }).toLowerCase();
+        var time = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }).toLowerCase();
+        var answersCopy = {};
+        Object.keys(state.answers).forEach(function (k) { answersCopy[k] = state.answers[k]; });
+        var entry = {
+          id: now.getTime().toString(36) + Math.random().toString(36).slice(2, 6),
+          score: metrics.score,
+          date: date,
+          time: time,
+          answered: metrics.answered,
+          tier: tier.label,
+          answers: answersCopy,
+          insights: insights,
+          pillars: metrics.pillars.map(function (ps) {
+            return { id: ps.pillar.id, label: ps.pillar.label, pct: ps.pct, done: ps.done, color: ps.pillar.color };
+          }),
+          wins: wins.map(function (w) {
+            return {
+              win: w.item.win,
+              pillar: w.pillar.label,
+              effort: w.item.effort,
+              tip: w.item.tip,
+              currentLabel: w.currentLabel,
+              targetLabel: w.targetLabel
+            };
+          })
+        };
+        var list = loadHistory();
+        list.unshift(entry);
+        if (saveHistory(list)) {
+          try { window.localStorage.setItem(STORE_KEY, JSON.stringify({ score: metrics.score, date: date })); } catch (e) { /* ignore */ }
+          histBtn.textContent = 'view saved (' + Math.min(list.length, MAX_HISTORY) + ')';
+          flash('saved (' + metrics.score + '/100)');
+        } else {
+          flash('storage unavailable');
+        }
+      });
+
+      actions.appendChild(saveBtn);
+      actions.appendChild(histBtn);
+    }
+
+    var copyBtn = el('button', 'btn ghost', 'copy report');
+    copyBtn.type = 'button';
+    copyBtn.addEventListener('click', function () {
+      var lines = ['daily habit audit — ' + metrics.score + '/100 (' + tier.label + ')', ''];
+      metrics.pillars.forEach(function (ps) {
+        lines.push(ps.pillar.label + ': ' + (ps.done ? ps.pct + '%' : 'skipped'));
+      });
+      if (wins.length) {
+        lines.push('', 'low-hanging fruit:');
+        wins.forEach(function (w) { lines.push('- ' + w.item.win + ' (' + w.pillar.label + ', ' + w.item.effort + ')'); });
+      }
+      try {
+        navigator.clipboard.writeText(lines.join('\n')).then(
+          function () { flash('copied'); },
+          function () { flash('copy blocked'); }
+        );
+      } catch (e) {
+        flash('copy blocked');
+      }
+    });
+
+    var backBtn = el('button', 'btn ghost', '← review');
+    backBtn.type = 'button';
+    backBtn.addEventListener('click', goBack);
+
+    var retakeBtn = el('button', 'btn ghost', 'retake');
+    retakeBtn.type = 'button';
+    retakeBtn.addEventListener('click', function () {
+      state.viewingSaved = null;
+      state.answers = {};
+      state.index = 0;
+      state.dir = 'next';
+      state.view = 'question';
+      render();
+    });
+
+    actions.appendChild(copyBtn);
+    if (!saved) actions.appendChild(backBtn);
+    actions.appendChild(retakeBtn);
+    actions.appendChild(feedback);
+    wrap.appendChild(actions);
+
+    stageEl.appendChild(wrap);
+
+    // Kick off score ring + count-up animation
+    var targetOffset = RING_CIRCUMFERENCE * (1 - metrics.score / 100);
+    requestAnimationFrame(function () {
+      fgCircle.setAttribute('stroke-dashoffset', String(targetOffset));
+    });
+    animateNumber(numEl, metrics.score);
+  }
+
+  function renderHistory() {
+    var list = loadHistory();
+    stageEl.textContent = '';
+    stageEl.appendChild(makeTrack(100, 'var(--ha-accent)'));
+
+    var wrap = el('div', 'ha-step-body ha-step-next');
+
+    var head = el('div', 'ha-hist-head');
+    head.appendChild(el('h2', '', 'saved check-ins (' + list.length + ')'));
+    var backBtn = el('button', 'btn ghost', '← back');
+    backBtn.type = 'button';
+    backBtn.addEventListener('click', function () {
+      state.dir = 'prev';
+      state.view = state.prevView || 'intro';
+      render();
+    });
+    head.appendChild(backBtn);
+    wrap.appendChild(head);
+
+    if (!list.length) {
+      wrap.appendChild(el('p', 'ha-empty', 'no saved check-ins yet. finish a survey and click "save check-in" to track progress over time.'));
+      stageEl.appendChild(wrap);
+      return;
+    }
+
+    var ul = el('ul', 'ha-hist-list');
+    list.forEach(function (entry, idx) {
+      var isOpen = state.openId === entry.id;
+      var li = el('li', 'ha-hist-item' + (isOpen ? ' open' : ''));
+
+      var toggle = el('button', 'ha-hist-toggle');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-expanded', String(isOpen));
+
+      var left = el('span', 'ha-hist-left');
+      left.appendChild(el('span', 'ha-hist-date', entry.date + (entry.time ? ' · ' + entry.time : '')));
+      left.appendChild(el('span', 'ha-hist-tier', (entry.tier || '') + (entry.answered && entry.answered < STEPS.length ? ' (' + entry.answered + '/' + STEPS.length + ' answered)' : '')));
+      toggle.appendChild(left);
+
+      var right = el('span', 'ha-hist-right');
+      var older = list[idx + 1];
+      if (older && typeof older.score === 'number') {
+        var diff = entry.score - older.score;
+        var dCls = 'ha-delta' + (diff > 0 ? ' up' : (diff < 0 ? ' down' : ''));
+        var dTxt = diff === 0 ? '0' : (diff > 0 ? '+' : '') + diff;
+        right.appendChild(el('span', dCls, dTxt));
+      }
+      right.appendChild(el('span', 'ha-hist-score', entry.score + '/100'));
+      toggle.appendChild(right);
+
+      toggle.addEventListener('click', function () {
+        state.openId = isOpen ? null : entry.id;
+        renderHistory();
+      });
+      li.appendChild(toggle);
+
+      if (isOpen) {
+        var detail = el('div', 'ha-hist-detail');
+        if (Array.isArray(entry.pillars) && entry.pillars.length) {
+          var mini = el('div', 'ha-hist-mini');
+          entry.pillars.forEach(function (p) {
+            var box = el('div', 'ha-hist-pillar');
+            box.style.setProperty('--c', p.color || 'var(--ha-accent)');
+            box.appendChild(el('span', '', p.label));
+            box.appendChild(el('b', '', p.done ? (p.pct + '%') : '—'));
+            mini.appendChild(box);
+          });
+          detail.appendChild(mini);
+        }
+
+        if (Array.isArray(entry.wins) && entry.wins.length) {
+          var wTitle = el('span', 'ha-note', 'low-hanging fruit from this check-in:');
+          detail.appendChild(wTitle);
+          var wList = el('ul', 'ha-hist-wins');
+          entry.wins.forEach(function (w) {
+            wList.appendChild(el('li', '', w.win + ' (' + w.pillar + ' · ' + w.effort + ')'));
+          });
+          detail.appendChild(wList);
+        }
+
+        var foot = el('div', 'ha-hist-foot');
+        var viewBtn = el('button', 'btn ghost', 'view full analysis →');
+        viewBtn.type = 'button';
+        viewBtn.addEventListener('click', function () { openSavedAnalysis(entry); });
+        var delBtn = el('button', 'btn ghost', 'delete');
+        delBtn.type = 'button';
+        delBtn.addEventListener('click', function () {
+          var next = loadHistory().filter(function (x) { return x.id !== entry.id; });
+          saveHistory(next);
+          state.openId = next.length ? next[0].id : null;
+          renderHistory();
+        });
+        foot.appendChild(viewBtn);
+        foot.appendChild(delBtn);
+        detail.appendChild(foot);
+        li.appendChild(detail);
+      }
+
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+
+    var actions = el('div', 'ha-actions');
+    var clearBtn = el('button', 'btn ghost', 'clear all saved');
+    clearBtn.type = 'button';
+    clearBtn.addEventListener('click', function () {
+      try {
+        window.localStorage.removeItem(HISTORY_KEY);
+        window.localStorage.removeItem(STORE_KEY);
+      } catch (e) { /* ignore */ }
+      state.openId = null;
+      renderHistory();
+    });
+    actions.appendChild(clearBtn);
+    wrap.appendChild(actions);
+
+    stageEl.appendChild(wrap);
+  }
+
+  function render() {
+    if (state.view === 'intro') renderIntro();
+    else if (state.view === 'question') renderQuestion();
+    else if (state.view === 'history') renderHistory();
+    else renderResults();
+  }
+
+  /* ---------------------------------------------------------------
+     keyboard & init
+  ---------------------------------------------------------------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target && e.target.closest && e.target.closest('a, button')) return;
+    if (state.view === 'intro' && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      state.dir = 'next';
+      state.view = 'question';
+      state.index = 0;
+      render();
+      return;
+    }
+    if (state.view !== 'question') return;
+
+    if (e.key >= '1' && e.key <= '4') {
+      var idx = Number(e.key) - 1;
+      var btns = stageEl.querySelectorAll('.ha-choice');
+      if (btns[idx]) {
+        e.preventDefault();
+        pickAnswer(idx, btns[idx]);
+      }
+    } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+      e.preventDefault();
+      goBack();
+    } else if (e.key === 's' || e.key === 'S' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToNext();
+    }
+  });
+
+  render();
 })();

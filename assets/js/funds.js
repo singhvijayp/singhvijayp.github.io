@@ -73,7 +73,6 @@
     }
     window['Runner'] = Runner;
 
-
     /**
      * Default game width.
      * @const
@@ -129,7 +128,6 @@
         SPEED_DROP_COEFFICIENT: 3
     };
 
-
     /**
      * Default dimensions.
      * @enum {string}
@@ -138,7 +136,6 @@
         WIDTH: DEFAULT_WIDTH,
         HEIGHT: 150
     };
-
 
     /**
      * CSS class names.
@@ -154,7 +151,6 @@
         SNACKBAR_SHOW: 'snackbar-show',
         TOUCH_CONTROLLER: 'controller'
     };
-
 
     /**
      * Sprite definition layout of the spritesheet.
@@ -187,7 +183,6 @@
         }
     };
 
-
     /**
      * Sound FX. Reference to the ID of the audio tag on interstitial page.
      * @enum {string}
@@ -198,7 +193,6 @@
         SCORE: 'offline-sound-reached'
     };
 
-
     /**
      * Key code mapping.
      * @enum {Object}
@@ -208,7 +202,6 @@
         DUCK: { '40': 1 },  // Down
         RESTART: { '13': 1 }  // Enter
     };
-
 
     /**
      * Runner event names.
@@ -229,7 +222,6 @@
         FOCUS: 'focus',
         LOAD: 'load'
     };
-
 
     Runner.prototype = {
         /**
@@ -470,8 +462,8 @@
                     'to { width: ' + this.dimensions.WIDTH + 'px }' +
                     '}';
 
-                // create a style sheet to put the keyframe rule in 
-                // and then place the style sheet in the html head    
+                // create a style sheet to put the keyframe rule in
+                // and then place the style sheet in the html head
                 var sheet = document.createElement('style');
                 sheet.innerHTML = keyframes;
                 document.head.appendChild(sheet);
@@ -491,7 +483,6 @@
                 this.restart();
             }
         },
-
 
         /**
          * Update the game status to started.
@@ -707,7 +698,6 @@
             }
         },
 
-
         /**
          * Process key up.
          * @param {Event} e
@@ -874,7 +864,6 @@
         }
     };
 
-
     /**
      * Updates the canvas size taking into
      * account the backing store pixel ratio and
@@ -920,7 +909,6 @@
         return false;
     };
 
-
     /**
      * Get random number.
      * @param {number} min
@@ -931,7 +919,6 @@
         return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
-
     /**
      * Vibrate on mobile devices.
      * @param {number} duration Duration of the vibration in milliseconds.
@@ -941,7 +928,6 @@
             window.navigator.vibrate(duration);
         }
     }
-
 
     /**
      * Create canvas element.
@@ -962,7 +948,6 @@
         return canvas;
     }
 
-
     /**
      * Decodes the base 64 audio to ArrayBuffer used by Web Audio.
      * @param {string} base64String
@@ -979,7 +964,6 @@
         return bytes.buffer;
     }
 
-
     /**
      * Return the current timestamp.
      * @return {number}
@@ -988,9 +972,7 @@
         return IS_IOS ? new Date().getTime() : performance.now();
     }
 
-
     //******************************************************************************
-
 
     /**
      * Game over panel.
@@ -1010,7 +992,6 @@
         this.draw();
     };
 
-
     /**
      * Dimensions used in the panel.
      * @enum {number}
@@ -1023,7 +1004,6 @@
         RESTART_WIDTH: 36,
         RESTART_HEIGHT: 32
     };
-
 
     GameOverPanel.prototype = {
         /**
@@ -1099,10 +1079,8 @@
                 restartSourceWidth, restartSourceHeight,
                 restartTargetX, restartTargetY + 10, dimensions.RESTART_WIDTH,
                 dimensions.RESTART_HEIGHT);
-
         }
     };
-
 
     //******************************************************************************
 
@@ -1166,7 +1144,6 @@
         return false;
     };
 
-
     /**
      * Adjust the collision box.
      * @param {!CollisionBox} box The original box.
@@ -1181,7 +1158,6 @@
             box.height);
     };
 
-
     /**
      * Draw the collision boxes for debug.
      */
@@ -1195,7 +1171,6 @@
             obstacleBox.width, obstacleBox.height);
         canvasCtx.restore();
     };
-
 
     /**
      * Compare two collision boxes for a collision.
@@ -1222,7 +1197,6 @@
         return crashed;
     };
 
-
     //******************************************************************************
 
     /**
@@ -1239,7 +1213,6 @@
         this.height = h;
     };
 
-
     //******************************************************************************
 
     /**
@@ -1254,7 +1227,6 @@
      */
     function Obstacle(canvasCtx, type, spriteImgPos, dimensions,
         gapCoefficient, speed, opt_xOffset) {
-
         this.canvasCtx = canvasCtx;
         this.spritePos = spriteImgPos;
         this.typeConfig = type;
@@ -1287,7 +1259,6 @@
      * @const
      */
     Obstacle.MAX_OBSTACLE_LENGTH = 3,
-
 
         Obstacle.prototype = {
             /**
@@ -1433,7 +1404,6 @@
             }
         };
 
-
     /**
      * Obstacle definitions.
      * minGap: minimum pixel space betweeen obstacles.
@@ -1492,7 +1462,6 @@
         }
     ];
 
-
     //******************************************************************************
     /**
      * T-rex game character.
@@ -1530,7 +1499,6 @@
         this.init();
     };
 
-
     /**
      * T-rex player config.
      * @enum {number}
@@ -1551,7 +1519,6 @@
         WIDTH_DUCK: 59
     };
 
-
     /**
      * Used in collision detection.
      * @type {Array<CollisionBox>}
@@ -1570,7 +1537,6 @@
         ]
     };
 
-
     /**
      * Animation states.
      * @enum {string}
@@ -1588,7 +1554,6 @@
      * @const
      */
     Trex.BLINK_TIMING = 7000;
-
 
     /**
      * Animation config for different states.
@@ -1616,7 +1581,6 @@
             msPerFrame: 1000 / 8
         }
     };
-
 
     Trex.prototype = {
         /**
@@ -1856,7 +1820,6 @@
         }
     };
 
-
     //******************************************************************************
 
     /**
@@ -1891,7 +1854,6 @@
         this.init(canvasWidth);
     };
 
-
     /**
      * @enum {number}
      */
@@ -1901,14 +1863,12 @@
         DEST_WIDTH: 11
     };
 
-
     /**
      * Y positioning of the digits in the sprite sheet.
      * X position is always 0.
      * @type {Array<number>}
      */
     DistanceMeter.yPos = [0, 13, 27, 40, 53, 67, 80, 93, 107, 120];
-
 
     /**
      * Distance meter config.
@@ -1930,7 +1890,6 @@
         // Flash iterations for achievement animation.
         FLASH_ITERATIONS: 3
     };
-
 
     DistanceMeter.prototype = {
         /**
@@ -2117,7 +2076,6 @@
         }
     };
 
-
     //******************************************************************************
 
     /**
@@ -2141,7 +2099,6 @@
         this.init();
     };
 
-
     /**
      * Cloud object config.
      * @enum {number}
@@ -2154,7 +2111,6 @@
         MIN_SKY_LEVEL: 71,
         WIDTH: 46
     };
-
 
     Cloud.prototype = {
         /**
@@ -2212,7 +2168,6 @@
             return this.xPos + Cloud.config.WIDTH > 0;
         }
     };
-
 
     //******************************************************************************
 
@@ -2366,9 +2321,7 @@
             this.opacity = 0;
             this.update(false);
         }
-
     };
-
 
     //******************************************************************************
 
@@ -2395,7 +2348,6 @@
         this.draw();
     };
 
-
     /**
      * Horizon line dimensions.
      * @enum {number}
@@ -2406,13 +2358,11 @@
         YPOS: 127
     };
 
-
     HorizonLine.prototype = {
         /**
          * Set the source dimensions of the horizon line.
          */
         setSourceDimensions: function () {
-
             for (var dimension in HorizonLine.dimensions) {
                 if (IS_HIDPI) {
                     if (dimension != 'YPOS') {
@@ -2498,7 +2448,6 @@
         }
     };
 
-
     //******************************************************************************
 
     /**
@@ -2531,7 +2480,6 @@
         this.init();
     };
 
-
     /**
      * Horizon config.
      * @enum {number}
@@ -2543,7 +2491,6 @@
         HORIZON_HEIGHT: 16,
         MAX_CLOUDS: 6
     };
-
 
     Horizon.prototype = {
         /**
@@ -2719,7 +2666,6 @@
         }
     };
 })();
-
 
 function onDocumentLoad() {
     new Runner('.interstitial-wrapper');
