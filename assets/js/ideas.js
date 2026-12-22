@@ -4917,8 +4917,32 @@
   var fmt = function (s) {
     return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
   };
+  var STAR_KEY = 'cheatsheets-starred-v1';
+  var starred = loadStars();
   var S = { tech: 'linux', sec: 'all', q: '' };
   var toastT = null;
+
+  function loadStars() {
+    try {
+      var raw = localStorage.getItem(STAR_KEY);
+      var obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === 'object') ? obj : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveStars() {
+    try { localStorage.setItem(STAR_KEY, JSON.stringify(starred)); } catch (_) {}
+  }
+
+  function starKey(tech, cmd) {
+    return tech + '::' + cmd;
+  }
+
+  function starCount() {
+    return Object.keys(starred).length;
+  }
 
   function toast(m) {
     if (!toastEl) return;
@@ -4929,12 +4953,27 @@
   }
 
   function view() {
-    var D = SHEET[S.tech];
     var q = S.q.trim().toLowerCase();
+    if (S.tech === 'starred') {
+      var secs = [];
+      TECHS.forEach(function (t) {
+        if (S.sec !== 'all' && S.sec !== t) return;
+        SHEET[t].sections.forEach(function (s) {
+          var rows = s.rows.filter(function (r) {
+            return starred[starKey(t, r[0])] &&
+              (!q || (t + ' ' + s.t + ' ' + r[0] + ' ' + r[1]).toLowerCase().indexOf(q) >= 0);
+          });
+          if (rows.length) secs.push({ tech: t, s: { t: t + ' · ' + s.t, lv: s.lv }, rows: rows });
+        });
+      });
+      return { secs: secs, watch: [] };
+    }
+    var D = SHEET[S.tech];
     var secs = D.sections.map(function (s, i) { return { s: s, i: i }; });
     if (S.sec !== 'all') secs = secs.filter(function (x) { return String(x.i) === S.sec; });
     secs = secs.map(function (x) {
       return {
+        tech: S.tech,
         s: x.s,
         i: x.i,
         rows: x.s.rows.filter(function (r) {
@@ -4947,31 +4986,58 @@
   }
 
   function render() {
-    techsEl.innerHTML = TECHS.map(function (t) {
-      var on = t === S.tech;
+    var sc = starCount();
+    var pillList = TECHS.map(function (t) { return [t, t]; });
+    pillList.push(['starred', sc ? '★ starred (' + sc + ')' : '★ starred']);
+
+    techsEl.innerHTML = pillList.map(function (p) {
+      var on = p[0] === S.tech;
       return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') +
-        '" class="cs-pill' + (on ? ' on' : '') + '" data-cs-act="tech" data-v="' + esc(t) + '">' + esc(t) + '</button>';
+        '" class="cs-pill' + (on ? ' on' : '') + '" data-cs-act="tech" data-v="' + esc(p[0]) + '">' + esc(p[1]) + '</button>';
     }).join('');
 
-    var D = SHEET[S.tech];
-    var chipList = [['all', 'all topics']].concat(D.sections.map(function (s, i) { return [String(i), s.t]; }));
+    var chipList;
+    if (S.tech === 'starred') {
+      var starredTechs = TECHS.filter(function (t) {
+        return SHEET[t].sections.some(function (s) {
+          return s.rows.some(function (r) { return starred[starKey(t, r[0])]; });
+        });
+      });
+      chipList = [['all', 'all saved']].concat(starredTechs.map(function (t) { return [t, t]; }));
+    } else {
+      var D = SHEET[S.tech];
+      chipList = [['all', 'all topics']].concat(D.sections.map(function (s, i) { return [String(i), s.t]; }));
+    }
     chipsEl.innerHTML = chipList.map(function (c) {
       var on = c[0] === S.sec;
       return '<button type="button" aria-pressed="' + (on ? 'true' : 'false') +
-        '" class="cs-chip' + (on ? ' on' : '') + '" data-cs-act="sec" data-v="' + c[0] + '">' + esc(c[1]) + '</button>';
+        '" class="cs-chip' + (on ? ' on' : '') + '" data-cs-act="sec" data-v="' + esc(c[0]) + '">' + esc(c[1]) + '</button>';
     }).join('');
 
     var v = view();
     var n = v.secs.reduce(function (a, x) { return a + x.rows.length; }, 0);
     if (countEl) countEl.textContent = n + (n === 1 ? ' command' : ' commands');
 
+    var emptyMsg = (S.tech === 'starred' && !sc)
+      ? 'no saved commands yet. click ☆ on any command to star it.'
+      : 'nothing matches "' + esc(S.q) + '" in ' + esc(S.tech) + '. try fewer letters.';
+
     stageEl.innerHTML = (v.secs.length || v.watch.length)
       ? '<div class="cs-grid">' +
         v.secs.map(function (x) {
           return '<section class="cs-sec"><div class="cs-sec-h"><h2>' + esc(x.s.t) + '</h2><span>' + esc(x.s.lv) + '</span></div>' +
             x.rows.map(function (r) {
-              return '<button type="button" class="cs-row" data-cs-act="copy" data-c="' + esc(r[0]) +
-                '" aria-label="copy ' + esc(r[0]) + '"><code>' + esc(r[0]) + '</code><small>' + esc(r[1]) + '</small></button>';
+              var k = starKey(x.tech, r[0]);
+              var isStar = !!starred[k];
+              return '<div class="cs-row">' +
+                '<div class="cs-row-main"><code>' + esc(r[0]) + '</code><small>' + esc(r[1]) + '</small></div>' +
+                '<div class="cs-row-actions">' +
+                  '<button type="button" class="cs-btn cs-star' + (isStar ? ' on' : '') + '" data-cs-act="star" data-k="' + esc(k) +
+                    '" aria-pressed="' + (isStar ? 'true' : 'false') + '" aria-label="' + (isStar ? 'unstar ' : 'star ') + esc(r[0]) +
+                    '" title="' + (isStar ? 'remove from saved' : 'save command') + '">' + (isStar ? '★' : '☆') + '</button>' +
+                  '<button type="button" class="cs-btn cs-copy" data-cs-act="copy" data-c="' + esc(r[0]) +
+                    '" aria-label="copy ' + esc(r[0]) + '" title="copy command">copy</button>' +
+                '</div></div>';
             }).join('') + '</section>';
         }).join('') +
         (v.watch.length
@@ -4979,10 +5045,21 @@
             v.watch.map(function (w) { return '<li>' + fmt(w) + '</li>'; }).join('') + '</ul></section>'
           : '') +
         '</div>'
-      : '<p class="cs-empty">nothing matches "' + esc(S.q) + '" in ' + esc(S.tech) + '. try fewer letters.</p>';
+      : '<p class="cs-empty">' + emptyMsg + '</p>';
   }
 
-  function copy(text) {
+  function copy(text, btn) {
+    var markCopied = function () {
+      toast('copied');
+      if (!btn) return;
+      btn.textContent = 'copied';
+      btn.classList.add('copied');
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () {
+        btn.textContent = 'copy';
+        btn.classList.remove('copied');
+      }, 1200);
+    };
     var fallback = function () {
       var ta = document.createElement('textarea');
       ta.value = text;
@@ -4993,10 +5070,11 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (_) {}
       ta.remove();
-      toast(ok ? 'copied' : 'select the text to copy');
+      if (ok) markCopied();
+      else toast('select the text to copy');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { toast('copied'); }, fallback);
+      navigator.clipboard.writeText(text).then(markCopied, fallback);
     } else {
       fallback();
     }
@@ -5018,7 +5096,18 @@
       S.sec = b.dataset.v;
       render();
     } else if (a === 'copy') {
-      copy(b.dataset.c);
+      copy(b.dataset.c, b);
+    } else if (a === 'star') {
+      var k = b.dataset.k;
+      if (starred[k]) {
+        delete starred[k];
+        toast('removed');
+      } else {
+        starred[k] = true;
+        toast('saved');
+      }
+      saveStars();
+      render();
     }
   });
 
@@ -5041,7 +5130,7 @@
 
   window.addEventListener('hashchange', function () {
     var t = decodeURIComponent(location.hash.slice(1));
-    if (SHEET[t] && t !== S.tech) {
+    if ((SHEET[t] || t === 'starred') && t !== S.tech) {
       S.tech = t;
       S.sec = 'all';
       render();
@@ -5049,6 +5138,6 @@
   });
 
   var h = decodeURIComponent(location.hash.slice(1));
-  S.tech = SHEET[h] ? h : 'linux';
+  S.tech = (SHEET[h] || h === 'starred') ? h : 'linux';
   render();
 })();
