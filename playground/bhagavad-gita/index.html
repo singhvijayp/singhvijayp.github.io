@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Complete Bhagavad Gita reader — all 18 chapters and 700 shlokas with Sanskrit Devanagari, transliteration, English translation, and explanation.">
+  <title>bhagavad gita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;500;600&display=swap">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
+</head>
+
+<body class="gita-page">
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <button type="button" class="theme-icon" aria-label="Toggle color theme">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <main class="gita-reader">
+    <header class="gita-book-head">
+      <h1 id="gita-book-title">Book 1</h1>
+      <p class="gita-book-sub" id="gita-book-sub"></p>
+    </header>
+
+    <div class="gita-col-headers" id="gita-col-headers">
+      <span></span>
+      <span class="gita-col-label">English translation</span>
+      <span class="gita-col-label">Explanation</span>
+    </div>
+
+    <div id="gita-stage" aria-live="polite"></div>
+    <noscript>this reader needs JavaScript to run.</noscript>
+  </main>
+
+  <div class="gita-dock" role="navigation" aria-label="Chapter and verse navigation">
+    <div class="gita-dock-select-wrap">
+      <select id="gita-book-select" aria-label="Select book"></select>
+    </div>
+    <div class="gita-dock-select-wrap">
+      <select id="gita-verse-select" aria-label="Select verse"></select>
+    </div>
+    <button type="button" class="gita-dock-icon" id="gita-search-btn" title="Find in chapter" aria-label="Find in chapter">
+      <i class="fas fa-search" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="gita-dock-icon" id="gita-saved-btn" title="Saved shlokas" aria-label="Saved shlokas" aria-pressed="false">
+      <i class="far fa-bookmark" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div class="gita-search-bar" id="gita-search-bar" hidden>
+    <input type="search" id="gita-search-input" placeholder="filter loaded verses in this book…" aria-label="Filter verses">
+    <button type="button" class="gita-dock-icon" id="gita-search-close" aria-label="Close search">✕</button>
+  </div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/gita.js"></script>
+</body>
+
+</html>

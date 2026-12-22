@@ -20,112 +20,145 @@
     </div>
 
     <!-- HEADER -->
-    <header class="philosophy-heading">
-        <h1>philosophy</h1>
-        <p>small thoughts on building, learning, and life.</p>
+    <header class="philosophy-header">
+        <h1 class="philosophy-tag">philosophy</h1>
+        <div class="philosophy-subtitle">
+            thinkers, schools, and ideas i keep coming back to — from stoicism and materialism to existentialism.
+        </div>
     </header>
 
-    <!-- TOPICS -->
-    <div class="philosophy-layout">
-        <nav class="philosophy-sidebar" aria-label="Philosophy topics">
-            <div class="philosophy-sidebar-heading">
-                <span>the notes</span>
-                <span>01 - 05</span>
+    <!-- GRID -->
+    <main class="philosophy-grid">
+        <article class="philosophy-card">
+            <div class="philosophy-card-top">
+                <span class="philosophy-label">[stoicism]</span>
+                <span class="philosophy-era">c. 50 – 135 ce</span>
             </div>
-
-            <button class="philosophy-link active" type="button" aria-pressed="true" data-number="01"
-                data-title="building"
-                data-text="good software should feel invisible. the interface disappears and only intent remains.">
-                <span class="philosophy-topic-number">01</span>
-                <span>building</span>
-                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
-            </button>
-
-            <button class="philosophy-link" type="button" aria-pressed="false" data-number="02" data-title="learning"
-                data-text="depth matters more than speed. understanding something slowly is still understanding.">
-                <span class="philosophy-topic-number">02</span>
-                <span>learning</span>
-                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
-            </button>
-
-            <button class="philosophy-link" type="button" aria-pressed="false" data-number="03" data-title="internet"
-                data-text="the internet rewards noise but meaningful work usually happens quietly.">
-                <span class="philosophy-topic-number">03</span>
-                <span>internet</span>
-                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
-            </button>
-
-            <button class="philosophy-link" type="button" aria-pressed="false" data-number="04" data-title="life"
-                data-text="most people need less information and more uninterrupted time.">
-                <span class="philosophy-topic-number">04</span>
-                <span>life</span>
-                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
-            </button>
-
-            <button class="philosophy-link" type="button" aria-pressed="false" data-number="05" data-title="design"
-                data-text="simplicity is difficult because clarity requires thought.">
-                <span class="philosophy-topic-number">05</span>
-                <span>design</span>
-                <span class="philosophy-topic-indicator" aria-hidden="true"></span>
-            </button>
-        </nav>
-
-        <article class="philosophy-content" aria-live="polite">
-            <div class="philosophy-card-meta">
-                <span>current thought</span>
-                <span id="philosophyNumber">01 / 05</span>
-            </div>
-
-            <h2 id="philosophyTitle">building</h2>
-            <p class="philosophy-text" id="philosophyText">
-                good software should feel invisible. the interface disappears and only intent remains.
+            <h2>epictetus</h2>
+            <blockquote class="philosophy-quote">
+                “make the best use of what is in your power, and take the rest as it happens.”
+            </blockquote>
+            <p class="philosophy-note">
+                from the <em>enchiridion</em>: freedom begins the moment you separate what is up to you — your
+                judgments, choices, and effort — from everything outside your control.
             </p>
-
-            <div class="philosophy-card-footer">
-                <span class="philosophy-card-mark" aria-hidden="true"></span>
-                <span>ideas change as i do</span>
-            </div>
         </article>
-    </div>
 
-    <div class="quick-nav philosophy-quick-nav">
+        <article class="philosophy-card">
+            <div class="philosophy-card-top">
+                <span class="philosophy-label">[materialism]</span>
+                <span class="philosophy-era">1818 – 1883</span>
+            </div>
+            <h2>karl marx</h2>
+            <blockquote class="philosophy-quote">
+                “the philosophers have only interpreted the world, in various ways; the point, however, is to change
+                it.”
+            </blockquote>
+            <p class="philosophy-note">
+                from <em>theses on feuerbach</em>: ideas do not float above reality — material conditions, labor, and
+                social structures shape how we live and think, and theory only matters when tested in practice.
+            </p>
+        </article>
+
+        <article class="philosophy-card">
+            <div class="philosophy-card-top">
+                <span class="philosophy-label">[stoicism]</span>
+                <span class="philosophy-era">121 – 180 ce</span>
+            </div>
+            <h2>marcus aurelius</h2>
+            <blockquote class="philosophy-quote">
+                “you have power over your mind — not outside events. realize this, and you will find strength.”
+            </blockquote>
+            <p class="philosophy-note">
+                from <em>meditations</em>: written as private reminders rather than for an audience — keep your inner
+                citadel steady, do the work in front of you, and treat obstacles as material for action.
+            </p>
+        </article>
+
+        <article class="philosophy-card">
+            <div class="philosophy-card-top">
+                <span class="philosophy-label">[karma yoga]</span>
+                <span class="philosophy-era">vedanta</span>
+            </div>
+            <h2>bhagavad gita</h2>
+            <blockquote class="philosophy-quote">
+                “you have a right to perform your prescribed duty, but you are not entitled to the fruits of action.”
+            </blockquote>
+            <p class="philosophy-note">
+                <em>nishkama karma</em>: give your full attention to the craft and the effort itself, without letting
+                anxiety over outcomes paralyze or corrupt the work.
+            </p>
+        </article>
+
+        <article class="philosophy-card">
+            <div class="philosophy-card-top">
+                <span class="philosophy-label">[existentialism]</span>
+                <span class="philosophy-era">1844 – 1900</span>
+            </div>
+            <h2>friedrich nietzsche</h2>
+            <blockquote class="philosophy-quote">
+                “he who has a why to live for can bear almost any how.”
+            </blockquote>
+            <p class="philosophy-note">
+                meaning isn’t handed down pre-packaged; it is forged through struggle, discipline, and <em>amor fati</em>
+                — loving fate enough to turn difficulty into fuel.
+            </p>
+        </article>
+
+        <article class="philosophy-card">
+            <div class="philosophy-card-top">
+                <span class="philosophy-label">[absurdism]</span>
+                <span class="philosophy-era">1913 – 1960</span>
+            </div>
+            <h2>albert camus</h2>
+            <blockquote class="philosophy-quote">
+                “one must imagine sisyphus happy.”
+            </blockquote>
+            <p class="philosophy-note">
+                from <em>the myth of sisyphus</em>: the universe owes us no built-in answers, yet facing that silence
+                with lucidity — and choosing to keep pushing anyway — is its own quiet revolt.
+            </p>
+        </article>
+
+        <article class="philosophy-card">
+            <div class="philosophy-card-top">
+                <span class="philosophy-label">[existentialism]</span>
+                <span class="philosophy-era">1821 – 1881</span>
+            </div>
+            <h2>fyodor dostoevsky</h2>
+            <blockquote class="philosophy-quote">
+                “to live without hope is to cease to live.”
+            </blockquote>
+            <p class="philosophy-note">
+                human beings aren’t neat rational machines; conscience, contradiction, and empathy matter more than cold
+                abstractions about how people ought to behave.
+            </p>
+        </article>
+
+        <article class="philosophy-card">
+            <div class="philosophy-card-top">
+                <span class="philosophy-label">[the absurd]</span>
+                <span class="philosophy-era">1883 – 1924</span>
+            </div>
+            <h2>franz kafka</h2>
+            <blockquote class="philosophy-quote">
+                “a book must be the axe for the frozen sea within us.”
+            </blockquote>
+            <p class="philosophy-note">
+                on alienation and modern systems: when institutions and routines feel impenetrable, clarity and honesty
+                are how you stay awake inside them.
+            </p>
+        </article>
+    </main>
+
+    <!-- QUICK LINKS -->
+    <div class="quick-nav">
         <a href="/about/">about</a>
+        <a href="/recommendations/">recommendations</a>
         <a href="/projects/">projects</a>
     </div>
 
     <script src="/assets/js/main.js"></script>
-    <script>
-
-        const philosophyLinks = [...document.querySelectorAll('.philosophy-link')];
-        const philosophyTitle = document.getElementById('philosophyTitle');
-        const philosophyText = document.getElementById('philosophyText');
-        const philosophyNumber = document.getElementById('philosophyNumber');
-        let philosophyTransition;
-
-        philosophyLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (link.classList.contains('active')) return;
-
-                philosophyLinks.forEach(topic => {
-                    topic.classList.remove('active');
-                    topic.setAttribute('aria-pressed', 'false');
-                });
-
-                link.classList.add('active');
-                link.setAttribute('aria-pressed', 'true');
-                philosophyText.classList.add('is-changing');
-                clearTimeout(philosophyTransition);
-
-                philosophyTransition = setTimeout(() => {
-                    philosophyTitle.textContent = link.dataset.title;
-                    philosophyText.textContent = link.dataset.text;
-                    philosophyNumber.textContent = `${link.dataset.number} / ${String(philosophyLinks.length).padStart(2, '0')}`;
-                    philosophyText.classList.remove('is-changing');
-                }, 150);
-            });
-        });
-
-    </script>
 </body>
 
 </html>
