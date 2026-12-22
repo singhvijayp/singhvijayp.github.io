@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="A cheatsheet for SQL, Git, HTML, Python, Linux, Bash, Networking, Nmap, Wireshark, Metasploit, Burp Suite, and Web Security. Commands grouped by topic with one-line meanings, gotchas, topic filter chips, live search, and tap-to-copy.">
+  <title>cheatsheets</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
+</head>
+
+<body class="cheatsheets-page">
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <button type="button" class="theme-icon" aria-label="Toggle color theme">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <main class="cheatsheets-main">
+    <h1>cheatsheets</h1>
+    <p class="sub">every command in one place. tap a line to copy it.</p>
+
+    <div class="cs-pills" id="cs-techs" role="tablist" aria-label="technology"></div>
+    <div class="cs-bar">
+      <input class="cs-find" id="cs-find" type="search" placeholder="search commands" aria-label="search commands" autocomplete="off">
+      <span class="cs-count" id="cs-count" aria-live="polite"></span>
+    </div>
+    <div class="cs-chips" id="cs-chips" aria-label="topics"></div>
+    <div id="cs-stage"></div>
+    <p class="cs-foot">topics run from basics to advanced. printing from a browser gives a compact paper layout.</p>
+    <noscript>this cheatsheets page needs JavaScript to run.</noscript>
+  </main>
+
+  <div class="cs-toast" id="cs-toast" hidden></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/ideas.js"></script>
+</body>
+
+</html>

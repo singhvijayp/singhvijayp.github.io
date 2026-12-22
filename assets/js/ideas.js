@@ -1251,10 +1251,10 @@
     var txt = state.notes.map(function (n) {
       return n.topic + ' (' + n.lab + ', ' + fmt(n.ts) + ')\n' + n.summary;
     }).join('\n\n') + (
-      state.questions.length
-        ? '\n\nquestions\n' + state.questions.map(function (q) { return (q.done ? '[x] ' : '[ ] ') + q.text; }).join('\n')
-        : ''
-    );
+        state.questions.length
+          ? '\n\nquestions\n' + state.questions.map(function (q) { return (q.done ? '[x] ' : '[ ] ') + q.text; }).join('\n')
+          : ''
+      );
     var note = $('copied');
     try {
       navigator.clipboard.writeText(txt).then(
@@ -2496,5 +2496,2559 @@
     }
   });
 
+  render();
+})();
+
+/* =================================================================
+   cheatsheets
+   ================================================================= */
+(function () {
+  'use strict';
+
+  var techsEl = document.getElementById('cs-techs');
+  var chipsEl = document.getElementById('cs-chips');
+  var findEl = document.getElementById('cs-find');
+  var countEl = document.getElementById('cs-count');
+  var stageEl = document.getElementById('cs-stage');
+  var toastEl = document.getElementById('cs-toast');
+  if (!techsEl || !chipsEl || !findEl || !stageEl) return;
+
+  /* ---------------------------------------------------------------
+     data (from cheat.html)
+  ---------------------------------------------------------------- */
+  const SHEET = {
+      "sql":  {
+                  "sections":  [
+                                   {
+                                       "t":  "tables and select",
+                                       "lv":  "start",
+                                       "rows":  [
+                                                    [
+                                                        "SELECT cols FROM t",
+                                                        "read columns from a table"
+                                                    ],
+                                                    [
+                                                        "SELECT *",
+                                                        "all columns"
+                                                    ],
+                                                    [
+                                                        "AS alias",
+                                                        "rename a column"
+                                                    ],
+                                                    [
+                                                        "DISTINCT",
+                                                        "remove duplicate rows"
+                                                    ],
+                                                    [
+                                                        "-- text",
+                                                        "comment"
+                                                    ],
+                                                    [
+                                                        "SELECT * FROM users;",
+                                                        "every column"
+                                                    ],
+                                                    [
+                                                        "SELECT name, email FROM users;",
+                                                        "chosen columns"
+                                                    ],
+                                                    [
+                                                        "SELECT name AS full_name FROM users;",
+                                                        "rename in the result"
+                                                    ],
+                                                    [
+                                                        "SELECT DISTINCT city FROM users;",
+                                                        "unique values"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "filter and sort",
+                                       "lv":  "start",
+                                       "rows":  [
+                                                    [
+                                                        "WHERE cond",
+                                                        "filter rows"
+                                                    ],
+                                                    [
+                                                        "AND / OR / NOT",
+                                                        "combine conditions"
+                                                    ],
+                                                    [
+                                                        "IN (a, b)",
+                                                        "match any listed value"
+                                                    ],
+                                                    [
+                                                        "LIKE \u0027a%\u0027",
+                                                        "pattern match"
+                                                    ],
+                                                    [
+                                                        "ORDER BY col DESC",
+                                                        "sort high to low"
+                                                    ],
+                                                    [
+                                                        "LIMIT n",
+                                                        "cap the rows"
+                                                    ],
+                                                    [
+                                                        "WHERE name LIKE \u0027A%\u0027",
+                                                        "starts with A"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "changing data and creating tables",
+                                       "lv":  "start",
+                                       "rows":  [
+                                                    [
+                                                        "INSERT INTO t (a,b) VALUES (1,2)",
+                                                        "add a row"
+                                                    ],
+                                                    [
+                                                        "UPDATE t SET a = 1 WHERE ...",
+                                                        "change rows"
+                                                    ],
+                                                    [
+                                                        "DELETE FROM t WHERE ...",
+                                                        "remove rows"
+                                                    ],
+                                                    [
+                                                        "CREATE TABLE t (...)",
+                                                        "define a table"
+                                                    ],
+                                                    [
+                                                        "PRIMARY KEY",
+                                                        "unique row identity"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "joins",
+                                       "lv":  "build",
+                                       "rows":  [
+                                                    [
+                                                        "JOIN b ON a.id = b.a_id",
+                                                        "match rows across tables"
+                                                    ],
+                                                    [
+                                                        "LEFT JOIN",
+                                                        "keep every left row"
+                                                    ],
+                                                    [
+                                                        "WHERE b.id IS NULL",
+                                                        "rows with no match"
+                                                    ],
+                                                    [
+                                                        "UNION ALL",
+                                                        "stack results"
+                                                    ],
+                                                    [
+                                                        "alias t x",
+                                                        "short table names"
+                                                    ],
+                                                    [
+                                                        "JOIN / INNER JOIN",
+                                                        "only rows that match on both sides"
+                                                    ],
+                                                    [
+                                                        "RIGHT JOIN",
+                                                        "the mirror of left"
+                                                    ],
+                                                    [
+                                                        "FULL JOIN",
+                                                        "everything from both sides"
+                                                    ],
+                                                    [
+                                                        "WHERE o.id IS NULL;",
+                                                        "users with no orders"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "grouping and aggregates",
+                                       "lv":  "build",
+                                       "rows":  [
+                                                    [
+                                                        "COUNT(*)",
+                                                        "number of rows"
+                                                    ],
+                                                    [
+                                                        "SUM(x) AVG(x)",
+                                                        "total and average"
+                                                    ],
+                                                    [
+                                                        "GROUP BY col",
+                                                        "one result row per value"
+                                                    ],
+                                                    [
+                                                        "HAVING cond",
+                                                        "filter groups"
+                                                    ],
+                                                    [
+                                                        "COUNT(DISTINCT x)",
+                                                        "unique values"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "subqueries and ctes",
+                                       "lv":  "build",
+                                       "rows":  [
+                                                    [
+                                                        "WHERE x IN (SELECT ...)",
+                                                        "filter by another query"
+                                                    ],
+                                                    [
+                                                        "WITH name AS (...)",
+                                                        "name a step"
+                                                    ],
+                                                    [
+                                                        "EXISTS (SELECT ...)",
+                                                        "true if any row is found"
+                                                    ],
+                                                    [
+                                                        "DATE_TRUNC(\u0027month\u0027, d)",
+                                                        "round a date down (postgres)"
+                                                    ],
+                                                    [
+                                                        "CASE WHEN c THEN a ELSE b END",
+                                                        "conditional value"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "window functions",
+                                       "lv":  "advanced",
+                                       "rows":  [
+                                                    [
+                                                        "OVER (PARTITION BY x)",
+                                                        "window per group"
+                                                    ],
+                                                    [
+                                                        "ROW_NUMBER()",
+                                                        "number rows in a window"
+                                                    ],
+                                                    [
+                                                        "RANK()",
+                                                        "rank with ties"
+                                                    ],
+                                                    [
+                                                        "LAG(x) / LEAD(x)",
+                                                        "previous or next row value"
+                                                    ],
+                                                    [
+                                                        "SUM(x) OVER (ORDER BY d)",
+                                                        "running total"
+                                                    ],
+                                                    [
+                                                        "ROW_NUMBER() OVER (ORDER BY created_at)",
+                                                        "number the rows"
+                                                    ],
+                                                    [
+                                                        "LAG(total)  OVER (PARTITION BY user_id ORDER BY created_at)",
+                                                        "previous row"
+                                                    ],
+                                                    [
+                                                        "SUM(total)  OVER (ORDER BY created_at)",
+                                                        "running total"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "designing good tables",
+                                       "lv":  "advanced",
+                                       "rows":  [
+                                                    [
+                                                        "REFERENCES t(id)",
+                                                        "foreign key"
+                                                    ],
+                                                    [
+                                                        "NOT NULL",
+                                                        "value required"
+                                                    ],
+                                                    [
+                                                        "UNIQUE",
+                                                        "no duplicates allowed"
+                                                    ],
+                                                    [
+                                                        "CHECK (cond)",
+                                                        "custom rule"
+                                                    ],
+                                                    [
+                                                        "PRIMARY KEY (a, b)",
+                                                        "composite key"
+                                                    ],
+                                                    [
+                                                        "WHERE email = ? (prepared statement)",
+                                                        "bind user input as data, never string concatenation, to prevent SQL injection"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "transactions, indexes and speed",
+                                       "lv":  "advanced",
+                                       "rows":  [
+                                                    [
+                                                        "BEGIN / COMMIT / ROLLBACK",
+                                                        "group statements"
+                                                    ],
+                                                    [
+                                                        "CREATE INDEX name ON t (col)",
+                                                        "speed up lookups"
+                                                    ],
+                                                    [
+                                                        "EXPLAIN ANALYZE query",
+                                                        "see the real plan"
+                                                    ],
+                                                    [
+                                                        "LIMIT with ORDER BY",
+                                                        "page through results"
+                                                    ],
+                                                    [
+                                                        "SELECT only needed columns",
+                                                        "less data moved"
+                                                    ],
+                                                    [
+                                                        "COMMIT;",
+                                                        "or ROLLBACK; to undo everything"
+                                                    ]
+                                                ]
+                                   }
+                               ],
+                  "watch":  [
+                                "`NULL` means unknown. `col = NULL` is never true. use `IS NULL` or `IS NOT NULL`.",
+                                "`UPDATE` and `DELETE` without `WHERE` hit every row. write the `WHERE` first, or test with a `SELECT`.",
+                                "`COUNT(col)` skips `NULL`s, while `COUNT(*)` counts rows.",
+                                "wrapping a column in a function, such as `WHERE LOWER(email) = ...`, usually stops a plain index being used."
+                            ]
+              },
+      "git":  {
+                  "sections":  [
+                                   {
+                                       "t":  "your first repository",
+                                       "lv":  "start",
+                                       "rows":  [
+                                                    [
+                                                        "git init",
+                                                        "start a repo here"
+                                                    ],
+                                                    [
+                                                        "git status",
+                                                        "see changes and staging"
+                                                    ],
+                                                    [
+                                                        "git add file",
+                                                        "stage a file"
+                                                    ],
+                                                    [
+                                                        "git commit -m \"msg\"",
+                                                        "save staged changes"
+                                                    ],
+                                                    [
+                                                        "git log --oneline",
+                                                        "compact history"
+                                                    ],
+                                                    [
+                                                        "git add notes.md",
+                                                        "stage one file"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "seeing and managing changes",
+                                       "lv":  "start",
+                                       "rows":  [
+                                                    [
+                                                        "git diff",
+                                                        "unstaged changes"
+                                                    ],
+                                                    [
+                                                        "git diff --staged",
+                                                        "staged changes"
+                                                    ],
+                                                    [
+                                                        "git add -p",
+                                                        "stage by hunk"
+                                                    ],
+                                                    [
+                                                        "git restore file",
+                                                        "discard edits (careful)"
+                                                    ],
+                                                    [
+                                                        "git rm --cached file",
+                                                        "stop tracking a file"
+                                                    ],
+                                                    [
+                                                        "git restore --staged file",
+                                                        "unstage, keep the edits"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "branches",
+                                       "lv":  "start",
+                                       "rows":  [
+                                                    [
+                                                        "git switch -c name",
+                                                        "create and switch to a branch"
+                                                    ],
+                                                    [
+                                                        "git switch name",
+                                                        "change branch"
+                                                    ],
+                                                    [
+                                                        "git branch",
+                                                        "list branches"
+                                                    ],
+                                                    [
+                                                        "git merge name",
+                                                        "merge name into the current branch"
+                                                    ],
+                                                    [
+                                                        "git branch -d name",
+                                                        "delete a merged branch"
+                                                    ],
+                                                    [
+                                                        "git switch -c login-page",
+                                                        "create and move to a branch"
+                                                    ],
+                                                    [
+                                                        "git switch main",
+                                                        "go back"
+                                                    ],
+                                                    [
+                                                        "git merge login-page",
+                                                        "bring its work into main"
+                                                    ],
+                                                    [
+                                                        "git branch -d login-page",
+                                                        "delete after merging"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "remotes and teamwork",
+                                       "lv":  "build",
+                                       "rows":  [
+                                                    [
+                                                        "git clone url",
+                                                        "copy a remote repo"
+                                                    ],
+                                                    [
+                                                        "git fetch",
+                                                        "download without merging"
+                                                    ],
+                                                    [
+                                                        "git pull --rebase",
+                                                        "update your branch cleanly"
+                                                    ],
+                                                    [
+                                                        "git push -u origin br",
+                                                        "publish a branch"
+                                                    ],
+                                                    [
+                                                        "git remote -v",
+                                                        "show remotes"
+                                                    ],
+                                                    [
+                                                        "git push -u origin my-branch",
+                                                        "publish and remember the link"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "undoing things safely",
+                                       "lv":  "build",
+                                       "rows":  [
+                                                    [
+                                                        "git commit --amend",
+                                                        "rewrite the last commit"
+                                                    ],
+                                                    [
+                                                        "git revert sha",
+                                                        "undo a commit with a new commit"
+                                                    ],
+                                                    [
+                                                        "git reset --soft HEAD~1",
+                                                        "uncommit, keep changes"
+                                                    ],
+                                                    [
+                                                        "git reset --hard sha",
+                                                        "move back and discard changes"
+                                                    ],
+                                                    [
+                                                        "git reflog",
+                                                        "find lost commits"
+                                                    ],
+                                                    [
+                                                        "git revert abc123",
+                                                        "new commit that cancels abc123"
+                                                    ],
+                                                    [
+                                                        "git reset --hard HEAD~1",
+                                                        "undo commit and delete changes"
+                                                    ],
+                                                    [
+                                                        "git reset --hard abc123",
+                                                        "jump back to a lost state"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "merge conflicts",
+                                       "lv":  "build",
+                                       "rows":  [
+                                                    [
+                                                        "\u003c\u003c\u003c\u003c\u003c\u003c\u003c / ======= / \u003e\u003e\u003e\u003e\u003e\u003e\u003e",
+                                                        "conflict markers to remove"
+                                                    ],
+                                                    [
+                                                        "git merge --abort",
+                                                        "cancel the merge"
+                                                    ],
+                                                    [
+                                                        "git rebase --continue",
+                                                        "carry on after fixing"
+                                                    ],
+                                                    [
+                                                        "git commit",
+                                                        "or: git merge --continue"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "rebase and clean history",
+                                       "lv":  "advanced",
+                                       "rows":  [
+                                                    [
+                                                        "git rebase main",
+                                                        "replay commits on main"
+                                                    ],
+                                                    [
+                                                        "git rebase -i HEAD~n",
+                                                        "edit the last n commits"
+                                                    ],
+                                                    [
+                                                        "fixup / squash",
+                                                        "merge a commit into the previous one"
+                                                    ],
+                                                    [
+                                                        "git cherry-pick sha",
+                                                        "copy one commit"
+                                                    ],
+                                                    [
+                                                        "git push --force-with-lease",
+                                                        "safe force push"
+                                                    ],
+                                                    [
+                                                        "git rebase -i HEAD~4",
+                                                        "edit the last four commits"
+                                                    ],
+                                                    [
+                                                        "git cherry-pick abc123",
+                                                        "copy one commit onto the current branch"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "investigate and park work",
+                                       "lv":  "advanced",
+                                       "rows":  [
+                                                    [
+                                                        "git stash push -m msg",
+                                                        "shelve work"
+                                                    ],
+                                                    [
+                                                        "git stash pop",
+                                                        "restore shelved work"
+                                                    ],
+                                                    [
+                                                        "git blame file",
+                                                        "who changed each line"
+                                                    ],
+                                                    [
+                                                        "git bisect start",
+                                                        "binary search for a bug"
+                                                    ],
+                                                    [
+                                                        "git tag v1.0.0",
+                                                        "mark a release"
+                                                    ],
+                                                    [
+                                                        "git stash push -m \"wip search\"",
+                                                        "shelve changes"
+                                                    ],
+                                                    [
+                                                        "git log -p -S \"timeout\" file",
+                                                        "commits that added or removed text"
+                                                    ],
+                                                    [
+                                                        "git bisect bad",
+                                                        "current commit is broken"
+                                                    ],
+                                                    [
+                                                        "git bisect good v1.2",
+                                                        "this one worked"
+                                                    ],
+                                                    [
+                                                        "git worktree add ../hotfix main",
+                                                        "second checkout, same repo"
+                                                    ]
+                                                ]
+                                   },
+                                   {
+                                       "t":  "habits of a strong git user",
+                                       "lv":  "advanced",
+                                       "rows":  [
+                                                    [
+                                                        "feat: / fix: / docs:",
+                                                        "conventional commit prefixes"
+                                                    ],
+                                                    [
+                                                        "git config --global alias.st status",
+                                                        "create an alias"
+                                                    ],
+                                                    [
+                                                        "git log --graph --all",
+                                                        "see every branch"
+                                                    ],
+                                                    [
+                                                        "git diff main...topic",
+                                                        "changes on a branch"
+                                                    ],
+                                                    [
+                                                        "pre-commit",
+                                                        "run checks before each commit"
+                                                    ],
+                                                    [
+                                                        "git diff main...feature",
+                                                        "what the branch adds"
+                                                    ],
+                                                    [
+                                                        "git log --oneline --graph -n 10",
+                                                        "compact history with branch topology (last 10 commits)"
+                                                    ]
+                                                ]
+                                   }
+                               ],
+                  "watch":  [
+                                "`.gitignore` only affects untracked files. if a file is already committed, run `git rm --cached file` to stop tracking it.",
+                                "`reset --hard` discards uncommitted work, and nothing can bring that part back.",
+                                "run your tests after resolving. a conflict can disappear and still leave broken code.",
+                                "rebase rewrites commits. never rebase a branch that other people already pulled.",
+                                "never commit secrets. if one leaks, rotate it. removing it from later commits does not remove it from history."
+                            ]
+              },
+      "html":  {
+                   "sections":  [
+                                    {
+                                        "t":  "the page skeleton",
+                                        "lv":  "start",
+                                        "rows":  [
+                                                     [
+                                                         "\u003c!DOCTYPE html\u003e",
+                                                         "first line of every page"
+                                                     ],
+                                                     [
+                                                         "\u003chtml lang=\"en\"\u003e",
+                                                         "root element and language"
+                                                     ],
+                                                     [
+                                                         "\u003cmeta charset=\"utf-8\"\u003e",
+                                                         "correct text encoding"
+                                                     ],
+                                                     [
+                                                         "\u003cmeta name=\"viewport\" ...\u003e",
+                                                         "mobile scaling"
+                                                     ],
+                                                     [
+                                                         "\u003ctitle\u003e",
+                                                         "the browser tab name"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "text, links, images and lists",
+                                        "lv":  "start",
+                                        "rows":  [
+                                                     [
+                                                         "\u003ch1\u003e..\u003ch6\u003e",
+                                                         "headings in order"
+                                                     ],
+                                                     [
+                                                         "\u003cp\u003e",
+                                                         "paragraph"
+                                                     ],
+                                                     [
+                                                         "\u003ca href=\"url\"\u003e",
+                                                         "link"
+                                                     ],
+                                                     [
+                                                         "\u003cimg src alt\u003e",
+                                                         "image with description"
+                                                     ],
+                                                     [
+                                                         "\u003cul\u003e \u003col\u003e \u003cli\u003e",
+                                                         "lists"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "semantic structure",
+                                        "lv":  "start",
+                                        "rows":  [
+                                                     [
+                                                         "\u003cheader\u003e \u003cfooter\u003e",
+                                                         "top and bottom of page or section"
+                                                     ],
+                                                     [
+                                                         "\u003cnav\u003e",
+                                                         "main navigation links"
+                                                     ],
+                                                     [
+                                                         "\u003cmain\u003e",
+                                                         "the central content"
+                                                     ],
+                                                     [
+                                                         "\u003carticle\u003e \u003csection\u003e",
+                                                         "self contained piece, thematic group"
+                                                     ],
+                                                     [
+                                                         "\u003caside\u003e",
+                                                         "side content"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "forms",
+                                        "lv":  "build",
+                                        "rows":  [
+                                                     [
+                                                         "\u003clabel for=\"id\"\u003e",
+                                                         "name a field"
+                                                     ],
+                                                     [
+                                                         "type=\"email\" / \"number\" / \"date\"",
+                                                         "right input and keyboard"
+                                                     ],
+                                                     [
+                                                         "required",
+                                                         "block empty submit"
+                                                     ],
+                                                     [
+                                                         "\u003cselect\u003e\u003coption\u003e",
+                                                         "dropdown"
+                                                     ],
+                                                     [
+                                                         "\u003cbutton type=\"button\"\u003e",
+                                                         "a button that does not submit"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "tables, media and figures",
+                                        "lv":  "build",
+                                        "rows":  [
+                                                     [
+                                                         "\u003ctable\u003e \u003cthead\u003e \u003ctbody\u003e \u003cth\u003e \u003ctd\u003e",
+                                                         "data tables"
+                                                     ],
+                                                     [
+                                                         "scope=\"col\"",
+                                                         "helps screen readers"
+                                                     ],
+                                                     [
+                                                         "srcset + sizes",
+                                                         "pick the best image size"
+                                                     ],
+                                                     [
+                                                         "\u003cvideo controls\u003e",
+                                                         "built in player"
+                                                     ],
+                                                     [
+                                                         "\u003cfigure\u003e\u003cfigcaption\u003e",
+                                                         "media with a caption"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "accessibility",
+                                        "lv":  "build",
+                                        "rows":  [
+                                                     [
+                                                         "alt=\"\"",
+                                                         "hide decorative images"
+                                                     ],
+                                                     [
+                                                         "aria-label",
+                                                         "name for icon only controls"
+                                                     ],
+                                                     [
+                                                         "role=\"alert\"",
+                                                         "announce a message at once"
+                                                     ],
+                                                     [
+                                                         "lang=\"en\"",
+                                                         "correct pronunciation"
+                                                     ],
+                                                     [
+                                                         "\u003cbutton\u003e not \u003cdiv\u003e",
+                                                         "keyboard support for free"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "loading and performance",
+                                        "lv":  "advanced",
+                                        "rows":  [
+                                                     [
+                                                         "\u003cscript defer\u003e",
+                                                         "run after the page is parsed"
+                                                     ],
+                                                     [
+                                                         "\u003cscript async\u003e",
+                                                         "run as soon as downloaded"
+                                                     ],
+                                                     [
+                                                         "loading=\"lazy\"",
+                                                         "load images when near view"
+                                                     ],
+                                                     [
+                                                         "width + height on img",
+                                                         "stops layout jumps"
+                                                     ],
+                                                     [
+                                                         "\u003clink rel=\"preload\"\u003e",
+                                                         "fetch key files early"
+                                                     ],
+                                                     [
+                                                         "\u003cscript src=\"app.js\" defer\u003e\u003c/script\u003e",
+                                                         "run after parsing"
+                                                     ],
+                                                     [
+                                                         "\u003cscript src=\"stats.js\" async\u003e\u003c/script\u003e",
+                                                         "run whenever ready"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "meta, seo and sharing",
+                                        "lv":  "advanced",
+                                        "rows":  [
+                                                     [
+                                                         "\u003cmeta name=\"description\"\u003e",
+                                                         "search snippet"
+                                                     ],
+                                                     [
+                                                         "\u003clink rel=\"canonical\"\u003e",
+                                                         "preferred address of a page"
+                                                     ],
+                                                     [
+                                                         "og:title og:image",
+                                                         "preview when shared"
+                                                     ],
+                                                     [
+                                                         "robots meta",
+                                                         "allow or block indexing"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "modern html features",
+                                        "lv":  "advanced",
+                                        "rows":  [
+                                                     [
+                                                         "\u003cdetails\u003e\u003csummary\u003e",
+                                                         "show and hide content"
+                                                     ],
+                                                     [
+                                                         "\u003cdialog\u003e",
+                                                         "modal windows"
+                                                     ],
+                                                     [
+                                                         "\u003cdatalist\u003e",
+                                                         "suggestions for an input"
+                                                     ],
+                                                     [
+                                                         "data-*",
+                                                         "custom values on elements"
+                                                     ],
+                                                     [
+                                                         "\u003ctemplate\u003e",
+                                                         "inert markup to clone"
+                                                     ]
+                                                 ]
+                                    }
+                                ],
+                   "watch":  [
+                                 "validation in the browser is a convenience. always validate again on the server.",
+                                 "`tabindex=\"0\"` makes something focusable, but `tabindex` above zero breaks the natural order. avoid it."
+                             ]
+               },
+      "python":  {
+                     "sections":  [
+                                      {
+                                          "t":  "run python and use variables",
+                                          "lv":  "start",
+                                          "rows":  [
+                                                       [
+                                                           "x = 5",
+                                                           "create a variable"
+                                                       ],
+                                                       [
+                                                           "print(x)",
+                                                           "show a value"
+                                                       ],
+                                                       [
+                                                           "f\"{x:.2f}\"",
+                                                           "format a number"
+                                                       ],
+                                                       [
+                                                           "// % **",
+                                                           "floor divide, remainder, power"
+                                                       ],
+                                                       [
+                                                           "type(x)",
+                                                           "check the type"
+                                                       ],
+                                                       [
+                                                           "python3 hello.py",
+                                                           "run a file"
+                                                       ],
+                                                       [
+                                                           "python3",
+                                                           "open the interactive shell"
+                                                       ],
+                                                       [
+                                                           "7 / 2",
+                                                           "gives 3.5"
+                                                       ],
+                                                       [
+                                                           "7 // 2",
+                                                           "gives 3   (floor division)"
+                                                       ],
+                                                       [
+                                                           "7 % 2",
+                                                           "gives 1   (remainder)"
+                                                       ],
+                                                       [
+                                                           "2 ** 5",
+                                                           "gives 32"
+                                                       ],
+                                                       [
+                                                           "\"abc\".upper()",
+                                                           "ABC"
+                                                       ],
+                                                       [
+                                                           "len(\"hello\")",
+                                                           "gives 5"
+                                                       ]
+                                                   ]
+                                      },
+                                      {
+                                          "t":  "decisions and loops",
+                                          "lv":  "start",
+                                          "rows":  [
+                                                       [
+                                                           "if / elif / else",
+                                                           "choose a path"
+                                                       ],
+                                                       [
+                                                           "for x in items:",
+                                                           "loop over a collection"
+                                                       ],
+                                                       [
+                                                           "range(n)",
+                                                           "numbers 0 to n-1"
+                                                       ],
+                                                       [
+                                                           "while cond:",
+                                                           "loop while true"
+                                                       ],
+                                                       [
+                                                           "break / continue",
+                                                           "leave or skip"
+                                                       ],
+                                                       [
+                                                           "for i in range(3):",
+                                                           "gives 0, 1, 2"
+                                                       ]
+                                                   ]
+                                      },
+                                      {
+                                          "t":  "functions",
+                                          "lv":  "start",
+                                          "rows":  [
+                                                       [
+                                                           "def name(a, b=1):",
+                                                           "define a function"
+                                                       ],
+                                                       [
+                                                           "return value",
+                                                           "send back a result"
+                                                       ],
+                                                       [
+                                                           "name(b=2)",
+                                                           "keyword argument"
+                                                       ],
+                                                       [
+                                                           "\"\"\"doc\"\"\"",
+                                                           "docstring"
+                                                       ],
+                                                       [
+                                                           "*args **kwargs",
+                                                           "collect extra arguments"
+                                                       ],
+                                                       [
+                                                           "area(3, 4)",
+                                                           "gives 12"
+                                                       ],
+                                                       [
+                                                           "area(5)",
+                                                           "gives 5"
+                                                       ],
+                                                       [
+                                                           "area(height=2, width=6)",
+                                                           "keyword arguments"
+                                                       ]
+                                                   ]
+                                      },
+                                      {
+                                          "t":  "lists, dicts, sets and tuples",
+                                          "lv":  "build",
+                                          "rows":  [
+                                                       [
+                                                           "[a, b]",
+                                                           "list"
+                                                       ],
+                                                       [
+                                                           "{\"k\": v}",
+                                                           "dict"
+                                                       ],
+                                                       [
+                                                           "{a, b}",
+                                                           "set"
+                                                       ],
+                                                       [
+                                                           "d.get(k, default)",
+                                                           "safe lookup"
+                                                       ],
+                                                       [
+                                                           "[f(x) for x in xs if c]",
+                                                           "build a list in one line"
+                                                       ],
+                                                       [
+                                                           "nums = [3, 1, 2]",
+                                                           "list: ordered, changeable"
+                                                       ],
+                                                       [
+                                                           "point = (4, 7)",
+                                                           "tuple: ordered, fixed"
+                                                       ],
+                                                       [
+                                                           "tags = {\"a\", \"b\"}",
+                                                           "set: unique, no order"
+                                                       ],
+                                                       [
+                                                           "user = {\"name\": \"Ana\", \"age\": 30}",
+                                                           "dict: key to value"
+                                                       ],
+                                                       [
+                                                           "user.get(\"phone\", \"none\")",
+                                                           "safe lookup"
+                                                       ],
+                                                       [
+                                                           "\"a\" in tags",
+                                                           "fast membership test"
+                                                       ],
+                                                       [
+                                                           "squares = [x * x for x in range(5)]",
+                                                           "gives [0, 1, 4, 9, 16]"
+                                                       ]
+                                                   ]
+                                      },
+                                      {
+                                          "t":  "files, errors and modules",
+                                          "lv":  "build",
+                                          "rows":  [
+                                                       [
+                                                           "with open(p) as f:",
+                                                           "safe file handling"
+                                                       ],
+                                                       [
+                                                           "Path(p).read_text()",
+                                                           "read a whole file"
+                                                       ],
+                                                       [
+                                                           "try / except / finally",
+                                                           "handle errors"
+                                                       ],
+                                                       [
+                                                           "import mod / from mod import x",
+                                                           "use other code"
+                                                       ],
+                                                       [
+                                                           "json.loads / json.dumps",
+                                                           "parse and write json"
+                                                       ]
+                                                   ]
+                                      },
+                                      {
+                                          "t":  "classes and dataclasses",
+                                          "lv":  "build",
+                                          "rows":  [
+                                                       [
+                                                           "class Name:",
+                                                           "define a class"
+                                                       ],
+                                                       [
+                                                           "def __init__(self, ...)",
+                                                           "set up an object"
+                                                       ],
+                                                       [
+                                                           "@dataclass",
+                                                           "auto init, repr and equality"
+                                                       ],
+                                                       [
+                                                           "class B(A):",
+                                                           "inherit from A"
+                                                       ],
+                                                       [
+                                                           "self.attr",
+                                                           "data stored on the object"
+                                                       ],
+                                                       [
+                                                           "Point(1, 2) == Point(1, 2)",
+                                                           "True"
+                                                       ]
+                                                   ]
+                                      },
+                                      {
+                                          "t":  "idiomatic python",
+                                          "lv":  "advanced",
+                                          "rows":  [
+                                                       [
+                                                           "enumerate(xs)",
+                                                           "index and item"
+                                                       ],
+                                                       [
+                                                           "zip(a, b)",
+                                                           "loop two lists together"
+                                                       ],
+                                                       [
+                                                           "sorted(xs, key=f)",
+                                                           "custom sorting"
+                                                       ],
+                                                       [
+                                                           "yield",
+                                                           "make a generator"
+                                                       ],
+                                                       [
+                                                           "Counter(xs)",
+                                                           "count things"
+                                                       ],
+                                                       [
+                                                           "Counter(\"banana\").most_common(1)",
+                                                           "gives [(\u0027a\u0027, 3)]"
+                                                       ]
+                                                   ]
+                                      },
+                                      {
+                                          "t":  "decorators, context managers and typing",
+                                          "lv":  "advanced",
+                                          "rows":  [
+                                                       [
+                                                           "@decorator",
+                                                           "wrap a function"
+                                                       ],
+                                                       [
+                                                           "functools.wraps",
+                                                           "keep metadata"
+                                                       ],
+                                                       [
+                                                           "@contextmanager",
+                                                           "build a with block"
+                                                       ],
+                                                       [
+                                                           "def f(x: int) -\u003e str:",
+                                                           "type hints"
+                                                       ],
+                                                       [
+                                                           "str | None",
+                                                           "optional value"
+                                                       ]
+                                                   ]
+                                      },
+                                      {
+                                          "t":  "projects, packages and tests",
+                                          "lv":  "advanced",
+                                          "rows":  [
+                                                       [
+                                                           "python3 -m venv .venv",
+                                                           "create an environment"
+                                                       ],
+                                                       [
+                                                           "pip install pkg",
+                                                           "add a package"
+                                                       ],
+                                                       [
+                                                           "pytest",
+                                                           "run tests"
+                                                       ],
+                                                       [
+                                                           "assert cond",
+                                                           "a test check"
+                                                       ],
+                                                       [
+                                                           "if __name__ == \"__main__\":",
+                                                           "run only when executed directly"
+                                                       ],
+                                                       [
+                                                           "pytest -q",
+                                                           "run all tests"
+                                                       ],
+                                                       [
+                                                           "pytest -k add -x",
+                                                           "only matching, stop at first failure"
+                                                       ]
+                                                   ]
+                                      }
+                                  ],
+                     "watch":  [
+                                   "never use a list or dict as a default such as `def f(x=[])`. the same object is shared by every call. use `x=None` and create it inside."
+                               ]
+                 },
+      "linux":  {
+                    "sections":  [
+                                     {
+                                         "t":  "find your way around",
+                                         "lv":  "start",
+                                         "rows":  [
+                                                      [
+                                                          "pwd",
+                                                          "print the folder you are in"
+                                                      ],
+                                                      [
+                                                          "ls -la",
+                                                          "list all files with details"
+                                                      ],
+                                                      [
+                                                          "cd -",
+                                                          "jump back to the previous folder"
+                                                      ],
+                                                      [
+                                                          "cd ~",
+                                                          "go to your home folder"
+                                                      ],
+                                                      [
+                                                          "man ls",
+                                                          "open the manual for a command"
+                                                      ],
+                                                      [
+                                                          "cd /var/log",
+                                                          "go to an absolute path"
+                                                      ],
+                                                      [
+                                                          "cd ..",
+                                                          "up one level"
+                                                      ],
+                                                      [
+                                                          "cd",
+                                                          "straight home"
+                                                      ]
+                                                  ]
+                                     },
+                                     {
+                                         "t":  "create, copy, move, delete",
+                                         "lv":  "start",
+                                         "rows":  [
+                                                      [
+                                                          "mkdir -p a/b/c",
+                                                          "create nested folders"
+                                                      ],
+                                                      [
+                                                          "cp -r src dst",
+                                                          "copy a folder"
+                                                      ],
+                                                      [
+                                                          "mv old new",
+                                                          "move or rename"
+                                                      ],
+                                                      [
+                                                          "rm -r dir",
+                                                          "delete a folder and its contents"
+                                                      ],
+                                                      [
+                                                          "touch file",
+                                                          "create an empty file"
+                                                      ],
+                                                      [
+                                                          "mkdir -p projects/app",
+                                                          "make nested folders"
+                                                      ],
+                                                      [
+                                                          "touch notes.txt",
+                                                          "create an empty file"
+                                                      ],
+                                                      [
+                                                          "cp notes.txt backup.txt",
+                                                          "copy a file"
+                                                      ],
+                                                      [
+                                                          "cp -r projects archive",
+                                                          "copy a folder"
+                                                      ],
+                                                      [
+                                                          "mv notes.txt docs/",
+                                                          "move"
+                                                      ],
+                                                      [
+                                                          "mv old.txt new.txt",
+                                                          "rename"
+                                                      ],
+                                                      [
+                                                          "rm notes.txt",
+                                                          "delete a file"
+                                                      ],
+                                                      [
+                                                          "rm -r archive",
+                                                          "delete a folder"
+                                                      ],
+                                                      [
+                                                          "tar -czvf archive.tar.gz dir/",
+                                                          "compress a directory into a gzipped tarball"
+                                                      ],
+                                                      [
+                                                          "tar -xzvf archive.tar.gz",
+                                                          "extract a gzipped tarball into the current directory"
+                                                      ]
+                                                  ]
+                                     },
+                                     {
+                                         "t":  "read and search text",
+                                         "lv":  "start",
+                                         "rows":  [
+                                                      [
+                                                          "less file",
+                                                          "page through a file"
+                                                      ],
+                                                      [
+                                                          "tail -f file",
+                                                          "watch a file grow"
+                                                      ],
+                                                      [
+                                                          "grep -rn text dir",
+                                                          "search recursively with line numbers"
+                                                      ],
+                                                      [
+                                                          "grep -i text file",
+                                                          "ignore case"
+                                                      ],
+                                                      [
+                                                          "find . -name \"*.md\"",
+                                                          "find files by name"
+                                                      ],
+                                                      [
+                                                          "cat file",
+                                                          "print the whole file"
+                                                      ],
+                                                      [
+                                                          "head -n 20 file",
+                                                          "first 20 lines"
+                                                      ],
+                                                      [
+                                                          "tail -n 20 file",
+                                                          "last 20 lines"
+                                                      ],
+                                                      [
+                                                          "tail -f app.log",
+                                                          "follow new lines live"
+                                                      ],
+                                                      [
+                                                          "grep \"error\" app.log",
+                                                          "lines that contain error"
+                                                      ],
+                                                      [
+                                                          "grep -rn \"TODO\" src/",
+                                                          "search a folder, show line numbers"
+                                                      ],
+                                                      [
+                                                          "grep -i \"warn\" app.log",
+                                                          "ignore case"
+                                                      ],
+                                                      [
+                                                          "find . -name \"*.log\"",
+                                                          "find files by name"
+                                                      ]
+                                                  ]
+                                     },
+                                     {
+                                         "t":  "permissions and ownership",
+                                         "lv":  "build",
+                                         "rows":  [
+                                                      [
+                                                          "chmod 644 file",
+                                                          "owner read/write, others read"
+                                                      ],
+                                                      [
+                                                          "chmod 755 file",
+                                                          "owner all, others read and run"
+                                                      ],
+                                                      [
+                                                          "chmod +x file",
+                                                          "make runnable"
+                                                      ],
+                                                      [
+                                                          "chown user:group file",
+                                                          "change owner"
+                                                      ],
+                                                      [
+                                                          "ls -l",
+                                                          "see permissions"
+                                                      ],
+                                                      [
+                                                          "chmod 755 script.sh",
+                                                          "rwxr-xr-x"
+                                                      ],
+                                                      [
+                                                          "chmod +x script.sh",
+                                                          "add execute for everyone"
+                                                      ],
+                                                      [
+                                                          "chown ana:dev file",
+                                                          "change owner and group"
+                                                      ],
+                                                      [
+                                                          "id \u0026\u0026 whoami",
+                                                          "inspect current username, UID, GID, and group memberships"
+                                                      ]
+                                                  ]
+                                     },
+                                     {
+                                         "t":  "pipes and redirection",
+                                         "lv":  "build",
+                                         "rows":  [
+                                                      [
+                                                          "cmd \u003e file",
+                                                          "overwrite file with output"
+                                                      ],
+                                                      [
+                                                          "cmd \u003e\u003e file",
+                                                          "append to file"
+                                                      ],
+                                                      [
+                                                          "cmd 2\u003e\u00261",
+                                                          "merge errors into output"
+                                                      ],
+                                                      [
+                                                          "a | b",
+                                                          "feed a into b"
+                                                      ],
+                                                      [
+                                                          "sort | uniq -c",
+                                                          "count repeated lines"
+                                                      ],
+                                                      [
+                                                          "ls \u003e files.txt",
+                                                          "overwrite a file with the output"
+                                                      ],
+                                                      [
+                                                          "ls \u003e\u003e files.txt",
+                                                          "append instead"
+                                                      ],
+                                                      [
+                                                          "sort \u003c files.txt",
+                                                          "read input from a file"
+                                                      ],
+                                                      [
+                                                          "cmd 2\u003e errors.txt",
+                                                          "send only errors to a file"
+                                                      ],
+                                                      [
+                                                          "cmd \u003e all.txt 2\u003e\u00261",
+                                                          "send both to one file"
+                                                      ]
+                                                  ]
+                                     },
+                                     {
+                                         "t":  "processes and jobs",
+                                         "lv":  "build",
+                                         "rows":  [
+                                                      [
+                                                          "ps aux",
+                                                          "list all processes"
+                                                      ],
+                                                      [
+                                                          "top",
+                                                          "live process monitor"
+                                                      ],
+                                                      [
+                                                          "cmd \u0026",
+                                                          "run in the background"
+                                                      ],
+                                                      [
+                                                          "kill pid",
+                                                          "ask a process to stop"
+                                                      ],
+                                                      [
+                                                          "kill -9 pid",
+                                                          "force a process to stop"
+                                                      ],
+                                                      [
+                                                          "pgrep -a nginx",
+                                                          "find by name"
+                                                      ],
+                                                      [
+                                                          "./server \u0026",
+                                                          "run in the background"
+                                                      ],
+                                                      [
+                                                          "jobs",
+                                                          "list background jobs"
+                                                      ],
+                                                      [
+                                                          "fg %1",
+                                                          "bring job 1 to the front"
+                                                      ],
+                                                      [
+                                                          "kill 1234",
+                                                          "ask it to stop (SIGTERM)"
+                                                      ],
+                                                      [
+                                                          "kill -9 1234",
+                                                          "force it (SIGKILL)"
+                                                      ]
+                                                  ]
+                                     },
+                                     {
+                                         "t":  "environment and shell setup",
+                                         "lv":  "advanced",
+                                         "rows":  [
+                                                      [
+                                                          "export NAME=value",
+                                                          "set an environment variable"
+                                                      ],
+                                                      [
+                                                          "source ~/.bashrc",
+                                                          "reload shell config"
+                                                      ],
+                                                      [
+                                                          "alias ll=\u0027ls -la\u0027",
+                                                          "create a shortcut"
+                                                      ],
+                                                      [
+                                                          "history",
+                                                          "list past commands"
+                                                      ],
+                                                      [
+                                                          "Ctrl+R",
+                                                          "search history"
+                                                      ],
+                                                      [
+                                                          "export EDITOR=vim",
+                                                          "set for this shell and children"
+                                                      ],
+                                                      [
+                                                          "echo $PATH",
+                                                          "folders searched for commands"
+                                                      ],
+                                                      [
+                                                          "which python3",
+                                                          "where a command comes from"
+                                                      ],
+                                                      [
+                                                          "!!",
+                                                          "repeat the last command"
+                                                      ]
+                                                  ]
+                                     },
+                                     {
+                                         "t":  "text processing power tools",
+                                         "lv":  "advanced",
+                                         "rows":  [
+                                                      [
+                                                          "sed \u0027s/a/b/g\u0027",
+                                                          "replace everywhere on each line"
+                                                      ],
+                                                      [
+                                                          "awk \u0027{print $2}\u0027",
+                                                          "print the second column"
+                                                      ],
+                                                      [
+                                                          "cut -d, -f1",
+                                                          "first comma separated field"
+                                                      ],
+                                                      [
+                                                          "xargs cmd",
+                                                          "run cmd on piped items"
+                                                      ],
+                                                      [
+                                                          "wc -l",
+                                                          "count lines"
+                                                      ],
+                                                      [
+                                                          "sed \u0027s/old/new/g\u0027 file",
+                                                          "replace text"
+                                                      ],
+                                                      [
+                                                          "sed -n \u00275,10p\u0027 file",
+                                                          "print lines 5 to 10"
+                                                      ],
+                                                      [
+                                                          "awk \u0027{print $1, $3}\u0027 file",
+                                                          "print columns 1 and 3"
+                                                      ],
+                                                      [
+                                                          "cut -d, -f2 data.csv",
+                                                          "second csv column"
+                                                      ],
+                                                      [
+                                                          "sort -u file",
+                                                          "sort, remove duplicates"
+                                                      ],
+                                                      [
+                                                          "wc -l file",
+                                                          "count lines"
+                                                      ]
+                                                  ]
+                                     },
+                                     {
+                                         "t":  "disks, network, services and ssh",
+                                         "lv":  "advanced",
+                                         "rows":  [
+                                                      [
+                                                          "df -h",
+                                                          "disk space"
+                                                      ],
+                                                      [
+                                                          "free -h",
+                                                          "memory"
+                                                      ],
+                                                      [
+                                                          "ss -tulpn",
+                                                          "listening ports"
+                                                      ],
+                                                      [
+                                                          "systemctl status svc",
+                                                          "check a service"
+                                                      ],
+                                                      [
+                                                          "ssh user@host",
+                                                          "open a remote shell"
+                                                      ],
+                                                      [
+                                                          "du -sh *",
+                                                          "size of each item here"
+                                                      ],
+                                                      [
+                                                          "journalctl -u nginx -f",
+                                                          "follow a service log"
+                                                      ],
+                                                      [
+                                                          "ssh-keygen -t ed25519",
+                                                          "make a key pair once"
+                                                      ]
+                                                  ]
+                                     }
+                                 ],
+                    "watch":  [
+                                  "press tab to complete names. it saves typing and prevents typos.",
+                                  "there is no trash. `rm -rf` never asks and cannot be undone. read the path twice.",
+                                  "avoid `chmod 777`. it gives everyone write access. fix the owner or group instead.",
+                                  "never share your private key. only the `.pub` file goes to servers."
+                              ]
+                },
+      "bash":  {
+                   "sections":  [
+                                    {
+                                        "t":  "your first script",
+                                        "lv":  "start",
+                                        "rows":  [
+                                                     [
+                                                         "#!/usr/bin/env bash",
+                                                         "pick bash as the interpreter"
+                                                     ],
+                                                     [
+                                                         "chmod +x file.sh",
+                                                         "make a script runnable"
+                                                     ],
+                                                     [
+                                                         "./file.sh",
+                                                         "run a script here"
+                                                     ],
+                                                     [
+                                                         "echo text",
+                                                         "print a line"
+                                                     ],
+                                                     [
+                                                         "printf fmt args",
+                                                         "print with formatting"
+                                                     ],
+                                                     [
+                                                         "chmod +x hello.sh",
+                                                         "allow it to run"
+                                                     ],
+                                                     [
+                                                         "./hello.sh",
+                                                         "run it"
+                                                     ],
+                                                     [
+                                                         "bash hello.sh",
+                                                         "or run it without chmod"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "variables and quoting",
+                                        "lv":  "start",
+                                        "rows":  [
+                                                     [
+                                                         "name=\"x\"",
+                                                         "set a variable"
+                                                     ],
+                                                     [
+                                                         "\"$name\"",
+                                                         "use it, quoted"
+                                                     ],
+                                                     [
+                                                         "${name}",
+                                                         "use it with text attached"
+                                                     ],
+                                                     [
+                                                         "$(cmd)",
+                                                         "run a command and use its output"
+                                                     ],
+                                                     [
+                                                         "\u0027text\u0027",
+                                                         "literal text, nothing expands"
+                                                     ],
+                                                     [
+                                                         "echo \"file: ${name}_backup\"",
+                                                         "braces when text follows"
+                                                     ],
+                                                     [
+                                                         "today=$(date +%F)",
+                                                         "capture command output"
+                                                     ],
+                                                     [
+                                                         "echo \"home is $HOME\"",
+                                                         "home is /home/ana"
+                                                     ],
+                                                     [
+                                                         "echo \u0027home is $HOME\u0027",
+                                                         "home is $HOME"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "arguments and input",
+                                        "lv":  "start",
+                                        "rows":  [
+                                                     [
+                                                         "$1 $2",
+                                                         "first and second argument"
+                                                     ],
+                                                     [
+                                                         "$#",
+                                                         "number of arguments"
+                                                     ],
+                                                     [
+                                                         "\"$@\"",
+                                                         "all arguments, safely quoted"
+                                                     ],
+                                                     [
+                                                         "shift",
+                                                         "drop the first argument"
+                                                     ],
+                                                     [
+                                                         "read -r var",
+                                                         "read a line into var"
+                                                     ],
+                                                     [
+                                                         "dir=\"${1:-.}\"",
+                                                         "use first argument, or . if missing"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "conditions",
+                                        "lv":  "build",
+                                        "rows":  [
+                                                     [
+                                                         "[ -f f ]",
+                                                         "file exists"
+                                                     ],
+                                                     [
+                                                         "[ -d d ]",
+                                                         "folder exists"
+                                                     ],
+                                                     [
+                                                         "[ \"$a\" -lt 5 ]",
+                                                         "numeric less than"
+                                                     ],
+                                                     [
+                                                         "a \u0026\u0026 b",
+                                                         "b only if a succeeds"
+                                                     ],
+                                                     [
+                                                         "a || b",
+                                                         "b only if a fails"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "loops",
+                                        "lv":  "build",
+                                        "rows":  [
+                                                     [
+                                                         "for x in list; do ...; done",
+                                                         "loop over items"
+                                                     ],
+                                                     [
+                                                         "for f in *.log",
+                                                         "loop over files"
+                                                     ],
+                                                     [
+                                                         "while cond; do ...; done",
+                                                         "loop while true"
+                                                     ],
+                                                     [
+                                                         "while read -r l; do ...; done \u003c f",
+                                                         "read a file line by line"
+                                                     ],
+                                                     [
+                                                         "break / continue",
+                                                         "leave or skip a round"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "functions",
+                                        "lv":  "build",
+                                        "rows":  [
+                                                     [
+                                                         "name() { ...; }",
+                                                         "define a function"
+                                                     ],
+                                                     [
+                                                         "local var=x",
+                                                         "variable private to the function"
+                                                     ],
+                                                     [
+                                                         "return 1",
+                                                         "set the exit status"
+                                                     ],
+                                                     [
+                                                         "$(fn)",
+                                                         "capture what a function prints"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "strings, arrays and math",
+                                        "lv":  "advanced",
+                                        "rows":  [
+                                                     [
+                                                         "${s%suffix}",
+                                                         "remove a suffix"
+                                                     ],
+                                                     [
+                                                         "${s#prefix}",
+                                                         "remove a prefix"
+                                                     ],
+                                                     [
+                                                         "${s//a/b}",
+                                                         "replace all"
+                                                     ],
+                                                     [
+                                                         "${arr[@]}",
+                                                         "every array item"
+                                                     ],
+                                                     [
+                                                         "$(( a + b ))",
+                                                         "integer math"
+                                                     ],
+                                                     [
+                                                         "echo \"${s%.txt}\"",
+                                                         "report.final    (cut suffix)"
+                                                     ],
+                                                     [
+                                                         "echo \"${s#*.}\"",
+                                                         "final.txt       (cut shortest prefix)"
+                                                     ],
+                                                     [
+                                                         "echo \"${s//./_}\"",
+                                                         "report_final_txt"
+                                                     ],
+                                                     [
+                                                         "echo \"${#s}\"",
+                                                         "length"
+                                                     ],
+                                                     [
+                                                         "echo \"${s^^}\"",
+                                                         "upper case"
+                                                     ],
+                                                     [
+                                                         "echo \"${fruits[@]}\"",
+                                                         "all items"
+                                                     ],
+                                                     [
+                                                         "echo \"${#fruits[@]}\"",
+                                                         "how many"
+                                                     ],
+                                                     [
+                                                         "declare -A age=([ana]=30 [raj]=28)",
+                                                         "associative array"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "safe and robust scripts",
+                                        "lv":  "advanced",
+                                        "rows":  [
+                                                     [
+                                                         "set -euo pipefail",
+                                                         "fail fast"
+                                                     ],
+                                                     [
+                                                         "trap \u0027cmd\u0027 EXIT",
+                                                         "run cleanup on exit"
+                                                     ],
+                                                     [
+                                                         "mktemp -d",
+                                                         "safe temp folder"
+                                                     ],
+                                                     [
+                                                         "command -v tool",
+                                                         "check a tool exists"
+                                                     ],
+                                                     [
+                                                         "\u003e\u00262",
+                                                         "print to stderr"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "real world patterns",
+                                        "lv":  "advanced",
+                                        "rows":  [
+                                                     [
+                                                         "getopts \"vo:\" opt",
+                                                         "parse options"
+                                                     ],
+                                                     [
+                                                         "${1:?msg}",
+                                                         "require an argument"
+                                                     ],
+                                                     [
+                                                         "\u003c\u003cEOF ... EOF",
+                                                         "write a multi line block"
+                                                     ],
+                                                     [
+                                                         "\u003c(cmd)",
+                                                         "use command output as a file"
+                                                     ],
+                                                     [
+                                                         "xargs -P4",
+                                                         "run four jobs in parallel"
+                                                     ],
+                                                     [
+                                                         "diff \u003c(sort a.txt) \u003c(sort b.txt)",
+                                                         "process substitution"
+                                                     ],
+                                                     [
+                                                         "printf \u0027%s\\n\u0027 *.jpg | xargs -P4 -n1 convert-image",
+                                                         "run 4 at once"
+                                                     ]
+                                                 ]
+                                    }
+                                ],
+                   "watch":  [
+                                 "always quote expansions like `\"$file\"`. unquoted, a name with a space turns into two arguments.",
+                                 "do not loop over `$(ls)`. names with spaces break. use a glob like `*.txt` instead.",
+                                 "run `shellcheck script.sh`. it catches quoting bugs before they bite."
+                             ]
+               },
+      "networking":  {
+                         "sections":  [
+                                          {
+                                              "t":  "common ports",
+                                              "lv":  "start",
+                                              "rows":  [
+                                                           [
+                                                               "20 / 21 — FTP",
+                                                               "file transfer (unencrypted; prefer SFTP on port 22)"
+                                                           ],
+                                                           [
+                                                               "22 — SSH / SFTP",
+                                                               "encrypted remote shell and secure file transfer"
+                                                           ],
+                                                           [
+                                                               "25 — SMTP",
+                                                               "sending email between mail servers"
+                                                           ],
+                                                           [
+                                                               "53 — DNS",
+                                                               "domain name lookups (UDP normally; TCP for large replies \u0026 zone transfers)"
+                                                           ],
+                                                           [
+                                                               "80 / 443 — HTTP / HTTPS",
+                                                               "web traffic (plaintext on 80; TLS-encrypted on 443)"
+                                                           ],
+                                                           [
+                                                               "445 — SMB",
+                                                               "Windows file sharing and network resources"
+                                                           ],
+                                                           [
+                                                               "3306 — MySQL / 5432 — Postgres",
+                                                               "default relational database listener ports"
+                                                           ],
+                                                           [
+                                                               "3389 — RDP",
+                                                               "Windows Remote Desktop Protocol"
+                                                           ]
+                                                       ]
+                                          },
+                                          {
+                                              "t":  "network diagnostics",
+                                              "lv":  "build",
+                                              "rows":  [
+                                                           [
+                                                               "ip a \u0026\u0026 ip r",
+                                                               "show local IP addresses, interfaces, and routing table"
+                                                           ],
+                                                           [
+                                                               "ss -tulnp",
+                                                               "list listening TCP/UDP sockets with process names and PIDs"
+                                                           ],
+                                                           [
+                                                               "dig example.com +short",
+                                                               "query DNS A record cleanly without verbose headers"
+                                                           ],
+                                                           [
+                                                               "curl -I https://example.com",
+                                                               "fetch only HTTP response headers (status, redirects, security headers)"
+                                                           ],
+                                                           [
+                                                               "ping -c 4 1.1.1.1",
+                                                               "test basic reachability and latency with 4 ICMP echo requests"
+                                                           ],
+                                                           [
+                                                               "traceroute example.com",
+                                                               "show each router hop between you and a destination host"
+                                                           ],
+                                                           [
+                                                               "OSI: P · D · N · T · S · P · A",
+                                                               "Physical, Data Link, Network, Transport, Session, Presentation, Application"
+                                                           ]
+                                                       ]
+                                          }
+                                      ],
+                         "watch":  [
+                                       "DNS usually runs over UDP port 53, but switches to TCP for large responses and zone transfers.",
+                                       "prefer SFTP or SSH (port 22) over plaintext protocols like FTP (20/21) and Telnet (23)."
+                                   ]
+                     },
+      "nmap":  {
+                   "sections":  [
+                                    {
+                                        "t":  "host discovery \u0026 port scans",
+                                        "lv":  "start",
+                                        "rows":  [
+                                                     [
+                                                         "nmap -sn 192.168.1.0/24",
+                                                         "host discovery only (ping sweep), no port scan"
+                                                     ],
+                                                     [
+                                                         "nmap target",
+                                                         "scan the top 1,000 common TCP ports"
+                                                     ],
+                                                     [
+                                                         "nmap -p 22,80,443 target",
+                                                         "scan specific comma-separated ports"
+                                                     ],
+                                                     [
+                                                         "nmap -p- target",
+                                                         "scan all 65,535 TCP ports"
+                                                     ],
+                                                     [
+                                                         "nmap -sS -p- target",
+                                                         "TCP SYN scan across all ports (requires root/sudo)"
+                                                     ],
+                                                     [
+                                                         "nmap -sU --top-ports 20 target",
+                                                         "scan the top 20 common UDP ports (DNS, SNMP, NTP)"
+                                                     ],
+                                                     [
+                                                         "nmap -Pn target",
+                                                         "skip host discovery and treat target as online"
+                                                     ]
+                                                 ]
+                                    },
+                                    {
+                                        "t":  "service detection \u0026 output",
+                                        "lv":  "build",
+                                        "rows":  [
+                                                     [
+                                                         "nmap -sV target",
+                                                         "probe open ports to identify service and version info"
+                                                     ],
+                                                     [
+                                                         "nmap -sC target",
+                                                         "run default safe NSE scripts"
+                                                     ],
+                                                     [
+                                                         "nmap -sV -sC target",
+                                                         "detect service versions and run default NSE scripts together"
+                                                     ],
+                                                     [
+                                                         "nmap -O target",
+                                                         "attempt OS fingerprinting (requires root/sudo)"
+                                                     ],
+                                                     [
+                                                         "nmap -A target",
+                                                         "aggressive scan: OS, version, default scripts, and traceroute"
+                                                     ],
+                                                     [
+                                                         "nmap -T4 -oN scan.txt target",
+                                                         "faster timing template and save normal output to a file"
+                                                     ],
+                                                     [
+                                                         "nmap -oA full_scan target",
+                                                         "save output in normal, XML, and grepable formats"
+                                                     ]
+                                                 ]
+                                    }
+                                ],
+                   "watch":  [
+                                 "only scan systems and lab targets you own or have explicit written permission to test.",
+                                 "SYN scans (-sS), OS detection (-O), and UDP scans (-sU) usually require sudo.",
+                                 "aggressive scans (-A, -T5) are noisy and can overload fragile services."
+                             ]
+               },
+      "wireshark":  {
+                        "sections":  [
+                                         {
+                                             "t":  "display filters",
+                                             "lv":  "start",
+                                             "rows":  [
+                                                          [
+                                                              "ip.addr == 192.168.1.10",
+                                                              "show packets sent from or received by a specific IP"
+                                                          ],
+                                                          [
+                                                              "ip.src == 192.168.1.10",
+                                                              "match only packets coming from this source IP"
+                                                          ],
+                                                          [
+                                                              "tcp.port == 443",
+                                                              "filter traffic on port 443 (source or destination)"
+                                                          ],
+                                                          [
+                                                              "dns || http",
+                                                              "show only DNS lookups and unencrypted HTTP requests"
+                                                          ],
+                                                          [
+                                                              "!(arp || icmp)",
+                                                              "hide ARP and ICMP noise to focus on app traffic"
+                                                          ],
+                                                          [
+                                                              "tcp.flags.syn == 1 \u0026\u0026 tcp.flags.ack == 0",
+                                                              "spot new TCP connection attempts (initial SYN packets)"
+                                                          ],
+                                                          [
+                                                              "http.request.method == \"POST\"",
+                                                              "isolate HTTP POST submissions inside plaintext captures"
+                                                          ],
+                                                          [
+                                                              "frame contains \"login\"",
+                                                              "search raw packet bytes for a case-sensitive string"
+                                                          ]
+                                                      ]
+                                         },
+                                         {
+                                             "t":  "capture \u0026 analysis",
+                                             "lv":  "build",
+                                             "rows":  [
+                                                          [
+                                                              "Follow -\u003e TCP Stream",
+                                                              "right-click a packet to reconstruct the full conversation"
+                                                          ],
+                                                          [
+                                                              "tshark -i eth0 -w capture.pcapng",
+                                                              "capture live packets from the terminal into a file"
+                                                          ],
+                                                          [
+                                                              "tshark -r capture.pcapng -Y \"dns\"",
+                                                              "read a saved capture and apply a display filter"
+                                                          ],
+                                                          [
+                                                              "Statistics -\u003e Conversations",
+                                                              "see which IP pairs exchange the most bytes or packets"
+                                                          ],
+                                                          [
+                                                              "Statistics -\u003e Protocol Hierarchy",
+                                                              "view the percentage breakdown of protocols in a capture"
+                                                          ],
+                                                          [
+                                                              "File -\u003e Export Objects -\u003e HTTP",
+                                                              "extract unencrypted files transferred over HTTP"
+                                                          ]
+                                                      ]
+                                         }
+                                     ],
+                        "watch":  [
+                                      "display filters hide packets you already captured; capture filters (port 80) drop packets before saving.",
+                                      "HTTPS traffic is encrypted by TLS — you see IPs, ports, and SNI, not request bodies.",
+                                      "only capture traffic on networks you own or are explicitly authorized to monitor."
+                                  ]
+                    },
+      "metasploit":  {
+                         "sections":  [
+                                          {
+                                              "t":  "console, workspace \u0026 search",
+                                              "lv":  "start",
+                                              "rows":  [
+                                                           [
+                                                               "msfconsole -q",
+                                                               "launch the Metasploit console quietly without the banner"
+                                                           ],
+                                                           [
+                                                               "workspace -a lab1",
+                                                               "create and switch to a separate project workspace"
+                                                           ],
+                                                           [
+                                                               "db_status",
+                                                               "check whether the PostgreSQL database is connected"
+                                                           ],
+                                                           [
+                                                               "db_import scan.xml",
+                                                               "import Nmap XML scan results into the workspace"
+                                                           ],
+                                                           [
+                                                               "hosts \u0026\u0026 services",
+                                                               "list discovered hosts and open services stored in the DB"
+                                                           ],
+                                                           [
+                                                               "search type:auxiliary http",
+                                                               "search modules by type, keyword, or CVE"
+                                                           ],
+                                                           [
+                                                               "info \u003cmodule\u003e",
+                                                               "read module description, options, targets, and references"
+                                                           ]
+                                                       ]
+                                          },
+                                          {
+                                              "t":  "modules \u0026 sessions",
+                                              "lv":  "build",
+                                              "rows":  [
+                                                           [
+                                                               "use \u003cmodule\u003e",
+                                                               "load an auxiliary, exploit, or post module"
+                                                           ],
+                                                           [
+                                                               "show options",
+                                                               "display required and optional settings for the active module"
+                                                           ],
+                                                           [
+                                                               "set RHOSTS \u003ctarget-ip\u003e",
+                                                               "set the authorized lab target address"
+                                                           ],
+                                                           [
+                                                               "set LHOST \u003cyour-ip\u003e",
+                                                               "set your local lab listener address"
+                                                           ],
+                                                           [
+                                                               "check",
+                                                               "safely test if a target appears vulnerable (when supported)"
+                                                           ],
+                                                           [
+                                                               "run / exploit",
+                                                               "execute the currently configured module"
+                                                           ],
+                                                           [
+                                                               "sessions -l / sessions -i 1",
+                                                               "list active sessions and interact with session 1"
+                                                           ],
+                                                           [
+                                                               "background",
+                                                               "send the active session to the background and return to msf"
+                                                           ]
+                                                       ]
+                                          }
+                                      ],
+                         "watch":  [
+                                       "only use Metasploit inside legal labs (e.g., local VMs, Hack The Box, TryHackMe) or with explicit written authorization.",
+                                       "use setg sparingly — global options persist across modules and can point at the wrong target.",
+                                       "prefer running check first when a module supports it, to avoid crashing lab services."
+                                   ]
+                     },
+      "burp suite":  {
+                         "sections":  [
+                                          {
+                                              "t":  "proxy \u0026 intercept",
+                                              "lv":  "start",
+                                              "rows":  [
+                                                           [
+                                                               "127.0.0.1:8080",
+                                                               "default Burp HTTP proxy listener address and port"
+                                                           ],
+                                                           [
+                                                               "http://burp",
+                                                               "download Burp\u0027s CA certificate while proxying to inspect HTTPS"
+                                                           ],
+                                                           [
+                                                               "Proxy -\u003e Intercept on/off",
+                                                               "pause live browser requests to inspect or edit before sending"
+                                                           ],
+                                                           [
+                                                               "Ctrl+F / Forward",
+                                                               "send the currently intercepted request onward"
+                                                           ],
+                                                           [
+                                                               "Target -\u003e Scope",
+                                                               "define authorized target hosts so noise stays filtered out"
+                                                           ],
+                                                           [
+                                                               "HTTP history filter: Show only in-scope",
+                                                               "keep your request history focused on authorized targets"
+                                                           ]
+                                                       ]
+                                          },
+                                          {
+                                              "t":  "repeater, decoder \u0026 workflow",
+                                              "lv":  "build",
+                                              "rows":  [
+                                                           [
+                                                               "Ctrl+R -\u003e Repeater",
+                                                               "send any request to Repeater to tweak and resend manually"
+                                                           ],
+                                                           [
+                                                               "Ctrl+I -\u003e Intruder",
+                                                               "send a request to Intruder for controlled parameterized testing"
+                                                           ],
+                                                           [
+                                                               "Ctrl+Shift+D / Decoder",
+                                                               "encode or decode Base64, URL, HTML, and Hex strings"
+                                                           ],
+                                                           [
+                                                               "Comparer",
+                                                               "diff two responses side-by-side to spot auth or data differences"
+                                                           ],
+                                                           [
+                                                               "Match and Replace",
+                                                               "auto-swap headers or tokens on every proxied request"
+                                                           ],
+                                                           [
+                                                               "Organiser / Notes",
+                                                               "save interesting requests and notes while reviewing an app"
+                                                           ]
+                                                       ]
+                                          }
+                                      ],
+                         "watch":  [
+                                       "always configure Target Scope first so background browser traffic doesn\u0027t mix into your testing.",
+                                       "never test sites outside written scope or bug bounty rules — intercepting your own lab app is the safe way to learn.",
+                                       "Burp Community throttles Intruder heavily; Repeater is usually faster for manual learning and verification."
+                                   ]
+                     },
+      "web security":  {
+                           "sections":  [
+                                            {
+                                                "t":  "http status codes",
+                                                "lv":  "start",
+                                                "rows":  [
+                                                             [
+                                                                 "200 / 301 / 302",
+                                                                 "OK, permanent redirect, temporary redirect"
+                                                             ],
+                                                             [
+                                                                 "400 / 401 / 403 / 404 / 429",
+                                                                 "Bad Request, Unauthorized, Forbidden, Not Found, Too Many Requests"
+                                                             ],
+                                                             [
+                                                                 "500 / 502 / 503",
+                                                                 "Internal Server Error, Bad Gateway, Service Unavailable"
+                                                             ]
+                                                         ]
+                                            },
+                                            {
+                                                "t":  "security headers \u0026 checks",
+                                                "lv":  "build",
+                                                "rows":  [
+                                                             [
+                                                                 "Content-Security-Policy",
+                                                                 "restricts allowed script/style/media sources to reduce XSS impact"
+                                                             ],
+                                                             [
+                                                                 "Strict-Transport-Security",
+                                                                 "tells browsers to connect only over HTTPS (HSTS)"
+                                                             ],
+                                                             [
+                                                                 "Set-Cookie: HttpOnly; Secure; SameSite=Lax",
+                                                                 "protects session cookies from JS reads, HTTP leaks, and basic CSRF"
+                                                             ],
+                                                             [
+                                                                 "X-Content-Type-Options: nosniff",
+                                                                 "stops browsers from MIME-sniffing responses into executable types"
+                                                             ],
+                                                             [
+                                                                 "XSS · SQLi · IDOR · CSRF · SSRF",
+                                                                 "core web checks: output encoding, parameterized queries, authz, anti-CSRF tokens, allowlists"
+                                                             ]
+                                                         ]
+                                            }
+                                        ],
+                           "watch":  [
+                                         "never rely on client-side validation or hidden fields alone — enforce checks and authorization on the server."
+                                     ]
+                       }
+  };
+
+  /* ---------------------------------------------------------------
+     state & rendering
+  ---------------------------------------------------------------- */
+  var TECHS = Object.keys(SHEET);
+  var esc = function (s) {
+    return String(s).replace(/[&<>"]/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m];
+    });
+  };
+  var fmt = function (s) {
+    return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  };
+  var S = { tech: 'linux', sec: 'all', q: '' };
+  var toastT = null;
+
+  function toast(m) {
+    if (!toastEl) return;
+    toastEl.textContent = m;
+    toastEl.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.hidden = true; }, 1400);
+  }
+
+  function view() {
+    var D = SHEET[S.tech];
+    var q = S.q.trim().toLowerCase();
+    var secs = D.sections.map(function (s, i) { return { s: s, i: i }; });
+    if (S.sec !== 'all') secs = secs.filter(function (x) { return String(x.i) === S.sec; });
+    secs = secs.map(function (x) {
+      return {
+        s: x.s,
+        i: x.i,
+        rows: x.s.rows.filter(function (r) {
+          return !q || (x.s.t + ' ' + r[0] + ' ' + r[1]).toLowerCase().indexOf(q) >= 0;
+        })
+      };
+    }).filter(function (x) { return x.rows.length; });
+    var watch = (S.sec === 'all') ? D.watch.filter(function (w) { return !q || w.toLowerCase().indexOf(q) >= 0; }) : [];
+    return { secs: secs, watch: watch };
+  }
+
+  function render() {
+    techsEl.innerHTML = TECHS.map(function (t) {
+      var on = t === S.tech;
+      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') +
+        '" class="cs-pill' + (on ? ' on' : '') + '" data-cs-act="tech" data-v="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+
+    var D = SHEET[S.tech];
+    var chipList = [['all', 'all topics']].concat(D.sections.map(function (s, i) { return [String(i), s.t]; }));
+    chipsEl.innerHTML = chipList.map(function (c) {
+      var on = c[0] === S.sec;
+      return '<button type="button" aria-pressed="' + (on ? 'true' : 'false') +
+        '" class="cs-chip' + (on ? ' on' : '') + '" data-cs-act="sec" data-v="' + c[0] + '">' + esc(c[1]) + '</button>';
+    }).join('');
+
+    var v = view();
+    var n = v.secs.reduce(function (a, x) { return a + x.rows.length; }, 0);
+    if (countEl) countEl.textContent = n + (n === 1 ? ' command' : ' commands');
+
+    stageEl.innerHTML = (v.secs.length || v.watch.length)
+      ? '<div class="cs-grid">' +
+        v.secs.map(function (x) {
+          return '<section class="cs-sec"><div class="cs-sec-h"><h2>' + esc(x.s.t) + '</h2><span>' + esc(x.s.lv) + '</span></div>' +
+            x.rows.map(function (r) {
+              return '<button type="button" class="cs-row" data-cs-act="copy" data-c="' + esc(r[0]) +
+                '" aria-label="copy ' + esc(r[0]) + '"><code>' + esc(r[0]) + '</code><small>' + esc(r[1]) + '</small></button>';
+            }).join('') + '</section>';
+        }).join('') +
+        (v.watch.length
+          ? '<section class="cs-sec cs-watch"><div class="cs-sec-h"><h2>watch out</h2><span>common traps</span></div><ul>' +
+            v.watch.map(function (w) { return '<li>' + fmt(w) + '</li>'; }).join('') + '</ul></section>'
+          : '') +
+        '</div>'
+      : '<p class="cs-empty">nothing matches "' + esc(S.q) + '" in ' + esc(S.tech) + '. try fewer letters.</p>';
+  }
+
+  function copy(text) {
+    var fallback = function () {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      ta.remove();
+      toast(ok ? 'copied' : 'select the text to copy');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('copied'); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------------------------------------------------------------
+     events & boot
+  ---------------------------------------------------------------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cs-act]');
+    if (!b) return;
+    var a = b.dataset.csAct;
+    if (a === 'tech') {
+      S.tech = b.dataset.v;
+      S.sec = 'all';
+      try { history.replaceState(null, '', '#' + encodeURIComponent(S.tech)); } catch (_) {}
+      render();
+    } else if (a === 'sec') {
+      S.sec = b.dataset.v;
+      render();
+    } else if (a === 'copy') {
+      copy(b.dataset.c);
+    }
+  });
+
+  findEl.addEventListener('input', function (e) {
+    S.q = e.target.value;
+    render();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      e.preventDefault();
+      findEl.focus();
+    } else if (e.key === 'Escape' && document.activeElement === findEl && findEl.value) {
+      findEl.value = '';
+      S.q = '';
+      render();
+    }
+  });
+
+  window.addEventListener('hashchange', function () {
+    var t = decodeURIComponent(location.hash.slice(1));
+    if (SHEET[t] && t !== S.tech) {
+      S.tech = t;
+      S.sec = 'all';
+      render();
+    }
+  });
+
+  var h = decodeURIComponent(location.hash.slice(1));
+  S.tech = SHEET[h] ? h : 'linux';
   render();
 })();

@@ -1,25 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="A small visual explainer for how internet protocols work: DNS lookup, HTTP request, and the seven-layer OSI model.">
-  <title>protocol postcards</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="stylesheet" href="/assets/css/ideas.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description"
+        content="A small visual explainer for how internet protocols work: DNS lookup, HTTP request, and the seven-layer OSI model.">
+    <title>protocol postcards</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/ideas.css">
 </head>
+
 <body class="protocol-postcards-page">
-<div class="top-bar">
-  <a href="/playground/" class="back-link">← back</a>
-  <div class="theme-icon">
-    <i class="fas fa-moon"></i>
-  </div>
-</div>
-<main class="protocol-postcards-main">
-  <h1>protocol postcards</h1>
-  <p class="sub">small, visual explainers that make the steps behind everyday internet protocols easier to understand. all names, addresses, and numbers below are made up—tap a step to read its message.</p>
+    <div class="top-bar">
+        <a href="/playground/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+    <main class="protocol-postcards-main">
+        <h1>protocol postcards</h1>
+        <p class="sub">small, visual explainers that make the steps behind everyday internet protocols easier to
+            understand. all names, addresses, and numbers below are made up—tap a step to read its message.</p>
 
         <section class="card dns" id="dns" aria-labelledby="dns-h">
             <div class="top">
@@ -28,9 +32,12 @@
                     <h2 id="dns-h">dns lookup</h2>
                     <p>turning a name you type into the address a computer can reach.</p>
                 </div>
-                <div class="stamp" aria-hidden="true"><div>udp<b>53</b>port</div></div>
+                <div class="stamp" aria-hidden="true">
+                    <div>udp<b>53</b>port</div>
+                </div>
             </div>
-            <div class="diagram" data-diagram="dns" role="img" aria-label="sequence diagram of a dns lookup with eight numbered messages"></div>
+            <div class="diagram" data-diagram="dns" role="img"
+                aria-label="sequence diagram of a dns lookup with eight numbered messages"></div>
             <div class="legend"><span><i></i>question</span><span><i class="d"></i>answer</span></div>
             <ol class="steps" data-steps="dns"></ol>
             <p class="foot">the resolver remembers the answer for its ttl, so the next lookup skips steps 2 to 7.</p>
@@ -43,9 +50,12 @@
                     <h2 id="http-h">http request</h2>
                     <p>open a connection, ask for a page, get it back.</p>
                 </div>
-                <div class="stamp" aria-hidden="true"><div>tcp<b>80</b>port</div></div>
+                <div class="stamp" aria-hidden="true">
+                    <div>tcp<b>80</b>port</div>
+                </div>
             </div>
-            <div class="diagram" data-diagram="http" role="img" aria-label="sequence diagram of a tcp handshake followed by an http request and response"></div>
+            <div class="diagram" data-diagram="http" role="img"
+                aria-label="sequence diagram of a tcp handshake followed by an http request and response"></div>
             <div class="legend"><span><i></i>sent by browser</span><span><i class="d"></i>sent by server</span></div>
             <ol class="steps" data-steps="http"></ol>
             <p class="foot">real sites use https on port 443, which adds a tls handshake between steps 3 and 4.</p>
@@ -58,38 +68,84 @@
                     <h2 id="osi-h">the osi model</h2>
                     <p>how "dinner at 8?" travels from a laptop to a phone on the same wifi.</p>
                 </div>
-                <div class="stamp" aria-hidden="true"><div>osi<b>7</b>layers</div></div>
+                <div class="stamp" aria-hidden="true">
+                    <div>osi<b>7</b>layers</div>
+                </div>
             </div>
-            <div class="diagram" data-diagram="osi" role="img" aria-label="two stacks of seven osi layers, laptop on the left sending down and phone on the right receiving up"></div>
-            <div class="legend"><span><i></i>real signal (layer 1)</span><span><i class="d"></i>each layer talks to its twin</span></div>
+            <div class="diagram" data-diagram="osi" role="img"
+                aria-label="two stacks of seven osi layers, laptop on the left sending down and phone on the right receiving up">
+            </div>
+            <div class="legend"><span><i></i>real signal (layer 1)</span><span><i class="d"></i>each layer talks to its
+                    twin</span></div>
             <p class="chips-l">what the message looks like at the selected layer</p>
             <div class="chips" id="osi-chips" aria-live="polite"></div>
             <ol class="steps" data-steps="osi"></ol>
-            <p class="foot">the phone runs the same stack upward. layer 1 turns waves back into bits, and each layer removes the header its twin added, until the app shows the text. real networks use the simpler tcp/ip model, so layers 5 to 7 often blur into one.</p>
+            <p class="foot">the phone runs the same stack upward. layer 1 turns waves back into bits, and each layer
+                removes the header its twin added, until the app shows the text. real networks use the simpler tcp/ip
+                model, so layers 5 to 7 often blur into one.</p>
         </section>
 
         <section class="gloss" aria-labelledby="g-h">
             <h2 id="g-h">glossary</h2>
             <dl>
-                <div><dt>resolver</dt><dd>the helper (usually your network provider's) that asks the questions on your behalf and remembers answers.</dd></div>
-                <div><dt>root server</dt><dd>the top of the dns tree. it does not know addresses, only who runs each ending like .test.</dd></div>
-                <div><dt>tld server</dt><dd>keeps the list of who is in charge of each name under one ending, such as example.test.</dd></div>
-                <div><dt>authoritative server</dt><dd>the final source. it holds the real records for a domain.</dd></div>
-                <div><dt>a record</dt><dd>a dns entry that maps a name to an ipv4 address.</dd></div>
-                <div><dt>ttl</dt><dd>time to live, in seconds. how long an answer may be reused before asking again.</dd></div>
-                <div><dt>tcp handshake</dt><dd>three small messages (syn, syn-ack, ack) that agree on a connection before any data moves.</dd></div>
-                <div><dt>encapsulation</dt><dd>each layer wraps the data from the layer above with its own header, like putting an envelope inside a bigger envelope.</dd></div>
-                <div><dt>mac address</dt><dd>a hardware id used to deliver a frame to the next device on the same local network.</dd></div>
-                <div><dt>ip address</dt><dd>a logical address used to route a packet across networks to the right device.</dd></div>
-                <div><dt>port</dt><dd>a number that picks the right app on a device, like 7000 for the chat app.</dd></div>
-                <div><dt>status code</dt><dd>a three digit number in an http response. 200 means ok, 404 means not found.</dd></div>
+                <div>
+                    <dt>resolver</dt>
+                    <dd>the helper (usually your network provider's) that asks the questions on your behalf and
+                        remembers answers.</dd>
+                </div>
+                <div>
+                    <dt>root server</dt>
+                    <dd>the top of the dns tree. it does not know addresses, only who runs each ending like .test.</dd>
+                </div>
+                <div>
+                    <dt>tld server</dt>
+                    <dd>keeps the list of who is in charge of each name under one ending, such as example.test.</dd>
+                </div>
+                <div>
+                    <dt>authoritative server</dt>
+                    <dd>the final source. it holds the real records for a domain.</dd>
+                </div>
+                <div>
+                    <dt>a record</dt>
+                    <dd>a dns entry that maps a name to an ipv4 address.</dd>
+                </div>
+                <div>
+                    <dt>ttl</dt>
+                    <dd>time to live, in seconds. how long an answer may be reused before asking again.</dd>
+                </div>
+                <div>
+                    <dt>tcp handshake</dt>
+                    <dd>three small messages (syn, syn-ack, ack) that agree on a connection before any data moves.</dd>
+                </div>
+                <div>
+                    <dt>encapsulation</dt>
+                    <dd>each layer wraps the data from the layer above with its own header, like putting an envelope
+                        inside a bigger envelope.</dd>
+                </div>
+                <div>
+                    <dt>mac address</dt>
+                    <dd>a hardware id used to deliver a frame to the next device on the same local network.</dd>
+                </div>
+                <div>
+                    <dt>ip address</dt>
+                    <dd>a logical address used to route a packet across networks to the right device.</dd>
+                </div>
+                <div>
+                    <dt>port</dt>
+                    <dd>a number that picks the right app on a device, like 7000 for the chat app.</dd>
+                </div>
+                <div>
+                    <dt>status code</dt>
+                    <dd>a three digit number in an http response. 200 means ok, 404 means not found.</dd>
+                </div>
             </dl>
         </section>
 
-  <p class="hint">works offline · no live network calls · tap any step or diagram arrow to inspect its message</p>
-  <noscript>these postcards need JavaScript to run.</noscript>
-</main>
-  <script src="/assets/js/main.js"></script>
-  <script src="/assets/js/ideas.js"></script>
+        <p class="hint">works offline · no live network calls · tap any step or diagram arrow to inspect its message</p>
+        <noscript>these postcards need JavaScript to run.</noscript>
+    </main>
+    <script src="/assets/js/main.js"></script>
+    <script src="/assets/js/ideas.js"></script>
 </body>
+
 </html>

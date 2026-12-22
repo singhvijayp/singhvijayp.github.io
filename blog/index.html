@@ -29,11 +29,28 @@
             </p>
         </div>
 
+        <!-- SEARCH & TAG FILTERS -->
+        <div class="blog-controls" aria-label="Search and filter blog posts">
+            <div class="blog-search-row">
+                <div class="blog-search-wrap">
+                    <i class="fas fa-search blog-search-icon" aria-hidden="true"></i>
+                    <input type="search" id="blogSearch" class="blog-search-input"
+                        placeholder="search by keyword or #tag..." aria-label="Search blog posts by keyword or tag"
+                        autocomplete="off">
+                    <button type="button" id="blogSearchClear" class="blog-search-clear" aria-label="Clear search"
+                        hidden>×</button>
+                </div>
+                <span id="blogCount" class="blog-count" aria-live="polite">4 posts</span>
+            </div>
+
+            <div id="blogTags" class="blog-filter-tags" role="group" aria-label="Filter posts by tag"></div>
+        </div>
+
         <!-- BLOG LIST -->
-        <div class="blog-list">
+        <div class="blog-list" id="blogList">
 
             <!-- BLOG ITEM -->
-            <a href="protocols-explained/" class="blog-card">
+            <a href="protocols-explained/" class="blog-card" data-tags="protocols,networking,cybersecurity,learning">
                 <div class="blog-top">
                     <span class="blog-date">december 2026</span>
                     <span class="blog-read">5 min read</span>
@@ -46,10 +63,16 @@
                     a plain-language guide to TCP, UDP, DNS, HTTP/HTTPS, SSH,
                     and why encryption changes how safe those conversations are.
                 </p>
+                <div class="blog-card-tags">
+                    <span>#protocols</span>
+                    <span>#networking</span>
+                    <span>#cybersecurity</span>
+                    <span>#learning</span>
+                </div>
             </a>
 
             <!-- BLOG ITEM -->
-            <a href="networking-basics/" class="blog-card">
+            <a href="networking-basics/" class="blog-card" data-tags="networking,cybersecurity,beginners,fundamentals">
                 <div class="blog-top">
                     <span class="blog-date">december 2026</span>
                     <span class="blog-read">5 min read</span>
@@ -62,10 +85,16 @@
                     how IP addresses, ports, DNS, routers, and packets work
                     together to move data across local networks and the internet.
                 </p>
+                <div class="blog-card-tags">
+                    <span>#networking</span>
+                    <span>#cybersecurity</span>
+                    <span>#beginners</span>
+                    <span>#fundamentals</span>
+                </div>
             </a>
 
             <!-- BLOG ITEM -->
-            <a href="malware-explained/" class="blog-card">
+            <a href="malware-explained/" class="blog-card" data-tags="malware,cybersecurity,defence">
                 <div class="blog-top">
                     <span class="blog-date">december 2026</span>
                     <span class="blog-read">10 min read</span>
@@ -78,10 +107,15 @@
                     an illustrated guide to 24 common types of malware—each with
                     a diagram, real example, warning signs, and defence tip.
                 </p>
+                <div class="blog-card-tags">
+                    <span>#malware</span>
+                    <span>#cybersecurity</span>
+                    <span>#defence</span>
+                </div>
             </a>
 
             <!-- BLOG ITEM -->
-            <a href="cybersecurity-basics/" class="blog-card">
+            <a href="cybersecurity-basics/" class="blog-card" data-tags="cybersecurity,beginners,learning">
                 <div class="blog-top">
                     <span class="blog-date">december 2026</span>
                     <span class="blog-read">6 min read</span>
@@ -94,7 +128,18 @@
                     a beginner-friendly path through core concepts, safe practice,
                     and building skills without trying to learn everything at once.
                 </p>
+                <div class="blog-card-tags">
+                    <span>#cybersecurity</span>
+                    <span>#beginners</span>
+                    <span>#learning</span>
+                </div>
             </a>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="blogEmpty" class="blog-empty" hidden>
+            <p>no posts match your search.</p>
+            <button type="button" id="blogReset" class="blog-reset-btn">clear filters</button>
         </div>
 
         <!-- QUICK LINKS -->
