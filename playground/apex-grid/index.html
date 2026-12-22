@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="ApexGrid — Automotive Lab: compare the top 50 performance cars, view release history, visualize torque and power curves, explore engine layouts, and simulate gear ratios.">
+  <title>apexgrid — automotive lab</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
+</head>
+
+<body class="apex-page">
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <button type="button" class="theme-icon" aria-label="Toggle color theme">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <main class="apex-main">
+    <header class="apex-head">
+      <div>
+        <h1>apexgrid — automotive lab</h1>
+        <p class="sub">compare 50 top performance cars, explore release history &amp; specs, visualize dyno curves, and simulate gear ratios.</p>
+      </div>
+    </header>
+
+    <!-- Vehicle Comparison Pickers -->
+    <div class="apex-filter-bar" id="apex-filter-bar">
+      <button type="button" class="art-mode-btn on" data-group="all">all (50)</button>
+      <button type="button" class="art-mode-btn" data-group="Hypercars">hypercars (12)</button>
+      <button type="button" class="art-mode-btn" data-group="Supercars">supercars (14)</button>
+      <button type="button" class="art-mode-btn" data-group="Sports & Track">sports &amp; track (14)</button>
+      <button type="button" class="art-mode-btn" data-group="Icons & Sedans">icons &amp; sedans (10)</button>
+    </div>
+
+    <section class="apex-pickers">
+      <div class="apex-picker apex-a">
+        <span class="apex-dot-a"></span>
+        <label for="apex-sel-a">car a</label>
+        <select id="apex-sel-a"></select>
+      </div>
+      <div class="apex-picker apex-b">
+        <span class="apex-dot-b"></span>
+        <label for="apex-sel-b">car b</label>
+        <select id="apex-sel-b"></select>
+      </div>
+    </section>
+
+    <!-- Car Spotlight Cards (Photos + Release Info) -->
+    <section class="apex-spotlights" id="apex-spotlights"></section>
+
+    <!-- Spec Cards -->
+    <section class="apex-specs" id="apex-specs"></section>
+
+    <!-- Dyno Chart + Engine Config -->
+    <div class="apex-grid-2">
+      <section class="apex-panel">
+        <div class="apex-panel-head">
+          <span>dyno: power (hp) &amp; torque (nm)</span>
+          <span class="apex-legend">
+            <span><i class="apex-sw-a"></i> A</span>
+            <span><i class="apex-sw-b"></i> B</span>
+            <span>— hp</span>
+            <span>-- nm</span>
+          </span>
+        </div>
+        <div class="apex-canvas-wrap">
+          <canvas id="apex-dyno" width="680" height="340"></canvas>
+        </div>
+        <div class="apex-readout" id="apex-dyno-readout">hover over the dyno chart to inspect RPM, hp, and Nm</div>
+      </section>
+
+      <section class="apex-panel">
+        <div class="apex-panel-head">
+          <span>engine configurations</span>
+          <span>architecture</span>
+        </div>
+        <div class="apex-engine-tabs" id="apex-engine-tabs"></div>
+        <div class="apex-engine-info" id="apex-engine-info"></div>
+      </section>
+    </div>
+
+    <!-- Gear Ratio Simulator -->
+    <section class="apex-panel apex-gears-panel">
+      <div class="apex-panel-head">
+        <span>gear ratio simulator (vehicle a)</span>
+        <span id="apex-gear-summary"></span>
+      </div>
+
+      <div class="apex-gears-layout">
+        <div class="apex-gear-controls">
+          <div class="art-slider">
+            <div class="art-slider-top"><label for="apex-final">final drive ratio</label><span id="apex-final-val">3.91</span></div>
+            <input type="range" id="apex-final" min="2.50" max="5.50" step="0.05" value="3.91">
+          </div>
+          <div class="art-slider">
+            <div class="art-slider-top"><label for="apex-tire">wheel + tire diameter (mm)</label><span id="apex-tire-val">660</span></div>
+            <input type="range" id="apex-tire" min="540" max="760" step="5" value="660">
+          </div>
+          <div class="art-slider">
+            <div class="art-slider-top"><label for="apex-rpm">simulated rpm</label><span id="apex-rpm-val">5500</span></div>
+            <input type="range" id="apex-rpm" min="1500" max="14500" step="100" value="5500">
+          </div>
+          <div class="apex-gear-speeds" id="apex-gear-speeds"></div>
+        </div>
+
+        <div class="apex-canvas-wrap">
+          <canvas id="apex-gear-chart" width="680" height="300"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <noscript>this lab needs JavaScript to run.</noscript>
+  </main>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/apex-vehicles.js"></script>
+  <script src="/assets/js/apex-grid.js"></script>
+</body>
+
+</html>

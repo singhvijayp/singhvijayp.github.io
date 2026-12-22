@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Database Design Studio — create tables, define relationships, drag entities around a canvas, and generate SQL schemas.">
+  <title>database design studio</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
+</head>
+
+<body class="dbs-page">
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <button type="button" class="theme-icon" aria-label="Toggle color theme">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <main class="dbs-main">
+    <header class="dbs-head">
+      <div>
+        <h1>database design studio</h1>
+        <p class="sub">create tables, define relationships, drag entities around the canvas, and generate SQL schemas.</p>
+      </div>
+      <div class="dbs-toolbar">
+        <button type="button" class="sql-btn primary" id="dbs-add-table">+ new table</button>
+        <button type="button" class="sql-btn ghost" id="dbs-preset-ecom">e-commerce</button>
+        <button type="button" class="sql-btn ghost" id="dbs-preset-blog">blog</button>
+        <button type="button" class="sql-btn ghost" id="dbs-clear">blank</button>
+      </div>
+    </header>
+
+    <div class="dbs-workspace">
+      <div class="dbs-canvas-wrap">
+        <div class="dbs-canvas" id="dbs-canvas">
+          <svg class="dbs-svg" id="dbs-svg" aria-hidden="true"></svg>
+          <div class="dbs-entities" id="dbs-entities"></div>
+        </div>
+      </div>
+
+      <aside class="dbs-inspector">
+        <div class="dbs-panel" id="dbs-table-editor"></div>
+
+        <div class="dbs-panel">
+          <div class="dbs-panel-head">
+            <span>relationships</span>
+            <span id="dbs-rel-count">0</span>
+          </div>
+          <div class="dbs-rel-form" id="dbs-rel-form"></div>
+          <div class="dbs-rel-list" id="dbs-rel-list"></div>
+        </div>
+
+        <div class="dbs-panel">
+          <div class="dbs-panel-head">
+            <span>generated sql</span>
+            <div class="dbs-sql-actions">
+              <button type="button" class="sql-mini-btn" id="dbs-copy-sql">copy</button>
+              <button type="button" class="sql-mini-btn" id="dbs-dl-sql">.sql</button>
+            </div>
+          </div>
+          <pre class="dbs-sql-out" id="dbs-sql-out"></pre>
+        </div>
+      </aside>
+    </div>
+
+    <noscript>this studio needs JavaScript to run.</noscript>
+  </main>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/db-studio.js"></script>
+</body>
+
+</html>

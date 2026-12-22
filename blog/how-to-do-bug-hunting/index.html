@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Do Bug Hunting | Vijay Pratap Singh</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <article class="post-wrapper">
+        <div class="post-meta">
+            <span>december 2026</span>
+            <span>8 min read</span>
+        </div>
+
+        <h1 class="post-title">how to do bug hunting</h1>
+
+        <p class="post-intro">
+            bug bounty hunting is the practice of legally finding and responsibly reporting security vulnerabilities to
+            organizations in exchange for recognition or bounties. success comes from patience, deep curiosity, and
+            methodical testing—not spraying automated scanners.
+        </p>
+
+        <div class="post-content">
+            <h2>1. always start with scope and rules</h2>
+            <p>
+                before sending a single packet, read the program’s policy on platforms like
+                <strong>HackerOne</strong>, <strong>Bugcrowd</strong>, <strong>Intigriti</strong>, or a company’s
+                <code>security.txt</code> / VDP page. verify:
+            </p>
+            <ul>
+                <li><strong>in-scope assets</strong> — which domains, APIs, mobile apps, or wildcards are allowed.</li>
+                <li><strong>out-of-scope items</strong> — automated DDoS, social engineering, physical testing, or self-XSS are almost always excluded.</li>
+                <li><strong>testing rules</strong> — rate limits, test account creation rules, and data handling requirements.</li>
+            </ul>
+
+            <h2>2. recon: map the attack surface</h2>
+            <p>
+                wide recon finds forgotten subdomains; deep recon understands how one application works inside and out.
+                beginners often do best by picking one rich target and using it like a normal user first while proxying
+                traffic through <strong>Burp Suite</strong> or <strong>Caido</strong>.
+            </p>
+            <ul>
+                <li>enumerate subdomains (<code>subfinder</code>, certificate transparency logs) and live hosts (<code>httpx</code>).</li>
+                <li>inspect JavaScript bundles for hidden API endpoints, feature flags, and parameters.</li>
+                <li>understand every user role: unauthenticated, standard user, team member, and admin.</li>
+            </ul>
+
+            <h2>3. focus on high-signal bug classes</h2>
+            <p>
+                while automated scanners catch noisy low-hanging fruit, human hunters excel at authorization and logic
+                bugs:
+            </p>
+            <ul>
+                <li><strong>IDOR / Broken Access Control</strong> — create two test accounts (User A and User B) and replay User A’s requests with User B’s session cookie or token.</li>
+                <li><strong>business logic flaws</strong> — negative quantities, skipping checkout/onboarding steps, coupon reuse, or race conditions.</li>
+                <li><strong>authentication &amp; OAuth issues</strong> — token leakage in redirects, weak OTP rate limits, or account takeover chains.</li>
+                <li><strong>SSRF &amp; XSS</strong> — webhooks, file importers, and rich-text editors.</li>
+            </ul>
+
+            <blockquote>
+                the difference between a duplicate and a valid bounty is usually understanding how the feature was meant
+                to work.
+            </blockquote>
+
+            <h2>4. validate impact safely</h2>
+            <p>
+                never exfiltrate real customer data or disrupt production. if you find SQLi or IDOR, stop as soon as you
+                have minimal proof (for example, accessing a second test account you created yourself or reading
+                <code>SELECT version()</code>).
+            </p>
+
+            <h2>5. write a clear, reproducible report</h2>
+            <p>
+                triagers read dozens of reports a day. a great report is concise, polite, and immediately reproducible:
+            </p>
+            <ol>
+                <li><strong>title</strong> — bug class + affected endpoint + impact (e.g., <em>IDOR on <code>/api/v2/invoices/{id}</code> leaks user billing PDFs</em>).</li>
+                <li><strong>summary &amp; impact</strong> — what an attacker can actually achieve.</li>
+                <li><strong>steps to reproduce</strong> — exact numbered steps, HTTP requests, and test accounts used.</li>
+                <li><strong>remediation</strong> — a brief, constructive suggestion on how to fix it.</li>
+            </ol>
+        </div>
+
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#bughunting</span>
+                <span>#bugbounty</span>
+                <span>#websecurity</span>
+                <span>#methodology</span>
+            </div>
+        </div>
+    </article>
+
+    <div class="quick-nav post-links">
+        <a href="/blog/">all posts</a>
+        <a href="/blog/owasp-top-10/">owasp top 10</a>
+        <a href="/blog/how-to-become-a-penetration-tester/">pentesting</a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

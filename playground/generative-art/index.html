@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Generative Art Studio — create abstract artwork using particles, flow fields, and geometric patterns with adjustable parameters and PNG/SVG export.">
+  <title>generative art studio</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
+</head>
+
+<body class="art-page">
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <button type="button" class="theme-icon" aria-label="Toggle color theme">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <main class="art-main">
+    <header class="art-head">
+      <div>
+        <h1>generative art studio</h1>
+        <p class="sub">create abstract artwork using flow fields, particles, and geometric patterns — export as PNG or SVG.</p>
+      </div>
+      <div class="art-exports">
+        <button type="button" class="sql-btn ghost" id="art-random">randomize ↻</button>
+        <button type="button" class="sql-btn ghost" id="art-export-svg">export svg</button>
+        <button type="button" class="sql-btn primary" id="art-export-png">export png</button>
+      </div>
+    </header>
+
+    <div class="art-layout">
+      <aside class="art-controls">
+        <div class="art-panel">
+          <div class="art-panel-head"><span>mode</span></div>
+          <div class="art-modes" id="art-modes">
+            <button type="button" class="art-mode-btn on" data-mode="flow">flow field</button>
+            <button type="button" class="art-mode-btn" data-mode="particles">particles</button>
+            <button type="button" class="art-mode-btn" data-mode="geometry">geometry</button>
+            <button type="button" class="art-mode-btn" data-mode="waves">waves</button>
+          </div>
+        </div>
+
+        <div class="art-panel">
+          <div class="art-panel-head"><span>palette &amp; canvas</span></div>
+          <div class="art-field">
+            <label for="art-palette">palette</label>
+            <select id="art-palette">
+              <option value="plum">obsidian &amp; plum</option>
+              <option value="twilight">twilight cyan</option>
+              <option value="solar">solar amber</option>
+              <option value="mint">cyber mint</option>
+              <option value="mono">monochrome ink</option>
+            </select>
+          </div>
+          <div class="art-field">
+            <label for="art-bg">background</label>
+            <select id="art-bg">
+              <option value="dark">deep black</option>
+              <option value="paper">warm paper</option>
+              <option value="navy">midnight</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="art-panel">
+          <div class="art-panel-head"><span>parameters</span><span id="art-seed-badge">#1042</span></div>
+
+          <div class="art-slider">
+            <div class="art-slider-top"><label for="art-density">density</label><span id="art-density-val">60</span></div>
+            <input type="range" id="art-density" min="15" max="140" value="60">
+          </div>
+
+          <div class="art-slider">
+            <div class="art-slider-top"><label for="art-scale">complexity</label><span id="art-scale-val">50</span></div>
+            <input type="range" id="art-scale" min="10" max="100" value="50">
+          </div>
+
+          <div class="art-slider">
+            <div class="art-slider-top"><label for="art-stroke">stroke width</label><span id="art-stroke-val">1.6</span></div>
+            <input type="range" id="art-stroke" min="0.6" max="4.5" step="0.2" value="1.6">
+          </div>
+
+          <div class="art-slider">
+            <div class="art-slider-top"><label for="art-symmetry">symmetry</label><span id="art-symmetry-val">1x</span></div>
+            <input type="range" id="art-symmetry" min="1" max="6" step="1" value="1">
+          </div>
+        </div>
+      </aside>
+
+      <section class="art-stage">
+        <div class="art-canvas-frame">
+          <canvas id="art-canvas" width="1200" height="1200"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <noscript>this studio needs JavaScript to run.</noscript>
+  </main>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/generative-art.js"></script>
+</body>
+
+</html>

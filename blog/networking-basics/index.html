@@ -4,122 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Networking Basics</title>
+    <title>Networking Basics | Vijay Pratap Singh</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 
 <body>
-    <!-- TOP -->
     <div class="top-bar">
-        <a href="/blog/" class="back-link">
-            ← back
-        </a>
+        <a href="/blog/" class="back-link">← back</a>
         <div class="theme-icon">
             <i class="fas fa-moon"></i>
         </div>
     </div>
 
-    <!-- ARTICLE -->
     <article class="post-wrapper">
-        <!-- META -->
         <div class="post-meta">
             <span>december 2026</span>
-            <span>5 min read</span>
+            <span>7 min read</span>
         </div>
 
-        <!-- TITLE -->
-        <h1 class="post-title">
-            networking basics
-        </h1>
+        <h1 class="post-title">networking basics</h1>
 
-        <!-- INTRO -->
         <p class="post-intro">
-            every website you open, message you send, and security issue you
-            investigate happens over a network. understanding how devices find
-            each other and move data is one of the highest-value foundations in
-            cybersecurity.
+            every website you open, API call you debug, and security alert you investigate happens over a network.
+            understanding how devices address each other and move packets is one of the highest-leverage skills in tech
+            and cybersecurity.
         </p>
 
-        <!-- CONTENT -->
         <div class="post-content">
+            <h2>1. lan vs. wan</h2>
             <p>
-                at its simplest, a network is two or more devices connected so
-                they can share data. your home Wi-Fi linking a phone, a laptop,
-                and a router is a local area network (LAN). when your router
-                connects that home network to the wider internet through your
-                service provider, you are reaching across a wide area network
-                (WAN).
+                a <strong>local area network (LAN)</strong> connects devices in a small physical space—like your phone,
+                laptop, and printer talking through your home router. a <strong>wide area network (WAN)</strong> connects
+                separate LANs across cities or continents through internet service providers. the internet is the
+                largest WAN in the world.
             </p>
+
+            <h2>2. mac addresses vs. ip addresses</h2>
             <p>
-                to send data to the right place, devices rely on two kinds of
-                addresses. a MAC address is a hardware identifier used to reach
-                devices sitting on the same local network. an IP address is a
-                logical address that lets traffic travel across different
-                networks. inside your home you usually have a private IP (such
-                as 192.168.1.10), while your router shares one public IP with
-                the outside world using a translation step called NAT.
-            </p>
-            <p>
-                most networks today still use IPv4 (four numbers separated by
-                dots), though IPv6 exists to provide a much larger pool of
-                addresses. a subnet mask tells your device whether another IP
-                lives right beside it on the local network or whether the
-                message needs to be handed off to the default gateway—usually
-                your router.
-            </p>
-            <p>
-                reaching the right computer is only half the job. a single
-                machine can run a browser, a chat app, and a remote login
-                service all at once. ports (numbered 0 through 65535) tell the
-                receiving system which program should handle incoming data. for
-                example, port 80 is commonly used for HTTP, port 443 for HTTPS,
-                and port 22 for SSH.
-            </p>
-            <blockquote>
-                an IP address gets traffic to the right device; a port gets it
-                to the right conversation.
-            </blockquote>
-            <p>
-                because humans prefer names over strings of numbers, DNS acts
-                like the internet's phonebook. when you type a domain name into
-                a browser, your device asks a DNS server for the matching IP
-                address before opening a connection.
-            </p>
-            <p>
-                data does not travel as one giant block. it gets split into
-                small packets, each wrapped with headers containing source and
-                destination information so routers know where to forward it. the
-                whole sequence for loading a web page looks roughly like this:
+                devices use two different kinds of addresses depending on whether traffic stays local or crosses
+                networks:
             </p>
             <ul>
-                <li>your browser uses DNS to look up the server's IP address</li>
-                <li>your device checks whether that IP is local or sends packets to the router</li>
-                <li>the router forwards those packets across the internet toward the destination</li>
-                <li>the server receives the packets on the right port and sends a response back</li>
-                <li>your device reassembles the incoming packets and renders the page</li>
+                <li><strong>MAC address</strong> (e.g. <code>00:1A:2B:3C:4D:5E</code>) — a physical/hardware identifier burned into a network interface card, used to deliver frames on the same local network segment.</li>
+                <li><strong>IP address</strong> (e.g. <code>192.168.1.10</code> or <code>2001:db8::1</code>) — a logical address used to route packets across different networks.</li>
             </ul>
+
+            <h3>private vs. public ips and nat</h3>
             <p>
-                you do not need a complex lab to see these ideas in action. on
-                your own computer, built-in commands like ip a (or ipconfig on
-                Windows) show your local address and gateway, ping checks basic
-                reachability, nslookup or dig reveals DNS lookups, and
-                traceroute (or tracert) lists the hops packets take across
-                networks.
+                inside your home or office, devices get <strong>private IPs</strong> (such as <code>192.168.x.x</code>,
+                <code>10.x.x.x</code>, or <code>172.16.x.x–172.31.x.x</code>). because these are not routable on the
+                public internet, your router performs <strong>Network Address Translation (NAT)</strong> to share one
+                public IP across all devices behind it.
             </p>
+
+            <h2>3. subnets and the default gateway</h2>
             <p>
-                once you can picture addresses, ports, DNS, and packets, network
-                security stops feeling abstract. seeing what normal traffic
-                looks like makes unusual connections, open ports, and
-                misconfigurations much easier to spot. when this mental map
-                feels comfortable, the next natural step is reading
-                <a href="/blog/protocols-explained/">protocols explained</a>
-                to see the rules devices follow while talking.
+                a <strong>subnet mask</strong> (like <code>255.255.255.0</code> or <code>/24</code> in CIDR notation)
+                splits an IP address into a network part and a host part. if a destination IP is in the same subnet, your
+                device sends traffic directly via ARP + MAC address. if it is outside your subnet, your device sends it
+                to the <strong>default gateway</strong> (your router) to forward onward.
+            </p>
+
+            <h2>4. ports: routing to the right program</h2>
+            <p>
+                an IP address gets traffic to the right machine, but a single server can run a web server, a database,
+                and an SSH daemon simultaneously. <strong>ports</strong> (<code>0</code>–<code>65535</code>) identify
+                the specific service listening for data:
+            </p>
+            <blockquote>
+                an IP address gets traffic to the right device; a port gets it to the right conversation.
+            </blockquote>
+            <table>
+                <thead>
+                    <tr>
+                        <th>port</th>
+                        <th>protocol</th>
+                        <th>common service</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>22</code></td>
+                        <td>TCP</td>
+                        <td>SSH (secure remote shell)</td>
+                    </tr>
+                    <tr>
+                        <td><code>53</code></td>
+                        <td>UDP / TCP</td>
+                        <td>DNS (domain name resolution)</td>
+                    </tr>
+                    <tr>
+                        <td><code>80</code></td>
+                        <td>TCP</td>
+                        <td>HTTP (unencrypted web)</td>
+                    </tr>
+                    <tr>
+                        <td><code>443</code></td>
+                        <td>TCP / UDP</td>
+                        <td>HTTPS (TLS-encrypted web)</td>
+                    </tr>
+                    <tr>
+                        <td><code>3306 / 5432</code></td>
+                        <td>TCP</td>
+                        <td>MySQL / PostgreSQL databases</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>5. dns and packets in motion</h2>
+            <p>
+                humans remember domain names, not IP addresses. <strong>DNS (Domain Name System)</strong> translates a
+                hostname like <code>example.com</code> into an IP address. once resolved, data is split into small
+                <strong>packets</strong>—each carrying a header (source IP, destination IP, ports, sequence numbers) and
+                a payload.
+            </p>
+            <ol>
+                <li>your browser asks a DNS resolver for the server’s IP address.</li>
+                <li>your OS checks if that IP is on the local subnet; if not, it forwards packets to your router.</li>
+                <li>routers hop-by-hop forward the packets across the internet to the destination IP.</li>
+                <li>the target server accepts the packets on port <code>443</code> and streams a response back.</li>
+                <li>your device reassembles the packets and renders the page.</li>
+            </ol>
+
+            <h2>6. essential commands to explore networks</h2>
+            <p>
+                you can inspect every step above using built-in OS tools:
+            </p>
+            <pre><code>ip a                # show local IP addresses &amp; interfaces (ipconfig on Windows)
+ping 1.1.1.1        # test basic ICMP reachability &amp; round-trip latency
+dig example.com     # inspect DNS records (nslookup on Windows)
+traceroute 1.1.1.1  # trace every router hop along the path (tracert on Windows)
+ss -tulnp           # list open listening TCP/UDP ports on Linux</code></pre>
+            <p>
+                once these fundamentals feel natural, continue to
+                <a href="/blog/protocols-explained/">protocols explained</a> to see how TCP, UDP, TLS, and HTTP govern
+                the conversations riding on top of these packets.
             </p>
         </div>
 
-        <!-- FOOT -->
         <div class="post-footer">
             <div class="post-tags">
                 <span>#networking</span>
@@ -130,14 +154,10 @@
         </div>
     </article>
 
-    <!-- QUICK LINKS -->
     <div class="quick-nav post-links">
-        <a href="/blog/">
-            all posts
-        </a>
-        <a href="/projects/">
-            projects
-        </a>
+        <a href="/blog/">all posts</a>
+        <a href="/blog/protocols-explained/">protocols explained</a>
+        <a href="/projects/">projects</a>
     </div>
 
     <script src="/assets/js/main.js"></script>

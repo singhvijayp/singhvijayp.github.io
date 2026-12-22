@@ -4,131 +4,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Protocols Explained</title>
+    <title>Protocols Explained | Vijay Pratap Singh</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 
 <body>
-    <!-- TOP -->
     <div class="top-bar">
-        <a href="/blog/" class="back-link">
-            ← back
-        </a>
+        <a href="/blog/" class="back-link">← back</a>
         <div class="theme-icon">
             <i class="fas fa-moon"></i>
         </div>
     </div>
 
-    <!-- ARTICLE -->
     <article class="post-wrapper">
-        <!-- META -->
         <div class="post-meta">
             <span>december 2026</span>
-            <span>5 min read</span>
+            <span>7 min read</span>
         </div>
 
-        <!-- TITLE -->
-        <h1 class="post-title">
-            protocols explained
-        </h1>
+        <h1 class="post-title">protocols explained</h1>
 
-        <!-- INTRO -->
         <p class="post-intro">
-            if networks are the roads, protocols are the rules of the road. they
-            define how devices start a conversation, format messages, check for
-            errors, and decide whether the traffic stays private.
+            if networks are the roads, protocols are the rules of the road. they define how devices open a session,
+            format messages, recover from lost packets, and keep conversations private.
         </p>
 
-        <!-- CONTENT -->
         <div class="post-content">
+            <h2>1. why protocols are layered</h2>
             <p>
-                a protocol is simply an agreed-upon way for two systems to
-                communicate. instead of cramming every job into one giant
-                standard, the internet layers smaller protocols on top of each
-                other. one layer handles addressing, another handles delivery,
-                and another defines what the actual message means—such as a web
-                page or an email.
+                rather than building one monolithic standard, the internet stacks focused protocols in layers (commonly
+                taught via the <strong>TCP/IP</strong> or <strong>OSI</strong> model). IP handles addressing across
+                networks, TCP or UDP handles transport between ports, and application protocols (HTTP, DNS, SSH) define
+                what the data actually means.
             </p>
+
+            <h2>2. tcp vs. udp</h2>
             <p>
-                at the transport layer, most traffic uses either TCP or UDP. TCP
-                is careful and reliable: before sending real data, both sides
-                perform a three-way handshake (SYN, SYN-ACK, ACK) to agree on
-                the connection. if a packet goes missing or arrives out of
-                order, TCP asks for it again and puts everything back together.
-                that makes it ideal for web pages, file transfers, and remote
-                logins.
+                almost all internet traffic rides on one of two transport protocols, each making a different tradeoff:
             </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>feature</th>
+                        <th>TCP</th>
+                        <th>UDP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>connection</td>
+                        <td>connection-oriented (3-way handshake)</td>
+                        <td>connectionless</td>
+                    </tr>
+                    <tr>
+                        <td>reliability</td>
+                        <td>guarantees order &amp; retransmits lost packets</td>
+                        <td>best-effort; dropped packets stay dropped</td>
+                    </tr>
+                    <tr>
+                        <td>overhead</td>
+                        <td>higher (headers, ACKs, flow control)</td>
+                        <td>minimal (8-byte header)</td>
+                    </tr>
+                    <tr>
+                        <td>best for</td>
+                        <td>HTTP/HTTPS, SSH, email, file transfer</td>
+                        <td>DNS queries, video calls, online gaming</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>the tcp three-way handshake</h3>
             <p>
-                UDP takes the opposite approach. it sends packets without
-                setting up a connection or waiting for confirmation. because it
-                has less overhead, UDP is faster—which is why video calls,
-                online games, and standard DNS queries rely on it when speed
-                matters more than retransmitting every dropped packet.
+                before sending application data, TCP establishes a reliable session in three steps:
             </p>
+            <ol>
+                <li><strong>SYN</strong> — client asks to open a connection with an initial sequence number.</li>
+                <li><strong>SYN-ACK</strong> — server acknowledges the request and sends its own sequence number.</li>
+                <li><strong>ACK</strong> — client confirms, and the bidirectional stream is open.</li>
+            </ol>
+
             <blockquote>
-                every protocol trades something off—usually speed, reliability,
-                or security.
+                every protocol trades something off—usually speed, reliability, or security.
             </blockquote>
-            <p>
-                above TCP and UDP sit the application protocols you encounter
-                every day. knowing what each one does—and its default port—helps
-                you quickly read logs, firewall rules, and traffic captures:
-            </p>
+
+            <h2>3. core application protocols</h2>
             <ul>
-                <li>DNS (port 53) translates domain names into IP addresses so devices know where to connect</li>
-                <li>HTTP and HTTPS (ports 80 and 443) carry web pages and APIs between browsers and servers</li>
-                <li>SSH (port 22) provides an encrypted command-line connection to remote machines</li>
-                <li>SMTP, IMAP, and POP3 handle sending and retrieving email across mail servers and clients</li>
-                <li>FTP and SFTP transfer files, though SFTP secures the session inside SSH</li>
-                <li>ARP and ICMP work lower down: ARP maps IP addresses to local MAC addresses, while ICMP powers
-                    diagnostics like ping</li>
+                <li><strong>DNS (port 53)</strong> — resolves human-readable domain names into IP addresses. classic DNS is plaintext, while DoH/DoT encrypts lookups.</li>
+                <li><strong>HTTP (port 80)</strong> — the request/response protocol of the web (methods like <code>GET</code>, <code>POST</code>, headers, and <a href="/blog/http-status-codes/">status codes</a>).</li>
+                <li><strong>HTTPS (port 443)</strong> — HTTP wrapped inside <strong>TLS</strong>, encrypting traffic and verifying server identity via certificates.</li>
+                <li><strong>SSH (port 22)</strong> — encrypted remote shell and file transfer (<code>scp</code>/<code>sftp</code>), replacing insecure plaintext Telnet and FTP.</li>
+                <li><strong>DHCP (ports 67/68)</strong> — automatically assigns IP addresses, subnet masks, and DNS servers when a device joins a network.</li>
+                <li><strong>SMTP / IMAP (ports 25, 587, 993)</strong> — sending and retrieving email across mail servers.</li>
             </ul>
+
+            <h2>4. why encryption matters</h2>
             <p>
-                from a security perspective, one of the most important
-                differences between protocols is whether they send data in
-                plaintext or encrypt it. older protocols like HTTP, FTP, and
-                Telnet transmit usernames, passwords, and messages in a form
-                anyone on the path can read or alter.
+                plaintext protocols like HTTP, Telnet, and unencrypted FTP send credentials, cookies, and payloads in
+                readable text. anyone on the same Wi-Fi network or sitting on an intermediate router can capture them
+                with a packet sniffer like Wireshark or <code>tcpdump</code>.
             </p>
             <p>
-                modern equivalents wrap that conversation in encryption. HTTPS
-                runs HTTP over TLS, which verifies the server's identity with a
-                certificate and encrypts the traffic so eavesdroppers cannot
-                read or quietly tamper with it. SSH does a similar job for
-                remote administration, replacing unencrypted Telnet.
+                <strong>TLS (Transport Layer Security)</strong> solves three problems at once: it encrypts the stream
+                (confidentiality), detects tampering (integrity), and proves you are talking to the real domain via
+                digital certificates (authentication).
             </p>
             <p>
-                a simple way to build intuition is to open your browser's
-                developer tools, visit a page, and inspect the Network tab. you
-                can watch individual HTTP requests, headers, and status codes
-                move back and forth in real time. if any of the addressing or
-                port terms feel fuzzy, revisit
-                <a href="/blog/networking-basics/">networking basics</a>
-                and pair the two guides together.
+                next up: explore <a href="/blog/http-status-codes/">HTTP status codes</a> to see how web servers
+                communicate success, redirects, client mistakes, and server failures.
             </p>
         </div>
 
-        <!-- FOOT -->
         <div class="post-footer">
             <div class="post-tags">
                 <span>#protocols</span>
                 <span>#networking</span>
                 <span>#cybersecurity</span>
-                <span>#learning</span>
+                <span>#encryption</span>
             </div>
         </div>
     </article>
 
-    <!-- QUICK LINKS -->
     <div class="quick-nav post-links">
-        <a href="/blog/">
-            all posts
-        </a>
-        <a href="/projects/">
-            projects
-        </a>
+        <a href="/blog/">all posts</a>
+        <a href="/blog/networking-basics/">networking basics</a>
+        <a href="/blog/http-status-codes/">http status codes</a>
     </div>
 
     <script src="/assets/js/main.js"></script>

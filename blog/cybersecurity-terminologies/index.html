@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Terminologies You Need to Understand | Vijay Pratap Singh</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <article class="post-wrapper">
+        <div class="post-meta">
+            <span>december 2026</span>
+            <span>8 min read</span>
+        </div>
+
+        <h1 class="post-title">terminologies i need to understand for cybersecurity</h1>
+
+        <p class="post-intro">
+            cybersecurity has its own vocabulary. knowing the exact difference between terms like vulnerability,
+            exploit, and risk—or hashing, encoding, and encryption—makes documentation, advisories, and interviews
+            immediately clearer.
+        </p>
+
+        <div class="post-content">
+            <h2>1. core risk &amp; flaw terms</h2>
+            <ul>
+                <li><strong>asset</strong> — anything of value to protect (servers, databases, user credentials, source code).</li>
+                <li><strong>vulnerability</strong> — a weakness in software, hardware, or configuration.</li>
+                <li><strong>threat</strong> — any potential actor or event that could exploit a vulnerability.</li>
+                <li><strong>exploit</strong> — code or technique that takes advantage of a vulnerability.</li>
+                <li><strong>payload</strong> — the actual action delivered by an exploit (e.g., opening a shell or reading a file).</li>
+                <li><strong>risk</strong> — the likelihood and business impact of a threat exploiting a vulnerability.</li>
+                <li><strong>zero-day</strong> — a vulnerability unknown to the vendor with no patch available yet.</li>
+                <li><strong>CVE &amp; CVSS</strong> — Common Vulnerabilities and Exposures (unique ID like <code>CVE-2024-3094</code>) and Common Vulnerability Scoring System (0–10 severity score).</li>
+            </ul>
+
+            <h2>2. encoding vs. hashing vs. encryption</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>concept</th>
+                        <th>reversible?</th>
+                        <th>purpose</th>
+                        <th>examples</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>encoding</td>
+                        <td>yes (no key)</td>
+                        <td>data representation/transport</td>
+                        <td>Base64, URL encoding, Hex</td>
+                    </tr>
+                    <tr>
+                        <td>hashing</td>
+                        <td>no (one-way)</td>
+                        <td>integrity checks &amp; password storage</td>
+                        <td>SHA-256, Argon2id, bcrypt</td>
+                    </tr>
+                    <tr>
+                        <td>encryption</td>
+                        <td>yes (with key)</td>
+                        <td>confidentiality</td>
+                        <td>AES-256, RSA, ChaCha20</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>3. offensive &amp; red-team terms</h2>
+            <ul>
+                <li><strong>reconnaissance (recon)</strong> — gathering information about a target (domains, tech stack, endpoints).</li>
+                <li><strong>enumeration</strong> — actively probing services to list users, shares, or routes.</li>
+                <li><strong>privilege escalation (privesc)</strong> — moving from a low-privileged user to <code>root</code> / <code>SYSTEM</code>.</li>
+                <li><strong>lateral movement &amp; pivoting</strong> — moving from one compromised host to other internal machines.</li>
+                <li><strong>reverse shell</strong> — target connects back to the attacker’s listener to provide an interactive shell.</li>
+                <li><strong>C2 (Command &amp; Control)</strong> — infrastructure used to manage compromised hosts.</li>
+            </ul>
+
+            <h2>4. defensive &amp; blue-team terms</h2>
+            <ul>
+                <li><strong>IAM &amp; RBAC</strong> — Identity and Access Management / Role-Based Access Control.</li>
+                <li><strong>MFA</strong> — Multi-Factor Authentication (something you know, have, or are).</li>
+                <li><strong>principle of least privilege</strong> — give users and services only the minimum access required.</li>
+                <li><strong>SOC &amp; SIEM</strong> — Security Operations Center and Security Information &amp; Event Management (centralized log analysis).</li>
+                <li><strong>EDR</strong> — Endpoint Detection and Response (monitors host behavior for threats).</li>
+                <li><strong>IOC</strong> — Indicator of Compromise (malicious IP, file hash, or domain artifact).</li>
+                <li><strong>Red / Blue / Purple Team</strong> — offensive simulation (Red), defense (Blue), and collaborative improvement (Purple).</li>
+            </ul>
+        </div>
+
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#terminology</span>
+                <span>#glossary</span>
+                <span>#cybersecurity</span>
+                <span>#fundamentals</span>
+            </div>
+        </div>
+    </article>
+
+    <div class="quick-nav post-links">
+        <a href="/blog/">all posts</a>
+        <a href="/blog/cybersecurity-basics/">getting started</a>
+        <a href="/blog/cybersecurity-vulnerabilities/">vulnerabilities</a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

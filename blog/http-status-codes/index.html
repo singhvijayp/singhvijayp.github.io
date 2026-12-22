@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP Status Codes Explained | Vijay Pratap Singh</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <article class="post-wrapper">
+        <div class="post-meta">
+            <span>december 2026</span>
+            <span>7 min read</span>
+        </div>
+
+        <h1 class="post-title">http status codes, explained</h1>
+
+        <p class="post-intro">
+            every HTTP response begins with a three-digit status code. whether you are debugging an API, reading access
+            logs, or testing web security in Burp Suite, knowing what each range signals saves huge amounts of time.
+        </p>
+
+        <div class="post-content">
+            <h2>the five status code classes</h2>
+            <ul>
+                <li><strong>1xx (Informational)</strong> — request received, continuing process.</li>
+                <li><strong>2xx (Success)</strong> — request was understood and accepted.</li>
+                <li><strong>3xx (Redirection)</strong> — further action needed (usually following a <code>Location</code> header).</li>
+                <li><strong>4xx (Client Error)</strong> — problem with the client’s request, auth, or permissions.</li>
+                <li><strong>5xx (Server Error)</strong> — server failed to fulfill a valid request.</li>
+            </ul>
+
+            <h2>1xx &amp; 2xx — informational and success</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>code</th>
+                        <th>name</th>
+                        <th>what it means</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>101</code></td>
+                        <td>Switching Protocols</td>
+                        <td>upgrading connection (commonly HTTP → WebSocket)</td>
+                    </tr>
+                    <tr>
+                        <td><code>200</code></td>
+                        <td>OK</td>
+                        <td>standard successful GET/POST response</td>
+                    </tr>
+                    <tr>
+                        <td><code>201</code></td>
+                        <td>Created</td>
+                        <td>new resource created (typical after POST)</td>
+                    </tr>
+                    <tr>
+                        <td><code>204</code></td>
+                        <td>No Content</td>
+                        <td>succeeded with no response body (common on DELETE)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>3xx — redirection</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>code</th>
+                        <th>name</th>
+                        <th>what it means</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>301</code></td>
+                        <td>Moved Permanently</td>
+                        <td>cached by browsers; permanent URL change</td>
+                    </tr>
+                    <tr>
+                        <td><code>302</code></td>
+                        <td>Found</td>
+                        <td>temporary redirect; browsers may convert POST to GET</td>
+                    </tr>
+                    <tr>
+                        <td><code>304</code></td>
+                        <td>Not Modified</td>
+                        <td>client’s cached copy is still fresh</td>
+                    </tr>
+                    <tr>
+                        <td><code>307 / 308</code></td>
+                        <td>Temporary / Permanent Redirect</td>
+                        <td>strictly preserves the original HTTP method (POST stays POST)</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                <strong>security note:</strong> watch <code>302</code>/<code>307</code> redirects carefully—if the
+                <code>Location</code> header comes from user input (e.g., <code>?next=</code>), it may indicate an
+                <strong>Open Redirect</strong>, or an admin page redirecting unauthenticated users while still leaking
+                sensitive HTML in the response body!
+            </p>
+
+            <h2>4xx — client errors</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>code</th>
+                        <th>name</th>
+                        <th>what it means</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>400</code></td>
+                        <td>Bad Request</td>
+                        <td>malformed syntax, invalid JSON, or missing parameters</td>
+                    </tr>
+                    <tr>
+                        <td><code>401</code></td>
+                        <td>Unauthorized</td>
+                        <td>unauthenticated—missing or invalid credentials/token</td>
+                    </tr>
+                    <tr>
+                        <td><code>403</code></td>
+                        <td>Forbidden</td>
+                        <td>authenticated, but lacking permission for this resource</td>
+                    </tr>
+                    <tr>
+                        <td><code>404</code></td>
+                        <td>Not Found</td>
+                        <td>endpoint or resource does not exist (or hidden intentionally)</td>
+                    </tr>
+                    <tr>
+                        <td><code>405</code></td>
+                        <td>Method Not Allowed</td>
+                        <td>e.g., sending POST to a GET-only route</td>
+                    </tr>
+                    <tr>
+                        <td><code>429</code></td>
+                        <td>Too Many Requests</td>
+                        <td>rate limit triggered</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <blockquote>
+                remember the rule: <code>401</code> means “who are you?”, <code>403</code> means “i know who you are,
+                and you can’t come in.”
+            </blockquote>
+
+            <h2>5xx — server errors</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>code</th>
+                        <th>name</th>
+                        <th>what it means</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>500</code></td>
+                        <td>Internal Server Error</td>
+                        <td>unhandled exception on the backend (often worth checking during fuzzing)</td>
+                    </tr>
+                    <tr>
+                        <td><code>502</code></td>
+                        <td>Bad Gateway</td>
+                        <td>reverse proxy/load balancer received an invalid response from upstream</td>
+                    </tr>
+                    <tr>
+                        <td><code>503</code></td>
+                        <td>Service Unavailable</td>
+                        <td>server overloaded or down for maintenance</td>
+                    </tr>
+                    <tr>
+                        <td><code>504</code></td>
+                        <td>Gateway Timeout</td>
+                        <td>upstream server took too long to respond</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#http</span>
+                <span>#web</span>
+                <span>#networking</span>
+                <span>#cybersecurity</span>
+            </div>
+        </div>
+    </article>
+
+    <div class="quick-nav post-links">
+        <a href="/blog/">all posts</a>
+        <a href="/blog/protocols-explained/">protocols explained</a>
+        <a href="/blog/how-to-do-bug-hunting/">bug hunting</a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

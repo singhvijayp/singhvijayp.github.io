@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Browser-based Linux Terminal Simulator with a simulated filesystem, command history, Tab autocomplete, piping, and guided challenges.">
+  <title>linux terminal simulator</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
+</head>
+
+<body class="term-page">
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <button type="button" class="theme-icon" aria-label="Toggle color theme">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <main class="term-main">
+    <header class="term-head">
+      <h1>linux terminal simulator</h1>
+      <p class="sub">a browser-based virtual shell with a simulated filesystem, command history, tab autocomplete, and guided challenges.</p>
+    </header>
+
+    <div class="term-layout">
+      <aside class="term-sidebar">
+        <div class="term-panel">
+          <div class="term-panel-head">
+            <span>challenges</span>
+            <span id="term-progress">0 / 8</span>
+          </div>
+          <div class="term-challenges" id="term-challenges"></div>
+          <div class="term-challenge-box" id="term-challenge-box"></div>
+        </div>
+
+        <div class="term-panel">
+          <div class="term-panel-head">
+            <span>shortcuts</span>
+            <button type="button" class="sql-mini-btn" id="term-reset-fs" title="Reset virtual filesystem">reset fs</button>
+          </div>
+          <div class="term-shortcuts">
+            <div><kbd>Tab</kbd> autocomplete</div>
+            <div><kbd>↑</kbd> <kbd>↓</kbd> command history</div>
+            <div><kbd>Ctrl</kbd>+<kbd>L</kbd> clear screen</div>
+            <div><kbd>Ctrl</kbd>+<kbd>C</kbd> cancel line</div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="term-window" aria-label="Interactive terminal">
+        <div class="term-titlebar">
+          <div class="term-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="term-title" id="term-title">vijay@sandbox:~</span>
+          <button type="button" class="sql-mini-btn" id="term-clear-btn">clear</button>
+        </div>
+
+        <div class="term-screen" id="term-screen" tabindex="0">
+          <div class="term-output" id="term-output"></div>
+          <div class="term-input-line">
+            <span class="term-prompt" id="term-prompt">vijay@sandbox:~$</span>
+            <input type="text" id="term-input" class="term-input" autocomplete="off" autocapitalize="off"
+              spellcheck="false" aria-label="Terminal command input">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <noscript>this terminal simulator needs JavaScript to run.</noscript>
+  </main>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/linux-terminal.js"></script>
+</body>
+
+</html>

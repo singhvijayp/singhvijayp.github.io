@@ -4,118 +4,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Get Started with Cybersecurity</title>
+    <title>How to Get Started with Cybersecurity | Vijay Pratap Singh</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
 </head>
 
 <body>
-    <!-- TOP -->
     <div class="top-bar">
-        <a href="/blog/" class="back-link">
-            ← back
-        </a>
+        <a href="/blog/" class="back-link">← back</a>
         <div class="theme-icon">
             <i class="fas fa-moon"></i>
         </div>
     </div>
 
-    <!-- ARTICLE -->
     <article class="post-wrapper">
-        <!-- META -->
         <div class="post-meta">
             <span>december 2026</span>
-            <span>6 min read</span>
+            <span>8 min read</span>
         </div>
 
-        <!-- TITLE -->
-        <h1 class="post-title">
-            how to get started with cybersecurity
-        </h1>
+        <h1 class="post-title">how to get started with cybersecurity</h1>
 
-        <!-- INTRO -->
         <p class="post-intro">
-            cybersecurity can look like a huge collection of tools and specialisms.
-            you do not need to learn all of it at once. start with the fundamentals,
-            practise in safe environments, and build from there.
+            cybersecurity looks massive from the outside—hundreds of tools, certifications, and buzzwords. you do not
+            need to learn all of it at once. build solid IT fundamentals first, practise in legal labs, and grow from
+            there.
         </p>
 
-        <!-- CONTENT -->
         <div class="post-content">
+            <h2>1. understand what cybersecurity actually protects</h2>
             <p>
-                cybersecurity is about understanding how systems work, where they
-                can go wrong, and how to make them safer. a good starting point is
-                learning the basics behind the technology before relying on tools.
-            </p>
-            <p>
-                begin with networking concepts such as IP addresses, DNS, ports,
-                and how HTTP and HTTPS move information between a browser and a
-                server. these ideas show up in many areas of security.
-            </p>
-            <p>
-                get comfortable using a computer from the command line too. learn
-                how files, permissions, processes, and basic networking commands
-                work in Linux. you do not need to memorize every command; focus on
-                knowing what you are asking the system to do.
-            </p>
-            <blockquote>
-                learn the concept first; use the tool to explore it.
-            </blockquote>
-            <p>
-                once the foundations feel familiar, choose one area to explore.
-                cybersecurity includes many paths, and you can change direction
-                later. for example, you might try:
+                before touching a single security tool, understand the goal: protecting systems, networks, and data from
+                unauthorized access or disruption. nearly every security decision comes back to the <strong>CIA
+                    triad</strong>:
             </p>
             <ul>
-                <li>web and application security</li>
-                <li>defensive security and security operations</li>
-                <li>network security</li>
-                <li>digital forensics and incident response</li>
+                <li><strong>confidentiality</strong> — only authorized people or services can read sensitive data (encryption, access controls).</li>
+                <li><strong>integrity</strong> — data cannot be silently altered or tampered with (hashing, digital signatures, audit logs).</li>
+                <li><strong>availability</strong> — legitimate users can access systems when needed (backups, redundancy, DDoS mitigation).</li>
             </ul>
+
+            <h2>2. build the three core prerequisites</h2>
             <p>
-                practise only in environments made for learning, on systems you
-                own, or where you have explicit permission. beginner-friendly
-                resources such as
-                <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web
-                    Security Academy</a>
-                provide guided, legal web security labs. the
-                <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Top
-                    10</a>
-                is also a useful overview of common web application risks.
+                security is applied computing. trying to learn exploitation or defense without knowing how normal
+                systems work is like trying to fix an engine without knowing what a piston does. focus on three pillars:
+            </p>
+
+            <h3>networking</h3>
+            <p>
+                learn how devices find each other and exchange data: IPv4/IPv6, private vs. public IPs, NAT, DNS, TCP
+                vs. UDP, ports, and HTTP/HTTPS. if you want a structured starting point, read
+                <a href="/blog/networking-basics/">networking basics</a> and
+                <a href="/blog/protocols-explained/">protocols explained</a>.
+            </p>
+
+            <h3>linux &amp; the command line</h3>
+            <p>
+                most servers and security tools run on Linux. get comfortable navigating directories, reading files,
+                managing permissions (<code>chmod</code>, <code>chown</code>), inspecting processes (<code>ps</code>,
+                <code>top</code>), and checking network sockets (<code>ss -tulnp</code>).
+            </p>
+
+            <h3>web &amp; scripting basics</h3>
+            <p>
+                learn how browsers talk to servers (requests, headers, cookies, sessions, JSON APIs) and pick up basic
+                scripting in Python or Bash so you can automate repetitive tasks and read code you encounter.
+            </p>
+
+            <blockquote>
+                learn how the system works first; use security tools to test your understanding, not replace it.
+            </blockquote>
+
+            <h2>3. pick one lane to explore first</h2>
+            <p>
+                cybersecurity splits into several distinct tracks. you can always pivot later, but picking one starting
+                lane keeps you from burning out:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>track</th>
+                        <th>focus</th>
+                        <th>good starting topics</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>web / appsec</td>
+                        <td>finding &amp; fixing web flaws</td>
+                        <td>HTTP, <a href="/blog/owasp-top-10/">OWASP Top 10</a>, Burp Suite</td>
+                    </tr>
+                    <tr>
+                        <td>blue team / soc</td>
+                        <td>monitoring, logs &amp; defense</td>
+                        <td>SIEM, Windows Event Logs, <a href="/blog/malware-explained/">malware types</a></td>
+                    </tr>
+                    <tr>
+                        <td>network / pentesting</td>
+                        <td>auditing hosts &amp; services</td>
+                        <td>Nmap, enumeration, privilege escalation</td>
+                    </tr>
+                    <tr>
+                        <td>dfir</td>
+                        <td>forensics &amp; incident response</td>
+                        <td>disk/memory artifacts, timeline analysis</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>4. practise only in legal, dedicated labs</h2>
+            <p>
+                never test techniques on websites or networks you do not own or have written authorization to test.
+                use purpose-built, legal platforms:
+            </p>
+            <ul>
+                <li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a> — free, high-quality interactive web security labs.</li>
+                <li><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a> — guided beginner paths for Linux, networking, blue team, and pentesting.</li>
+                <li><a href="https://hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box</a> — realistic boxes and challenges once you know the basics.</li>
+                <li><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">OverTheWire Bandit</a> — the classic Linux command-line wargame.</li>
+            </ul>
+
+            <h2>5. document what you learn</h2>
+            <p>
+                tutorials feel productive until you close the tab and forget everything. keep short notes in your own
+                words: what the concept is, how a vulnerability works, how you tested it in a lab, and how a developer
+                fixes it.
             </p>
             <p>
-                as you learn, keep short notes about what a concept means, how
-                you tested it, and how it can be prevented. explaining an idea in
-                your own words is a better check of understanding than collecting
-                a list of tools or copying steps from a tutorial.
-            </p>
-            <p>
-                a simple routine is enough: study one concept, practise it in a
-                safe lab, write down what you learned, and then move to the next
-                one. steady progress matters more than trying to master everything
-                at once.
+                a sustainable weekly loop looks like this: study one concept, test it in a sandboxed lab, write a
+                one-page note, and review it a week later. consistency beats intensity every time.
             </p>
         </div>
 
-        <!-- FOOT -->
         <div class="post-footer">
             <div class="post-tags">
                 <span>#cybersecurity</span>
                 <span>#beginners</span>
                 <span>#learning</span>
+                <span>#roadmap</span>
             </div>
         </div>
     </article>
 
-    <!-- QUICK LINKS -->
     <div class="quick-nav post-links">
-        <a href="/blog/">
-            all posts
-        </a>
-        <a href="/projects/">
-            projects
-        </a>
+        <a href="/blog/">all posts</a>
+        <a href="/blog/cybersecurity-terminologies/">terminologies</a>
+        <a href="/projects/">projects</a>
     </div>
 
     <script src="/assets/js/main.js"></script>

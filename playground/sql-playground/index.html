@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Interactive SQL playground from basics to advanced — practice SELECT, JOIN, GROUP BY, CTEs, and window functions right in your browser.">
+  <title>sql playground</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/ideas.css">
+</head>
+
+<body class="sql-page">
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <button type="button" class="theme-icon" aria-label="Toggle color theme">
+      <i class="fas fa-moon" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <main class="sql-main">
+    <header class="sql-head">
+      <h1>sql playground</h1>
+      <p class="sub">from basic SELECT queries to joins, CTEs, and window functions — run real SQL right in the browser.</p>
+    </header>
+
+    <div class="sql-layout">
+      <aside class="sql-sidebar">
+        <div class="sql-panel">
+          <div class="sql-panel-head">
+            <span>curriculum</span>
+            <span id="sql-lesson-progress">1 / 18</span>
+          </div>
+          <div class="sql-lessons" id="sql-lessons"></div>
+        </div>
+
+        <div class="sql-panel">
+          <div class="sql-panel-head">
+            <span>tables</span>
+            <button type="button" class="sql-mini-btn" id="sql-reset-db" title="Reset sample database">reset db</button>
+          </div>
+          <div class="sql-schema" id="sql-schema"></div>
+        </div>
+      </aside>
+
+      <section class="sql-workspace">
+        <div class="sql-lesson-banner" id="sql-lesson-banner"></div>
+
+        <div class="sql-editor-card">
+          <div class="sql-editor-top">
+            <span class="sql-editor-label">query editor</span>
+            <div class="sql-editor-actions">
+              <button type="button" class="sql-btn ghost" id="sql-load-example">load lesson query</button>
+              <button type="button" class="sql-btn primary" id="sql-run">run query ↵</button>
+            </div>
+          </div>
+          <textarea id="sql-input" class="sql-textarea" spellcheck="false" aria-label="SQL query editor"></textarea>
+          <div class="sql-editor-hint">press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run · click any table on the left to inspect it</div>
+        </div>
+
+        <div class="sql-output-card">
+          <div class="sql-output-top">
+            <span class="sql-editor-label">output</span>
+            <span class="sql-meta" id="sql-meta"></span>
+          </div>
+          <div class="sql-output-body" id="sql-output"></div>
+        </div>
+      </section>
+    </div>
+
+    <noscript>this playground needs JavaScript to run.</noscript>
+  </main>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/sql-playground.js"></script>
+</body>
+
+</html>

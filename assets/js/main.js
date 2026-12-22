@@ -124,6 +124,7 @@ if (blogSearch && blogList) {
 
     const blogCards = Array.from(blogList.querySelectorAll('.blog-card'));
     const blogTagsEl = document.getElementById('blogTags');
+    const blogTagSelect = document.getElementById('blogTagSelect');
     const blogCountEl = document.getElementById('blogCount');
     const blogEmptyEl = document.getElementById('blogEmpty');
     const blogClearBtn = document.getElementById('blogSearchClear');
@@ -213,6 +214,9 @@ if (blogSearch && blogList) {
             }
         });
 
+        if (blogTagSelect && blogTagSelect.value !== activeTag) {
+            blogTagSelect.value = activeTag;
+        }
         if (blogTagsEl) {
             blogTagsEl.querySelectorAll('.blog-tag-btn').forEach(btn => {
                 const isActive = btn.dataset.tag === activeTag;
@@ -230,14 +234,30 @@ if (blogSearch && blogList) {
         }
     };
 
-    // Build sorted tag chips (most frequent first, then alphabetical)
-    if (blogTagsEl) {
-        const counts = new Map();
-        cardData.forEach(item => item.tags.forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
-        const sortedTags = Array.from(counts.entries())
-            .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-            .map(([tag]) => tag);
+    // Build tag filter (dropdown or chips)
+    const counts = new Map();
+    cardData.forEach(item => item.tags.forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1)));
+    const sortedEntries = Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
+    if (blogTagSelect) {
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = 'all tags';
+        blogTagSelect.appendChild(allOpt);
+        sortedEntries.forEach(([tag, count]) => {
+            const opt = document.createElement('option');
+            opt.value = tag;
+            opt.textContent = `#${tag} (${count})`;
+            blogTagSelect.appendChild(opt);
+        });
+        blogTagSelect.addEventListener('change', () => {
+            activeTag = blogTagSelect.value || 'all';
+            applyFilter();
+        });
+    }
+
+    if (blogTagsEl) {
         const makeChip = (label, value) => {
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -253,7 +273,7 @@ if (blogSearch && blogList) {
         };
 
         blogTagsEl.appendChild(makeChip('all', 'all'));
-        sortedTags.forEach(tag => blogTagsEl.appendChild(makeChip(`#${tag}`, tag)));
+        sortedEntries.forEach(([tag]) => blogTagsEl.appendChild(makeChip(`#${tag}`, tag)));
     }
 
     // Live-index any future post cards automatically when served over http(s)

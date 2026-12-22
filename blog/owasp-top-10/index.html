@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWASP Top 10 Explained | Vijay Pratap Singh</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <article class="post-wrapper">
+        <div class="post-meta">
+            <span>december 2026</span>
+            <span>9 min read</span>
+        </div>
+
+        <h1 class="post-title">owasp top 10, explained</h1>
+
+        <p class="post-intro">
+            the OWASP Top 10 is the industry-standard awareness list of the most critical web application security
+            risks. whether you build web apps, hunt bugs, or prepare for security interviews, knowing every category is
+            essential.
+        </p>
+
+        <div class="post-content">
+            <h2>what is owasp?</h2>
+            <p>
+                the <strong>Open Worldwide Application Security Project (OWASP)</strong> is a nonprofit foundation that
+                publishes free, vendor-neutral security standards and guides. its flagship <strong>Top 10</strong>
+                ranks the ten highest-impact risk categories observed across real-world web applications.
+            </p>
+
+            <h2>a01 — broken access control</h2>
+            <p>
+                access control enforces who can view or modify which resources. when it fails, attackers act outside their
+                intended permissions—reading another user’s invoices by changing <code>?id=1042</code> to
+                <code>?id=1043</code> (IDOR), accessing admin routes without an admin role, or bypassing CORS.
+            </p>
+            <p><strong>fix:</strong> deny by default, enforce ownership checks on the server for every request, and never rely on hidden UI buttons or client-side checks.</p>
+
+            <h2>a02 — cryptographic failures</h2>
+            <p>
+                formerly called Sensitive Data Exposure, this covers weak or missing encryption: serving traffic over
+                plaintext HTTP, storing passwords with MD5/SHA-1 instead of Argon2/bcrypt, hardcoding API keys, or using
+                deprecated TLS versions.
+            </p>
+            <p><strong>fix:</strong> enforce HTTPS/HSTS everywhere, hash passwords with Argon2id or bcrypt, and store secrets in environment vaults.</p>
+
+            <h2>a03 — injection</h2>
+            <p>
+                injection happens when untrusted user input is concatenated directly into an interpreter—SQL queries,
+                OS shell commands, LDAP, or HTML/JavaScript (XSS). an attacker’s input escapes data context and executes
+                as code.
+            </p>
+            <pre><code>// vulnerable SQL concatenation
+"SELECT * FROM users WHERE name = '" + userInput + "'"
+
+// safe parameterized query
+db.query("SELECT * FROM users WHERE name = ?", [userInput])</code></pre>
+            <p><strong>fix:</strong> use parameterized queries/prepared statements, context-aware output encoding, and strict allowlist validation.</p>
+
+            <h2>a04 — insecure design</h2>
+            <p>
+                even a bug-free implementation fails if the architecture itself is flawed—such as password-reset flows
+                that rely on guessable security questions, or checkout logic that trusts client-submitted prices.
+            </p>
+            <p><strong>fix:</strong> perform threat modeling during design, establish secure abuse-case tests, and enforce business invariants server-side.</p>
+
+            <h2>a05 — security misconfiguration</h2>
+            <p>
+                default admin credentials, verbose stack traces in production, open cloud storage buckets, unnecessary
+                open ports, or missing security headers (<code>CSP</code>, <code>X-Frame-Options</code>).
+            </p>
+            <p><strong>fix:</strong> automate hardened builds, disable debug mode in production, and audit cloud/server permissions regularly.</p>
+
+            <h2>a06 — vulnerable and outdated components</h2>
+            <p>
+                modern apps depend on hundreds of open-source packages. running an unpatched framework, library, or OS
+                package with a known CVE gives attackers ready-made exploits.
+            </p>
+            <p><strong>fix:</strong> maintain an SBOM (Software Bill of Materials), remove unused dependencies, and run automated dependency scanners.</p>
+
+            <h2>a07 — identification and authentication failures</h2>
+            <p>
+                flaws in login and session handling: permitting credential stuffing without rate limiting, weak password
+                policies, predictable session IDs, or failing to invalidate tokens on logout/password change.
+            </p>
+            <p><strong>fix:</strong> require MFA where possible, rate-limit login/OTP endpoints, and use secure, <code>HttpOnly</code>, <code>SameSite</code> session cookies.</p>
+
+            <h2>a08 — software and data integrity failures</h2>
+            <p>
+                trusting updates, CI/CD plugins, or serialized objects without verifying signatures or integrity—such as
+                insecure deserialization or compromised build pipelines.
+            </p>
+            <p><strong>fix:</strong> verify cryptographic signatures on artifacts, lock dependency hashes, and avoid deserializing untrusted data.</p>
+
+            <h2>a09 — security logging and monitoring failures</h2>
+            <p>
+                if logins, access-control denials, and high-value transactions are never logged—or logs are never
+                monitored—attackers can probe and pivot for weeks undetected.
+            </p>
+            <p><strong>fix:</strong> log security-relevant events with timestamps and context (without logging secrets), centralize logs, and configure actionable alerts.</p>
+
+            <h2>a10 — server-side request forgery (ssrf)</h2>
+            <p>
+                SSRF occurs when a server fetches a URL supplied by the user without validating the destination. an
+                attacker can point it at internal services like <code>http://169.254.169.254/latest/meta-data/</code> or
+                internal admin panels behind a firewall.
+            </p>
+            <p><strong>fix:</strong> enforce strict domain/IP allowlists, block private/link-local IP ranges, and disable HTTP redirects on server-side fetchers.</p>
+
+            <blockquote>
+                the OWASP Top 10 is a starting floor, not a ceiling—pair it with threat modeling and code review.
+            </blockquote>
+        </div>
+
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#owasp</span>
+                <span>#websecurity</span>
+                <span>#appsec</span>
+                <span>#cybersecurity</span>
+            </div>
+        </div>
+    </article>
+
+    <div class="quick-nav post-links">
+        <a href="/blog/">all posts</a>
+        <a href="/blog/cybersecurity-vulnerabilities/">vulnerabilities</a>
+        <a href="/blog/how-to-do-bug-hunting/">bug hunting</a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>
