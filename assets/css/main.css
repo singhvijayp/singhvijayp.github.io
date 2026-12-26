@@ -2993,6 +2993,19 @@ body.malware-page {
     .post-content blockquote {
         font-size: 1.02rem;
     }
+
+    .post-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: 0.82rem;
+    }
+
+    .post-content th,
+    .post-content td {
+        padding: 0.5rem 0.65rem;
+    }
 }
 
 /* Experience Page */
