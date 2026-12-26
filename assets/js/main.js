@@ -397,47 +397,6 @@ document.querySelectorAll('.post-tags span').forEach(span => {
     link.textContent = raw;
     span.replaceWith(link);
 });
-
-// =========================
-// RANDOM TWO POSTS IN POST FOOTER
-// =========================
-const postLinksNav = document.querySelector('.quick-nav.post-links');
-if (postLinksNav) {
-    const allBlogPosts = [
-        { href: '/blog/cybersecurity-basics/', title: 'getting started' },
-        { href: '/blog/cybersecurity-terminologies/', title: 'terminologies' },
-        { href: '/blog/networking-basics/', title: 'network basics' },
-        { href: '/blog/how-data-moves-across-the-internet/', title: 'internet data' },
-        { href: '/blog/master-networking-first/', title: 'networking 1st' },
-        { href: '/blog/protocols-explained/', title: 'protocols' },
-        { href: '/blog/http-status-codes/', title: 'http codes' },
-        { href: '/blog/linux-explained/', title: 'linux explained' },
-        { href: '/blog/set-up-your-hacking-lab/', title: 'hacking lab' },
-        { href: '/blog/malware-explained/', title: 'malware guide' },
-        { href: '/blog/cybersecurity-vulnerabilities/', title: 'vulnerabilities' },
-        { href: '/blog/owasp-top-10/', title: 'owasp top 10' },
-        { href: '/blog/how-to-do-bug-hunting/', title: 'bug hunting' },
-        { href: '/blog/how-to-become-a-penetration-tester/', title: 'pentesting' }
-    ];
-    const currentPath = window.location.pathname.endsWith('/')
-        ? window.location.pathname
-        : `${window.location.pathname}/`;
-    const candidates = allBlogPosts.filter(p => p.href !== currentPath);
-    for (let i = candidates.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-    }
-    const picks = candidates.slice(0, 2);
-    if (picks.length === 2) {
-        postLinksNav.innerHTML = '';
-        picks.forEach(post => {
-            const a = document.createElement('a');
-            a.href = post.href;
-            a.textContent = post.title;
-            postLinksNav.appendChild(a);
-        });
-    }
-}
 // =========================
 // ABOUT PHOTO TOGGLE
 // =========================

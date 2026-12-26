@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cybersecurity Terminologies You Need to Understand | Vijay Pratap Singh</title>
+    <title>Cybersecurity Terminologies Every Beginner Should Know | Vijay Pratap Singh</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
@@ -21,92 +21,610 @@
     <article class="post-wrapper">
         <div class="post-meta">
             <span>october 27, 2026</span>
-            <span>8 min read</span>
+            <span>20 min read</span>
         </div>
 
-        <h1 class="post-title">terminologies i need to understand for cybersecurity</h1>
+        <h1 class="post-title">cybersecurity terminologies every beginner should know</h1>
 
         <p class="post-intro">
-            cybersecurity has its own vocabulary. knowing the exact difference between terms like vulnerability,
-            exploit, and risk—or hashing, encoding, and encryption—makes documentation, advisories, and interviews
-            immediately clearer.
+            when you first step into cybersecurity, one of the biggest challenges isn't learning the tools—it's
+            understanding the language. instead of memorizing a dry dictionary, let's learn these core terms through
+            simple explanations and real-world examples.
         </p>
 
         <div class="post-content">
             <figure class="post-figure">
-                <img src="/assets/images/blog/cybersecurity-terminologies.svg" alt="Diagram showing Threat plus Vulnerability leads to Exploit and Risk, plus Encoding vs Hashing vs Encryption" loading="lazy">
-                <figcaption>how threat, vulnerability, exploit, and risk connect—and how encoding, hashing, and encryption differ.</figcaption>
+                <img src="/assets/images/blog/cybersecurity-terminologies.jpg" alt="Cybersecurity terminology and concepts visual" loading="lazy">
+                <figcaption>
+                    photo via <a href="https://unsplash.com/photos/black-printed-shirt-t2fKRcKF3fw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditShareLink" target="_blank" rel="noopener noreferrer">Unsplash</a>
+                </figcaption>
             </figure>
 
-            <h2>1. core risk &amp; flaw terms</h2>
             <p>
-                think of a house with an unlocked back window: the unlocked window is a <strong>vulnerability</strong>,
-                a burglar is a <strong>threat</strong>, climbing through that window is an <strong>exploit</strong>, and
-                the chance of losing your laptop is the <strong>risk</strong>.
+                You'll come across terms like vulnerability, exploit, payload, hashing, encryption, privilege
+                escalation, SIEM, and countless others.
+            </p>
+            <p>
+                At first, they might sound complicated. You might even find yourself using two completely different
+                terms as if they mean the same thing. And that's completely normal.
+            </p>
+            <p>
+                Cybersecurity has its own vocabulary, and understanding it is an important part of becoming technically
+                confident. Whether you're reading vulnerability reports, following penetration testing tutorials,
+                exploring security advisories, or preparing for an interview, knowing these terms makes everything
+                easier to understand.
+            </p>
+            <p>
+                So, instead of memorizing a dictionary of technical definitions, let's understand these concepts through
+                simple explanations and real-world examples.
+            </p>
+
+            <h2>01. Core Security and Risk Terminologies</h2>
+            <p>Let's begin with some of the most frequently used terms in cybersecurity.</p>
+            <p>
+                Imagine you own a house. You have valuable belongings inside, but one of your windows doesn't have a
+                proper lock. Now imagine someone notices that weakness and decides to break into your house. This
+                simple situation helps explain several fundamental cybersecurity concepts.
+            </p>
+
+            <h3>1. Asset</h3>
+            <p>An asset is anything valuable that needs protection. In cybersecurity, assets can include:</p>
+            <ul>
+                <li>Personal information and user credentials.</li>
+                <li>Databases and customer records.</li>
+                <li>Servers and network infrastructure.</li>
+                <li>Applications and source code.</li>
+                <li>Financial and business information.</li>
+            </ul>
+            <p>
+                <strong>Example:</strong> A company's customer database is an asset because it contains valuable
+                information that must be protected.
+            </p>
+
+            <h3>2. Vulnerability</h3>
+            <p>
+                A vulnerability is a weakness or flaw in a system, application, network, or configuration that could
+                potentially be exploited. Think of the unlocked window in our house example—it creates an opportunity
+                for someone to enter without permission.
             </p>
             <ul>
-                <li><strong>asset</strong> — anything of value to protect (servers, databases, user credentials, source code).</li>
-                <li><strong>vulnerability</strong> — a weakness in software, hardware, or configuration.</li>
-                <li><strong>threat</strong> — any potential actor or event that could exploit a vulnerability.</li>
-                <li><strong>exploit</strong> — code or technique that takes advantage of a vulnerability.</li>
-                <li><strong>payload</strong> — the actual action delivered by an exploit (e.g., opening a shell or reading a file).</li>
-                <li><strong>risk</strong> — the likelihood and business impact of a threat exploiting a vulnerability.</li>
-                <li><strong>zero-day</strong> — a vulnerability unknown to the vendor with no patch available yet.</li>
-                <li><strong>CVE &amp; CVSS</strong> — Common Vulnerabilities and Exposures (unique ID like <code>CVE-2024-3094</code>) and Common Vulnerability Scoring System (0–10 severity score).</li>
+                <li>Weak or default passwords.</li>
+                <li>Outdated software.</li>
+                <li>Improper access controls.</li>
+                <li><a href="/blog/cybersecurity-vulnerabilities/">SQL Injection vulnerabilities</a>.</li>
+                <li>Misconfigured servers.</li>
             </ul>
+            <blockquote>A vulnerability is the weakness itself, not the attack.</blockquote>
 
-            <h2>2. encoding vs. hashing vs. encryption</h2>
+            <h3>3. Threat</h3>
+            <p>
+                A threat is any potential actor, event, or circumstance that could cause harm by exploiting a
+                vulnerability or otherwise affecting an asset. Examples include cybercriminals, malicious insiders,
+                <a href="/blog/malware-explained/">malware</a>, phishing campaigns, and natural disasters affecting
+                critical infrastructure.
+            </p>
+            <p>
+                <strong>Example:</strong> A burglar who might enter your house through the unlocked window represents a
+                threat.
+            </p>
+
+            <h3>4. Exploit</h3>
+            <p>
+                An exploit is a technique, method, or piece of code that takes advantage of a vulnerability. Going back
+                to our example, the burglar actually using the unlocked window to enter the house represents the
+                exploit. In cybersecurity, exploits can be used to gain unauthorized access, execute commands, read
+                sensitive information, or compromise a system.
+            </p>
+            <blockquote>The vulnerability is the weakness. The exploit is how that weakness is taken advantage of.</blockquote>
+
+            <h3>5. Payload</h3>
+            <p>
+                A payload is the part of an exploit or attack that performs the intended action after a vulnerability is
+                successfully exploited. Depending on the context, a payload might execute a command, open a shell, read
+                a sensitive file, deliver malware, or establish unauthorized access.
+            </p>
+            <p>
+                <strong>Example:</strong> An exploit takes advantage of a vulnerability, while its payload might
+                attempt to execute a command on the affected system. An exploit and a payload are related, but they
+                aren't necessarily the same thing.
+            </p>
+
+            <h3>6. Risk</h3>
+            <p>
+                Risk describes the potential for harm when a threat exploits a vulnerability, considering both the
+                likelihood of the event and its potential impact. For example, imagine a company stores customer
+                information on a server that hasn't received important security updates—if attackers exploit the
+                weakness, customer information could be exposed.
+            </p>
+            <p><code>Risk = Likelihood × Impact</code></p>
+            <p>This is a useful conceptual model, although actual risk assessments can use more detailed methods.</p>
+
+            <h3>7. Zero-Day Vulnerability</h3>
+            <p>
+                A zero-day vulnerability is a security flaw that is unknown to the vendor or has not yet been addressed
+                with an available patch. The term is associated with the fact that defenders may have had zero days to
+                prepare a fix after the vulnerability became known or was discovered by attackers. Zero-day
+                vulnerabilities are particularly concerning because systems may remain exposed while a fix is
+                unavailable.
+            </p>
+
+            <h3>8. CVE and CVSS</h3>
+            <p>You'll frequently encounter these two terms when reading security advisories and vulnerability reports.</p>
+            <p>
+                <strong>CVE – Common Vulnerabilities and Exposures:</strong> Provides standardized identifiers for
+                publicly disclosed cybersecurity vulnerabilities—for example, <code>CVE-2024-3094</code>. Think of a
+                CVE as a unique reference number that helps security professionals identify and discuss the same
+                vulnerability.
+            </p>
+            <p>
+                <strong>CVSS – Common Vulnerability Scoring System:</strong> A framework used to communicate the
+                technical severity of vulnerabilities using a numerical score from <code>0.0</code> to
+                <code>10.0</code>:
+            </p>
             <table>
                 <thead>
                     <tr>
-                        <th>concept</th>
-                        <th>reversible?</th>
-                        <th>purpose</th>
-                        <th>examples</th>
+                        <th>Score</th>
+                        <th>Severity</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>encoding</td>
-                        <td>yes (no key)</td>
-                        <td>data representation/transport</td>
-                        <td>Base64, URL encoding, Hex</td>
+                        <td><code>0.0</code></td>
+                        <td>None</td>
                     </tr>
                     <tr>
-                        <td>hashing</td>
-                        <td>no (one-way)</td>
-                        <td>integrity checks &amp; password storage</td>
-                        <td>SHA-256, Argon2id, bcrypt</td>
+                        <td><code>0.1–3.9</code></td>
+                        <td>Low</td>
                     </tr>
                     <tr>
-                        <td>encryption</td>
-                        <td>yes (with key)</td>
-                        <td>confidentiality</td>
-                        <td>AES-256, RSA, ChaCha20</td>
+                        <td><code>4.0–6.9</code></td>
+                        <td>Medium</td>
+                    </tr>
+                    <tr>
+                        <td><code>7.0–8.9</code></td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td><code>9.0–10.0</code></td>
+                        <td>Critical</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                A higher score generally indicates greater technical severity. However, CVSS isn't the same as an
+                organization's actual business risk—context, exposure, and business impact matter too.
+            </p>
+
+            <h3>9. Additional Risk and Vulnerability Terms</h3>
+            <ul>
+                <li><strong>Attack Surface:</strong> All the points through which an attacker could potentially interact with or attack a system.</li>
+                <li><strong>Attack Vector:</strong> The method or pathway used to carry out an attack, such as phishing, an exposed service, or a vulnerable application.</li>
+                <li><strong>Threat Actor:</strong> An individual, group, or organization responsible for or capable of conducting a cyberattack.</li>
+                <li><strong>Attack Chain:</strong> The sequence of activities an attacker follows to achieve an objective.</li>
+                <li><strong>Attack Path:</strong> The route or sequence of weaknesses and access opportunities that could lead to a compromised asset.</li>
+                <li><strong>Misconfiguration:</strong> An incorrect or insecure system setting that may expose resources to security threats.</li>
+                <li><strong>Patch:</strong> A software update designed to fix bugs, address vulnerabilities, or improve functionality.</li>
+                <li><strong>Patch Management:</strong> The process of identifying, testing, and applying software updates.</li>
+                <li><strong>Security Control:</strong> A safeguard used to prevent, detect, or reduce security risks.</li>
+                <li><strong>Mitigation:</strong> An action taken to reduce the likelihood or impact of a vulnerability or threat.</li>
+                <li><strong>Remediation:</strong> The process of fixing a security issue, such as correcting a vulnerable configuration or applying a patch.</li>
+                <li><strong>Proof of Concept (PoC):</strong> A demonstration showing that a vulnerability or technical concept can work.</li>
+                <li><strong>False Positive:</strong> A security alert that incorrectly identifies harmless activity as malicious.</li>
+                <li><strong>False Negative:</strong> A situation where malicious activity occurs but the detection system fails to identify it.</li>
+                <li><strong>Threat Intelligence:</strong> Information about threats, attackers, their methods, and indicators that helps organizations make security decisions.</li>
+                <li><strong>TTPs:</strong> Tactics, Techniques, and Procedures describe how threat actors operate. Tactics explain their goals, techniques explain how they achieve them, and procedures describe their specific implementation.</li>
+            </ul>
+
+            <h3>How These Terms Connect</h3>
+            <p>Imagine a company has an outdated web server containing customer information:</p>
+            <ul>
+                <li><strong>Asset:</strong> Customer database.</li>
+                <li><strong>Vulnerability:</strong> A weakness in the outdated server.</li>
+                <li><strong>Threat:</strong> A malicious attacker.</li>
+                <li><strong>Exploit:</strong> A technique used to take advantage of the weakness.</li>
+                <li><strong>Payload:</strong> An action that attempts to access or extract information.</li>
+                <li><strong>Risk:</strong> Potential financial, operational, and reputational damage.</li>
+            </ul>
+
+            <h2>02. Encoding vs. Hashing vs. Encryption</h2>
+            <p>
+                This is one of the most important distinctions to understand as a cybersecurity beginner. You'll
+                frequently encounter Base64, SHA-256, AES, and bcrypt while studying application security,
+                cryptography, and authentication. A common mistake is assuming they all do the same thing—they don't.
+            </p>
+
+            <h3>1. Encoding</h3>
+            <p>
+                Encoding changes data into another format so that it can be stored, transmitted, or interpreted
+                correctly. It isn't designed to protect information from attackers, and can generally be reversed
+                without a secret key.
+            </p>
+            <pre><code>Original: "Hello"  →  Base64: "SGVsbG8="</code></pre>
+            <p>
+                Common formats include <strong>Base64</strong>, <strong>URL Encoding</strong>, and
+                <strong>Hexadecimal Encoding</strong>—used when transmitting data, representing binary information as
+                text, and handling special characters in URLs.
+            </p>
+
+            <h3>2. Hashing</h3>
+            <p>
+                Hashing takes input data and produces a fixed-length output called a hash or digest. It is designed to
+                be a one-way operation—you cannot practically reverse a secure cryptographic hash to recover the
+                original input. Even a small change in the original input produces a significantly different hash.
+            </p>
+            <ul>
+                <li><strong>General-purpose hashes:</strong> <code>SHA-256</code>, <code>SHA-3</code> (file integrity, data verification).</li>
+                <li><strong>Password-hashing functions:</strong> <code>bcrypt</code>, <code>Argon2id</code> (specifically designed with salts and work factors for password storage rather than plain SHA-256).</li>
+            </ul>
+
+            <h3>3. Encryption</h3>
+            <p>
+                Encryption transforms readable information (plaintext) into unreadable ciphertext using a cryptographic
+                algorithm and a key. Unlike hashing, encryption is reversible when the appropriate decryption key is
+                available. Common technologies include <code>AES-256</code>, <code>RSA</code>, and
+                <code>ChaCha20</code> (used in secure messaging, online banking, <a href="/blog/protocols-explained/">HTTPS</a>, stored file protection, and sensitive communications).
+            </p>
+
+            <h3>4. More Cryptography Terminologies</h3>
+            <ul>
+                <li><strong>Plaintext:</strong> Original readable information before encryption.</li>
+                <li><strong>Ciphertext:</strong> The unreadable output produced after encryption.</li>
+                <li><strong>Cipher:</strong> An algorithm used to encrypt and decrypt information.</li>
+                <li><strong>Cryptography:</strong> The science of securing information using mathematical techniques.</li>
+                <li><strong>Cryptanalysis:</strong> The study of analyzing and breaking cryptographic systems.</li>
+                <li><strong>Cryptology:</strong> The broader field covering both cryptography and cryptanalysis.</li>
+                <li><strong>Salt:</strong> Random data added to a password before hashing to make identical passwords produce different stored hashes.</li>
+                <li><strong>Pepper:</strong> An additional secret value used in password protection, stored separately from the password database.</li>
+                <li><strong>Encryption Key:</strong> A value used by a cryptographic algorithm to encrypt or decrypt information.</li>
+                <li><strong>Symmetric Encryption:</strong> Encryption where the same secret key is used for encryption and decryption (e.g., AES).</li>
+                <li><strong>Asymmetric Encryption:</strong> Cryptography using a mathematically related public and private key pair.</li>
+                <li><strong>Public Key:</strong> A key that can be shared openly and is used for operations such as encryption or signature verification.</li>
+                <li><strong>Private Key:</strong> A secret key used for operations such as decryption or creating digital signatures.</li>
+                <li><strong>Digital Signature:</strong> A cryptographic mechanism used to verify the authenticity and integrity of digital information.</li>
+                <li><strong>Key Exchange:</strong> A process through which parties establish shared cryptographic secrets, often over an insecure network.</li>
+                <li><strong>TLS (Transport Layer Security):</strong> A protocol that protects communication between systems, commonly used by HTTPS.</li>
+                <li><strong>Digital Certificate:</strong> An electronic document that binds an identity to a public key and is commonly used in TLS.</li>
+                <li><strong>PKI (Public Key Infrastructure):</strong> The framework of technologies, policies, and authorities used to manage digital certificates and public-key trust.</li>
+                <li><strong>Certificate Authority (CA):</strong> An organization trusted to issue and validate digital certificates.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Encoding</th>
+                        <th>Hashing</th>
+                        <th>Encryption</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Main purpose</td>
+                        <td>Data representation</td>
+                        <td>Integrity &amp; verification</td>
+                        <td>Confidentiality</td>
+                    </tr>
+                    <tr>
+                        <td>Reversible?</td>
+                        <td>Yes</td>
+                        <td>No, practically one-way</td>
+                        <td>Yes, with the key</td>
+                    </tr>
+                    <tr>
+                        <td>Requires secret key?</td>
+                        <td>No</td>
+                        <td>No</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Example</td>
+                        <td>Base64</td>
+                        <td>SHA-256, Argon2id</td>
+                        <td>AES-256, RSA</td>
+                    </tr>
+                </tbody>
+            </table>
+            <blockquote>Never confuse Base64 encoding with encryption. Encoding alone does not provide confidentiality.</blockquote>
+
+            <h2>03. Offensive Security and Red Team Terminologies</h2>
+            <p>
+                Offensive security focuses on identifying security weaknesses by testing systems using techniques
+                similar to those used by malicious attackers—always within an authorized scope.
+            </p>
+            <ul>
+                <li><strong>1. Reconnaissance (Recon):</strong> Gathering information about a target—domains, subdomains, public IPs, website technologies, exposed services, and endpoints. <em>Passive Recon</em> collects data without directly interacting with target infrastructure; <em>Active Recon</em> interacts with authorized target systems.</li>
+                <li><strong>2. Enumeration:</strong> Actively querying accessible services to discover specific details like network shares, user accounts, service information, and application routes.</li>
+                <li><strong>3. Privilege Escalation (Privesc):</strong> Gaining permissions beyond those originally assigned—either <em>Vertical</em> (low-privileged account → administrator/root) or <em>Horizontal</em> (accessing another user's account at a similar privilege level).</li>
+                <li><strong>4. Lateral Movement:</strong> Moving from one compromised system or account to another within an environment using compromised credentials or weaknesses.</li>
+                <li><strong>5. Pivoting:</strong> Using an already accessible or compromised system as a stepping stone to reach other network segments or systems that aren't directly accessible.</li>
+                <li><strong>6. Reverse Shell:</strong> The target system initiates a connection back to a waiting listener, providing interactive command-line access. Always study these in isolated, authorized environments like a <a href="/blog/set-up-your-hacking-lab/">local hacking lab</a>.</li>
+                <li><strong>7. Command and Control (C2):</strong> The infrastructure and communication mechanisms used to send instructions to compromised systems or receive data back.</li>
+            </ul>
+
+            <h3>8. Additional Offensive Security Terminologies</h3>
+            <ul>
+                <li><strong>OSINT (Open-Source Intelligence):</strong> Collecting and analyzing information from publicly available sources.</li>
+                <li><strong>Footprinting:</strong> Gathering information about a target to understand its digital presence and infrastructure.</li>
+                <li><strong>Scanning:</strong> Examining systems, networks, or applications to identify open ports, services, and potential weaknesses.</li>
+                <li><strong>Port Scanning:</strong> Identifying which network ports are open, closed, or filtered on a system.</li>
+                <li><strong>Service Discovery:</strong> Identifying services and applications running on accessible ports.</li>
+                <li><strong>Fuzzing:</strong> Providing unexpected, malformed, or random inputs to software to discover crashes and vulnerabilities.</li>
+                <li><strong>Wordlist:</strong> A collection of words or values used in security testing, such as password auditing or directory discovery.</li>
+                <li><strong>Brute Force:</strong> Attempting many possible combinations until a valid password or value is discovered.</li>
+                <li><strong>Credential Stuffing:</strong> Using previously exposed username and password combinations to attempt access to other services.</li>
+                <li><strong>Password Spraying:</strong> Trying a small number of common passwords across multiple accounts.</li>
+                <li><strong>Foothold:</strong> An initial level of access obtained within a target environment.</li>
+                <li><strong>Persistence:</strong> Techniques that allow access to a compromised system to remain available over time.</li>
+                <li><strong>Exfiltration:</strong> Unauthorized transfer or removal of information from a system or network.</li>
+                <li><strong>Payload Delivery:</strong> The process of introducing an attack payload into a target environment.</li>
+                <li><strong>Shell:</strong> A command-line interface used to interact with an operating system.</li>
+                <li><strong>Bind Shell:</strong> A shell where the target system opens a listening service that another system connects to.</li>
+                <li><strong>Reverse Shell:</strong> A shell where the target initiates a connection back to the connecting system.</li>
+                <li><strong>C2 Framework:</strong> A platform used in authorized security simulations to manage and coordinate controlled agents.</li>
+                <li><strong>Attack Simulation:</strong> Reproducing adversarial techniques in a controlled environment to evaluate security.</li>
+            </ul>
+
+            <h2>04. Web Application Security Terminologies</h2>
+            <p>
+                If you're interested in web security, <a href="/blog/how-to-become-a-penetration-tester/">penetration
+                testing</a>, or <a href="/blog/how-to-do-bug-hunting/">bug bounty hunting</a>, this section is
+                particularly important. Web applications combine browsers, servers, databases, APIs, and authentication
+                systems—and each component can introduce weaknesses.
+            </p>
+            <ul>
+                <li><strong>1. HTTP and HTTPS:</strong> HTTP transfers information between web clients and servers; HTTPS runs HTTP over TLS for encryption and authentication.</li>
+                <li><strong>2. Request and Response:</strong> An <em>HTTP Request</em> is sent by a client (such as a browser) to a server; an <em>HTTP Response</em> is returned after processing.</li>
+                <li><strong>3. HTTP Methods:</strong> <code>GET</code> (retrieve), <code>POST</code> (submit), <code>PUT</code> (create/replace), <code>PATCH</code> (partial update), <code>DELETE</code> (remove), <code>HEAD</code> (headers only), and <code>OPTIONS</code> (supported options).</li>
+            </ul>
+
+            <h3>4. HTTP Status Codes</h3>
+            <p>Status codes indicate the result of an HTTP request (see <a href="/blog/http-status-codes/">HTTP status codes, explained</a> for a full guide):</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>200</code></td>
+                        <td>OK</td>
+                    </tr>
+                    <tr>
+                        <td><code>201</code></td>
+                        <td>Created</td>
+                    </tr>
+                    <tr>
+                        <td><code>301 / 302</code></td>
+                        <td>Moved Permanently / Found</td>
+                    </tr>
+                    <tr>
+                        <td><code>400 / 401 / 403</code></td>
+                        <td>Bad Request / Unauthorized / Forbidden</td>
+                    </tr>
+                    <tr>
+                        <td><code>404 / 405 / 429</code></td>
+                        <td>Not Found / Method Not Allowed / Too Many Requests</td>
+                    </tr>
+                    <tr>
+                        <td><code>500 / 502 / 503</code></td>
+                        <td>Internal Server Error / Bad Gateway / Service Unavailable</td>
                     </tr>
                 </tbody>
             </table>
 
-            <h2>3. offensive &amp; red-team terms</h2>
             <ul>
-                <li><strong>reconnaissance (recon)</strong> — gathering information about a target (domains, tech stack, endpoints).</li>
-                <li><strong>enumeration</strong> — actively probing services to list users, shares, or routes.</li>
-                <li><strong>privilege escalation (privesc)</strong> — moving from a low-privileged user to <code>root</code> / <code>SYSTEM</code>.</li>
-                <li><strong>lateral movement &amp; pivoting</strong> — moving from one compromised host to other internal machines.</li>
-                <li><strong>reverse shell</strong> — target connects back to the attacker’s listener to provide an interactive shell.</li>
-                <li><strong>C2 (Command &amp; Control)</strong> — infrastructure used to manage compromised hosts.</li>
+                <li><strong>5. <a href="/blog/cybersecurity-vulnerabilities/">SQL Injection (SQLi)</a>:</strong> Improperly handled user input becomes part of a database query, letting attackers read or modify data or bypass authentication.</li>
+                <li><strong>6. Cross-Site Scripting (XSS):</strong> Untrusted content executes as script in another user's browser—<em>Stored</em> (saved by app), <em>Reflected</em> (returned in response), or <em>DOM-Based</em> (unsafe client-side DOM handling).</li>
+                <li><strong>7. Cross-Site Request Forgery (CSRF):</strong> Tricks an authenticated user's browser into sending an unwanted request to a site where they are logged in. Mitigated with anti-CSRF tokens and cookie settings.</li>
+                <li><strong>8. <a href="/blog/owasp-top-10/">Server-Side Request Forgery (SSRF)</a>:</strong> Manipulating a server into making unintended requests to internal services or other resources.</li>
+                <li><strong>9. IDOR – Insecure Direct Object Reference:</strong> Accessing another user's resources by manipulating object identifiers (e.g., changing an account ID in a URL) when authorization checks are missing.</li>
             </ul>
 
-            <h2>4. defensive &amp; blue-team terms</h2>
+            <h3>10. Additional Web Security Terms</h3>
             <ul>
-                <li><strong>IAM &amp; RBAC</strong> — Identity and Access Management / Role-Based Access Control.</li>
-                <li><strong>MFA</strong> — Multi-Factor Authentication (something you know, have, or are).</li>
-                <li><strong>principle of least privilege</strong> — give users and services only the minimum access required.</li>
-                <li><strong>SOC &amp; SIEM</strong> — Security Operations Center and Security Information &amp; Event Management (centralized log analysis).</li>
-                <li><strong>EDR</strong> — Endpoint Detection and Response (monitors host behavior for threats).</li>
-                <li><strong>IOC</strong> — Indicator of Compromise (malicious IP, file hash, or domain artifact).</li>
-                <li><strong>Red / Blue / Purple Team</strong> — offensive simulation (Red), defense (Blue), and collaborative improvement (Purple).</li>
+                <li><strong>API (Application Programming Interface):</strong> A mechanism that allows different software systems to communicate.</li>
+                <li><strong>REST API:</strong> An API architectural style that commonly uses HTTP methods to interact with resources.</li>
+                <li><strong>JSON:</strong> A lightweight data-interchange format commonly used by web applications and APIs.</li>
+                <li><strong>Endpoint:</strong> A specific URL or network location through which an application or API provides functionality.</li>
+                <li><strong>Cookie:</strong> A small piece of data stored by a browser and sent with requests according to its scope and settings.</li>
+                <li><strong>Session:</strong> A mechanism used to maintain information about a user's interaction with an application.</li>
+                <li><strong>Session Hijacking:</strong> Taking control of another user's authenticated session.</li>
+                <li><strong>Session Fixation:</strong> An attack where a victim is made to authenticate using a session identifier known to an attacker.</li>
+                <li><strong>JWT (JSON Web Token):</strong> A compact token format commonly used to transmit claims between parties.</li>
+                <li><strong>Authentication:</strong> Verifying the identity of a user or system.</li>
+                <li><strong>Authorization:</strong> Determining what an authenticated user or system is permitted to access.</li>
+                <li><strong>Broken Access Control:</strong> A security weakness where users can perform actions or access resources beyond their intended permissions.</li>
+                <li><strong>Directory Traversal:</strong> A vulnerability that allows access to files outside an intended directory.</li>
+                <li><strong>Local File Inclusion (LFI) &amp; Remote File Inclusion (RFI):</strong> Including unintended local files or files from remote locations.</li>
+                <li><strong>Remote Code Execution (RCE):</strong> A vulnerability that allows an attacker to execute code on a remote system.</li>
+                <li><strong>File Upload Vulnerability:</strong> A weakness in file-upload functionality that may allow dangerous or unauthorized files to be uploaded or processed.</li>
+                <li><strong>Open Redirect:</strong> A vulnerability that allows an application to redirect users to an untrusted destination.</li>
+                <li><strong>Clickjacking:</strong> A technique that tricks users into interacting with hidden or disguised interface elements.</li>
+                <li><strong>CORS (Cross-Origin Resource Sharing):</strong> A browser mechanism controlling which origins can access certain cross-origin resources.</li>
+                <li><strong>CSP (Content Security Policy):</strong> A browser security policy that helps restrict which resources and scripts a webpage can load.</li>
+                <li><strong>WAF (Web Application Firewall):</strong> A security control that monitors and filters HTTP traffic to protect web applications.</li>
+                <li><strong>SSO (Single Sign-On):</strong> A system that allows users to access multiple applications through one authentication process.</li>
             </ul>
+
+            <h2>05. Networking and Infrastructure Security Terminologies</h2>
+            <p>
+                You cannot understand cybersecurity properly without understanding
+                <a href="/blog/master-networking-first/">networking</a>. Almost every security operation involves
+                communication between devices, systems, or networks. (See <a href="/blog/networking-basics/">networking
+                basics</a> and <a href="/blog/how-data-moves-across-the-internet/">how data moves across the internet</a>.)
+            </p>
+            <ul>
+                <li><strong>1. IP Address:</strong> Numerical identifier assigned to a network interface—<code>IPv4</code> (32-bit, e.g., <code>192.168.1.1</code>) or <code>IPv6</code> (128-bit, e.g., <code>2001:db8::1</code>).</li>
+                <li><strong>2. MAC Address:</strong> A link-layer address associated with a network interface, used for communication within a local network.</li>
+                <li><strong>3. DNS – Domain Name System:</strong> Translates human-readable domain names into IP addresses and provides other domain information.</li>
+                <li><strong>4. DHCP – Dynamic Host Configuration Protocol:</strong> Automatically provides IP addresses, subnet masks, default gateways, and DNS server details to devices.</li>
+                <li><strong>5. Port:</strong> A logical communication endpoint used by transport-layer protocols such as TCP and UDP. Port assignments are conventions, not guarantees of which service is actually running.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Port</th>
+                        <th>Common Service</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>20/21</code> · <code>22</code> · <code>23</code></td>
+                        <td>FTP · SSH · Telnet</td>
+                    </tr>
+                    <tr>
+                        <td><code>25</code> · <code>110</code> · <code>143</code></td>
+                        <td>SMTP · POP3 · IMAP</td>
+                    </tr>
+                    <tr>
+                        <td><code>53</code> · <code>80</code> · <code>443</code></td>
+                        <td>DNS · HTTP · HTTPS</td>
+                    </tr>
+                    <tr>
+                        <td><code>445</code> · <code>3389</code></td>
+                        <td>SMB · RDP</td>
+                    </tr>
+                    <tr>
+                        <td><code>3306</code> · <code>5432</code> · <code>8080</code></td>
+                        <td>MySQL · PostgreSQL · Alternative HTTP</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ul>
+                <li><strong>6. Protocol:</strong> A set of rules defining how devices communicate (e.g., TCP, UDP, HTTP, HTTPS, DNS, FTP, SSH, SMTP).</li>
+                <li><strong>7. Subnetting:</strong> Dividing a larger IP network into smaller logical networks to organize resources, manage IPs, and control traffic.</li>
+            </ul>
+
+            <h3>8. Additional Networking Terms</h3>
+            <ul>
+                <li><strong>LAN &amp; WAN:</strong> Local Area Network (home or office) vs. Wide Area Network (connecting networks across larger areas).</li>
+                <li><strong>VLAN (Virtual LAN):</strong> A logical separation of devices into different network segments.</li>
+                <li><strong>NAT (Network Address Translation):</strong> Translates IP addresses between network address spaces.</li>
+                <li><strong>VPN (Virtual Private Network):</strong> Creates a protected connection over another network.</li>
+                <li><strong>Proxy Server &amp; Reverse Proxy:</strong> A proxy forwards client requests to servers; a reverse proxy receives client requests and forwards them to backend servers.</li>
+                <li><strong>Gateway, Router &amp; Switch:</strong> A gateway connects different networks, a router forwards packets between networks, and a switch forwards frames within a local network.</li>
+                <li><strong>Firewall, IDS &amp; IPS:</strong> A firewall filters traffic by rules; an IDS monitors for suspicious behaviour; an IPS detects and can actively block suspicious traffic.</li>
+                <li><strong>Packet, Packet Sniffing &amp; Packet Filtering:</strong> A formatted unit of network data, capturing/analyzing traffic, and allowing/blocking traffic by criteria.</li>
+                <li><strong>ARP &amp; ICMP:</strong> ARP resolves IPv4 addresses to local link-layer addresses; ICMP handles network diagnostics and error reporting.</li>
+                <li><strong>TCP Three-Way Handshake:</strong> Connection establishment via <code>SYN</code>, <code>SYN-ACK</code>, and <code>ACK</code>.</li>
+                <li><strong>DoS &amp; DDoS:</strong> Denial of Service / Distributed Denial of Service attacks that overwhelm a service to make it unavailable to legitimate users.</li>
+                <li><strong>MTU (Maximum Transmission Unit):</strong> The largest packet size that can be transmitted over a link without fragmentation at that layer.</li>
+                <li><strong>DMZ (Demilitarized Zone):</strong> A network segment used to isolate publicly accessible services from internal networks.</li>
+            </ul>
+
+            <h2>06. Malware and Common Cyberattack Terminologies</h2>
+            <p>
+                Malware is short for malicious software—software intentionally designed to damage systems, steal
+                information, disrupt operations, or gain unauthorized access. (See
+                <a href="/blog/malware-explained/">malware, explained</a> for an illustrated breakdown of 24 types.)
+            </p>
+            <ul>
+                <li><strong>1. Virus:</strong> Attaches itself to legitimate files or programs and spreads when the infected host is executed.</li>
+                <li><strong>2. Worm:</strong> Replicates and spreads between systems, often without requiring a user to manually execute an infected file on every device.</li>
+                <li><strong>3. Trojan Horse:</strong> Disguises itself as legitimate software while performing malicious activities; does not inherently self-replicate.</li>
+                <li><strong>4. Ransomware:</strong> Prevents access to data or systems, commonly through encryption, and demands payment to restore access or prevent disclosure.</li>
+                <li><strong>5. Spyware:</strong> Secretly monitors user activity or collects information without authorization.</li>
+                <li><strong>6. Keylogger:</strong> Records keyboard input to capture sensitive information such as passwords and messages.</li>
+                <li><strong>7. Rootkit:</strong> Techniques or software designed to conceal malicious activity and maintain privileged access.</li>
+                <li><strong>8. Botnet:</strong> A group of compromised devices controlled by an operator (often via C2) for DDoS, spam, and other attacks.</li>
+            </ul>
+
+            <h3>9. Additional Malware Terminologies</h3>
+            <ul>
+                <li><strong>Adware:</strong> Software that displays advertisements, sometimes in intrusive or unwanted ways.</li>
+                <li><strong>Backdoor:</strong> A hidden or undocumented method of accessing a system that bypasses normal authentication or security controls.</li>
+                <li><strong>Dropper &amp; Loader:</strong> Programs designed to deliver, install, or load additional malicious components into a system.</li>
+                <li><strong>Fileless Malware:</strong> Operates primarily through legitimate system tools or memory rather than relying on traditional malicious files.</li>
+                <li><strong>Polymorphic Malware:</strong> Changes aspects of its code or appearance to evade detection while keeping its malicious functionality.</li>
+                <li><strong>Root Access:</strong> The highest administrative privilege on Unix-like operating systems.</li>
+                <li><strong>Malware Analysis (Static &amp; Dynamic):</strong> Examining malicious software—<em>Static Analysis</em> inspects without executing; <em>Dynamic Analysis</em> studies execution in a controlled environment.</li>
+                <li><strong>Sandbox:</strong> An isolated environment used to safely analyze suspicious software or files.</li>
+                <li><strong>Malware Signature &amp; Quarantine:</strong> A recognizable pattern associated with known malware, and isolating suspicious files to prevent harm.</li>
+            </ul>
+
+            <h2>07. Defensive Security and Blue Team Terminologies</h2>
+            <p>
+                A huge part of cybersecurity involves defending infrastructure, monitoring suspicious activity, detecting
+                threats, and responding to incidents.
+            </p>
+            <ul>
+                <li><strong>1. IAM (Identity and Access Management):</strong> Manages digital identities and controls who accesses a system, how they are verified, and what they can access.</li>
+                <li><strong>2. RBAC (Role-Based Access Control):</strong> Assigns permissions based on organizational roles (admin, HR, regular user) rather than individual users.</li>
+                <li><strong>3. MFA (Multi-Factor Authentication):</strong> Requires independent verification factors—something you know (password/PIN), have (phone/security key), or are (biometrics).</li>
+                <li><strong>4. Principle of Least Privilege:</strong> Gives users, apps, and services only the minimum permissions necessary for their tasks.</li>
+                <li><strong>5. SOC (Security Operations Center):</strong> Centralized team monitoring security events, investigating suspicious activity, identifying attacks, and supporting incident response.</li>
+                <li><strong>6. SIEM (Security Information and Event Management):</strong> Platforms (like Splunk, Microsoft Sentinel, or IBM QRadar) that collect, centralize, and correlate logs across infrastructure to spot suspicious patterns.</li>
+                <li><strong>7. EDR (Endpoint Detection and Response):</strong> Monitors laptops, desktops, and servers to detect suspicious behaviour, unusual file changes, or unexpected processes and contain threats.</li>
+                <li><strong>8. IOC (Indicator of Compromise):</strong> Evidence suggesting compromise (malicious IPs, suspicious domains, file hashes, unexpected changes), evaluated alongside context.</li>
+            </ul>
+
+            <h3>9. Additional Defensive Security Terminologies</h3>
+            <ul>
+                <li><strong>IPS, NIDS &amp; HIDS:</strong> Intrusion Prevention System (monitors and blocks), Network IDS (monitors network traffic), and Host IDS (monitors individual systems).</li>
+                <li><strong>XDR &amp; MDR:</strong> Extended Detection and Response (across multiple layers) and Managed Detection and Response (managed monitoring, investigation, and response).</li>
+                <li><strong>DLP (Data Loss Prevention):</strong> Technologies and policies preventing unauthorized disclosure or transfer of sensitive data.</li>
+                <li><strong>NAC (Network Access Control):</strong> Controls which devices can connect to a network and under what conditions.</li>
+                <li><strong>UEBA (User and Entity Behaviour Analytics):</strong> Analyzes normal behaviour to identify suspicious deviations.</li>
+                <li><strong>SOAR (Security Orchestration, Automation and Response):</strong> Automates and coordinates security operations and incident response workflows.</li>
+                <li><strong>Threat Hunting:</strong> Proactively searching for hidden threats that automated detection systems may have missed.</li>
+                <li><strong>Security Baseline:</strong> A defined set of minimum security configurations and standards.</li>
+                <li><strong>Log, Telemetry &amp; Security Alert:</strong> Recorded system events, behaviour/performance data, and notifications triggered by suspicious conditions.</li>
+                <li><strong>Incident Response Lifecycle:</strong> Organized process covering <em>Triage</em> (initial assessment), <em>Containment</em> (limiting spread), <em>Eradication</em> (removing threat), <em>Recovery</em> (restoring operations), and documented <em>Playbooks</em>.</li>
+                <li><strong>MTTD &amp; MTTR:</strong> Mean Time to Detect (average time to identify an incident) and Mean Time to Respond/Recover (average time to respond or recover, depending on context).</li>
+            </ul>
+
+            <h2>08. Understanding Red Team, Blue Team, and Purple Team</h2>
+            <p>These three terms describe different approaches to improving an organization's security:</p>
+            <ul>
+                <li><strong>Red Team – The Attackers:</strong> Simulates adversarial behaviour through authorized <a href="/blog/how-to-become-a-penetration-tester/">penetration testing</a> and attack simulations to discover how an attacker might compromise the environment.</li>
+                <li><strong>Blue Team – The Defenders:</strong> Focuses on protecting systems, monitoring infrastructure, investigating alerts, and stopping threats before they cause serious damage.</li>
+                <li><strong>Purple Team – Working Together:</strong> Brings Red and Blue Teams together—the Red Team simulates an authorized attack while the Blue Team verifies whether monitoring detects it, then both share findings to strengthen defences.</li>
+            </ul>
+            <blockquote>
+                Red Team tests security through simulated attacks. Blue Team detects, investigates, and defends against
+                threats. Purple Team helps both sides work together and improve security.
+            </blockquote>
+
+            <h2>09. Putting Everything Together</h2>
+            <p>
+                Knowing individual definitions is only the beginning—real understanding comes when you see how they
+                connect in a practical scenario. Imagine a company discovers suspicious activity on one of its servers:
+            </p>
+            <ol>
+                <li>The company's customer database is identified as a valuable <strong>asset</strong>.</li>
+                <li>Security assessments reveal a <strong>vulnerability</strong> in the server.</li>
+                <li>A potential attacker represents a <strong>threat</strong>.</li>
+                <li>A technique used to take advantage of the weakness is an <strong>exploit</strong>.</li>
+                <li>The action performed after exploitation is the <strong>payload</strong>.</li>
+                <li>The possible damage to the company contributes to its <strong>risk</strong>.</li>
+                <li>The <strong>SOC</strong> investigates relevant logs using its <strong>SIEM</strong> platform.</li>
+                <li>The <strong>EDR</strong> solution provides information about suspicious endpoint behaviour.</li>
+                <li>Security analysts investigate possible <strong>IOCs</strong>.</li>
+                <li>The organization improves its access controls using <strong>IAM</strong>, <strong>RBAC</strong>, and the <strong>principle of least privilege</strong>.</li>
+            </ol>
+
+            <h2>Final Thoughts</h2>
+            <p>
+                Cybersecurity has a huge vocabulary, and you're going to encounter new terminology throughout your
+                learning journey. Don't let that intimidate you.
+            </p>
+            <p>
+                Whenever you come across an unfamiliar term, take a moment to understand what it means, where it's used,
+                and how it connects to other concepts. Start with the fundamentals, learn the terminology, and practise
+                what you study.
+            </p>
+            <p>
+                And remember, knowing a tool's name doesn't make you skilled at using it. Understanding the technology
+                behind it does.
+            </p>
+            <blockquote>Learn the language. Understand the concepts. Practise the skills.</blockquote>
+            <p><em>Secure Today. Safe Tomorrow.</em></p>
+            <p><strong>Stay curious. Stay ethical. Stay secure.</strong></p>
         </div>
 
         <div class="post-footer">
@@ -120,7 +638,7 @@
     </article>
 
     <div class="quick-nav post-links">
-        <a href="/blog/cybersecurity-basics/">getting started</a>
+        <a href="/blog/cybersecurity-basics/">cybersec basics</a>
         <a href="/blog/cybersecurity-vulnerabilities/">vulnerabilities</a>
     </div>
 
