@@ -20,7 +20,7 @@
 
     <article class="post-wrapper">
         <div class="post-meta">
-            <span>december 2026</span>
+            <span>november 2, 2026</span>
             <span>7 min read</span>
         </div>
 
@@ -33,12 +33,21 @@
         </p>
 
         <div class="post-content">
+            <figure class="post-figure">
+                <img src="/assets/images/blog/networking-basics.svg" alt="Diagram showing a laptop with private IP 192.168.1.10 connecting through a NAT router to a web server on ports 443 and 22" loading="lazy">
+                <figcaption>your router translates private LAN addresses to a public IP, while ports route traffic to the right app.</figcaption>
+            </figure>
+
             <h2>1. lan vs. wan</h2>
             <p>
                 a <strong>local area network (LAN)</strong> connects devices in a small physical space—like your phone,
                 laptop, and printer talking through your home router. a <strong>wide area network (WAN)</strong> connects
                 separate LANs across cities or continents through internet service providers. the internet is the
                 largest WAN in the world.
+            </p>
+            <p>
+                <strong>example:</strong> when you AirDrop a photo or print to a Wi-Fi printer in your room, traffic
+                stays inside your LAN. the moment you open YouTube, your router forwards packets out to the WAN.
             </p>
 
             <h2>2. mac addresses vs. ip addresses</h2>
@@ -155,9 +164,8 @@ ss -tulnp           # list open listening TCP/UDP ports on Linux</code></pre>
     </article>
 
     <div class="quick-nav post-links">
-        <a href="/blog/">all posts</a>
-        <a href="/blog/protocols-explained/">protocols explained</a>
-        <a href="/projects/">projects</a>
+        <a href="/blog/how-data-moves-across-the-internet/">internet data</a>
+        <a href="/blog/protocols-explained/">protocols</a>
     </div>
 
     <script src="/assets/js/main.js"></script>

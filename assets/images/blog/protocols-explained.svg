@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+  <rect width="800" height="320" rx="12" fill="#141419"/>
+  <text x="400" y="38" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">TCP Three-Way Handshake vs. UDP</text>
+  <rect x="40" y="68" width="380" height="215" rx="10" fill="#1c1c24" stroke="#a26d9c" stroke-width="1.5"/>
+  <text x="230" y="95" fill="#a26d9c" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">TCP (Reliable, Connection-Oriented)</text>
+  <text x="95" y="125" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Client</text>
+  <text x="365" y="125" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Server</text>
+  <line x1="95" y1="135" x2="95" y2="255" stroke="#444454" stroke-width="2"/>
+  <line x1="365" y1="135" x2="365" y2="255" stroke="#444454" stroke-width="2"/>
+  <line x1="95" y1="155" x2="365" y2="175" stroke="#7ff0b2" stroke-width="2"/>
+  <text x="230" y="156" fill="#7ff0b2" font-family="monospace" font-size="12" text-anchor="middle">1. SYN →</text>
+  <line x1="365" y1="195" x2="95" y2="215" stroke="#a26d9c" stroke-width="2"/>
+  <text x="230" y="198" fill="#e8e8ee" font-family="monospace" font-size="12" text-anchor="middle">← 2. SYN-ACK</text>
+  <line x1="95" y1="235" x2="365" y2="250" stroke="#7ff0b2" stroke-width="2"/>
+  <text x="230" y="236" fill="#7ff0b2" font-family="monospace" font-size="12" text-anchor="middle">3. ACK →</text>
+  <rect x="445" y="68" width="315" height="215" rx="10" fill="#1c1c24" stroke="#7ff0b2" stroke-width="1.5"/>
+  <text x="602" y="95" fill="#7ff0b2" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">UDP (Fast, Connectionless)</text>
+  <text x="500" y="125" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Client</text>
+  <text x="705" y="125" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Server</text>
+  <line x1="500" y1="135" x2="500" y2="255" stroke="#444454" stroke-width="2"/>
+  <line x1="705" y1="135" x2="705" y2="255" stroke="#444454" stroke-width="2"/>
+  <line x1="500" y1="160" x2="705" y2="175" stroke="#7ff0b2" stroke-width="2"/>
+  <text x="602" y="158" fill="#7ff0b2" font-family="monospace" font-size="11" text-anchor="middle">Datagram (no handshake) →</text>
+  <line x1="500" y1="205" x2="705" y2="220" stroke="#7ff0b2" stroke-width="2"/>
+  <text x="602" y="203" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">DNS · Video · Gaming</text>
+</svg>

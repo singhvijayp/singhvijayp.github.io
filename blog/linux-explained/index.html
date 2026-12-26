@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Explained | Vijay Pratap Singh</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <article class="post-wrapper">
+        <div class="post-meta">
+            <span>november 28, 2026</span>
+            <span>9 min read</span>
+        </div>
+
+        <h1 class="post-title">linux explained</h1>
+
+        <p class="post-intro">
+            most servers, cloud containers, firewalls, and security tools run on linux. understanding how linux
+            organizes files, enforces permissions, runs processes, and logs activity is non-negotiable for both
+            defenders and penetration testers.
+        </p>
+
+        <div class="post-content">
+            <figure class="post-figure">
+                <img src="/assets/images/blog/linux-explained.svg" alt="Diagram of the Linux root filesystem directories (/etc, /var/log, /home, /tmp, /proc) and rwx permission bits" loading="lazy">
+                <figcaption>key Linux directories and how read/write/execute permission bits map to owner, group, and others.</figcaption>
+            </figure>
+
+            <h2>1. why linux powers security &amp; infrastructure</h2>
+            <p>
+                unlike closed-source operating systems, linux gives you direct visibility into everything running on
+                the machine—from kernel parameters and open sockets to system logs and user sessions. nearly every
+                offensive toolkit (Kali, Parrot) and production server environment (Ubuntu, Debian, RHEL) shares the
+                same core Unix model: <strong>everything is a file</strong>, and small single-purpose tools can be
+                chained together.
+            </p>
+
+            <h2>2. the linux filesystem hierarchy</h2>
+            <p>
+                knowing where critical files live saves hours during both incident response and privilege escalation:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>directory</th>
+                        <th>what lives here</th>
+                        <th>why it matters in security</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>/etc</code></td>
+                        <td>system and service configuration files</td>
+                        <td>holds <code>passwd</code>, <code>shadow</code>, SSH config, and sudoers rules</td>
+                    </tr>
+                    <tr>
+                        <td><code>/var/log</code></td>
+                        <td>system, auth, and application logs</td>
+                        <td>first stop for investigating logins, web requests, and intrusions</td>
+                    </tr>
+                    <tr>
+                        <td><code>/home</code> &amp; <code>/root</code></td>
+                        <td>user and administrator home directories</td>
+                        <td>often stores SSH keys (<code>.ssh/</code>), shell history, and user scripts</td>
+                    </tr>
+                    <tr>
+                        <td><code>/tmp</code></td>
+                        <td>world-writable temporary files</td>
+                        <td>frequently used as a staging directory during exploitation</td>
+                    </tr>
+                    <tr>
+                        <td><code>/proc</code></td>
+                        <td>virtual filesystem of live kernel &amp; process state</td>
+                        <td>exposes running command lines, open file descriptors, and environment vars</td>
+                    </tr>
+                    <tr>
+                        <td><code>/bin</code> &amp; <code>/usr/bin</code></td>
+                        <td>standard user binaries and utilities</td>
+                        <td>where common tools—and SUID binaries—reside</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>3. users, groups, and permissions</h2>
+            <p>
+                every file and directory has an owner, a group, and three permission sets: <strong>user (u)</strong>,
+                <strong>group (g)</strong>, and <strong>others (o)</strong>, each with read (<code>r</code> = 4),
+                write (<code>w</code> = 2), and execute (<code>x</code> = 1).
+            </p>
+            <ul>
+                <li><code>ls -la</code> — inspect hidden files, ownership, and permission bits.</li>
+                <li><code>chmod 600 id_rsa</code> — restrict a private SSH key so only the owner can read or write it.</li>
+                <li><code>chown user:group file</code> — change who owns a file or directory.</li>
+                <li><strong>SUID / SGID</strong> — a special permission bit that lets a binary run with the file owner's privileges (often <code>root</code>), making misconfigured SUID binaries a classic privilege escalation path.</li>
+            </ul>
+
+            <blockquote>
+                least privilege is the simplest defense on linux: if a service account cannot read or execute a file,
+                compromising that service is far less damaging.
+            </blockquote>
+
+            <h2>4. essential commands &amp; pipelines</h2>
+            <p>
+                the shell becomes powerful when you pipe (<code>|</code>) output from one command into another:
+            </p>
+            <pre><code>grep -i "failed password" /var/log/auth.log | awk '{print $11}' | sort | uniq -c | sort -nr</code></pre>
+            <ul>
+                <li><strong>search &amp; filter:</strong> <code>grep</code>, <code>find</code>, <code>awk</code>, <code>sed</code>, <code>cut</code>.</li>
+                <li><strong>processes &amp; services:</strong> <code>ps aux</code>, <code>top</code> / <code>htop</code>, <code>systemctl status &lt;service&gt;</code>.</li>
+                <li><strong>networking &amp; sockets:</strong> <code>ip a</code>, <code>ss -tulnp</code> (listening ports and owning PIDs), <code>curl -I</code>, <code>tcpdump</code>.</li>
+                <li><strong>logs &amp; triage:</strong> <code>journalctl -u ssh</code>, <code>tail -f /var/log/nginx/access.log</code>, <code>last</code>.</li>
+            </ul>
+
+            <h2>5. next steps</h2>
+            <p>
+                the fastest way to build muscle memory is to stop relying on a GUI file manager for a week and do your
+                daily navigation, text editing, and log inspection in the terminal. once you are comfortable, spin up a
+                dedicated <a href="/blog/set-up-your-hacking-lab/">hacking lab</a> to practice linux administration and
+                security tools safely.
+            </p>
+        </div>
+
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#linux</span>
+                <span>#fundamentals</span>
+                <span>#cli</span>
+                <span>#cybersecurity</span>
+            </div>
+        </div>
+    </article>
+
+    <div class="quick-nav post-links">
+        <a href="/blog/http-status-codes/">http codes</a>
+        <a href="/blog/set-up-your-hacking-lab/">hacking lab</a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

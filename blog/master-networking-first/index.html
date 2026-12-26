@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If You Want to Master Cybersec, Master Networking First | Vijay Pratap Singh</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <article class="post-wrapper">
+        <div class="post-meta">
+            <span>november 13, 2026</span>
+            <span>7 min read</span>
+        </div>
+
+        <h1 class="post-title">if you want to master cybersec, master networking first</h1>
+
+        <p class="post-intro">
+            many beginners jump straight into exploit tools and bug bounty checklists—and immediately hit a wall.
+            almost every attack, defense, and investigation in cybersecurity happens over a network.
+        </p>
+
+        <div class="post-content">
+            <figure class="post-figure">
+                <img src="/assets/images/blog/master-networking-first.svg" alt="Diagram showing Networking Foundation supporting Offensive Security, Defensive SOC, and Cloud & AppSec" loading="lazy">
+                <figcaption>offensive, defensive, and cloud security all sit on top of the same networking fundamentals.</figcaption>
+            </figure>
+
+            <h2>1. why skipping networking slows everything down</h2>
+            <p>
+                running a scanner without understanding TCP/IP is like driving without knowing how traffic signals
+                work. when a payload fails to connect back, a firewall drops a packet, or a DNS lookup resolves to an
+                internal address, tool output makes no sense unless you understand what is happening on the wire.
+            </p>
+            <p>
+                <strong>example:</strong> if your reverse shell works inside your home lab but fails on a cloud target,
+                the reason is usually outbound firewall rules or NAT—something you only spot quickly if you understand
+                ports and routing.
+            </p>
+            <p>
+                security concepts are layered directly on top of networking:
+            </p>
+            <ul>
+                <li><strong>reconnaissance:</strong> port scanning, banner grabbing, and subdomain enumeration are just structured network queries.</li>
+                <li><strong>exploitation:</strong> reverse shells, SSRF, and man-in-the-middle attacks rely on routing, NAT, ports, and protocol behavior.</li>
+                <li><strong>blue team &amp; SOC:</strong> reading firewall rules, analyzing PCAPs, and spotting C2 beacons require knowing what normal traffic looks like.</li>
+            </ul>
+
+            <blockquote>
+                you cannot reliably spot malicious traffic if you have never studied what normal traffic looks like.
+            </blockquote>
+
+            <h2>2. the five networking pillars to master first</h2>
+            <ol>
+                <li><strong>IP addressing &amp; subnetting:</strong> private vs. public IPs, CIDR notation (<code>/24</code>, <code>/16</code>), default gateways, and NAT.</li>
+                <li><strong>ports &amp; transport protocols:</strong> how TCP differs from UDP, why the 3-way handshake matters, and what common ports (22, 53, 80, 443, 445, 3389) expose.</li>
+                <li><strong>DNS:</strong> how domain names turn into IP addresses, record types (<code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>TXT</code>), and why DNS is abused for exfiltration.</li>
+                <li><strong>HTTP &amp; TLS:</strong> headers, cookies, status codes, redirects, and how TLS certificates verify identity and encrypt traffic.</li>
+                <li><strong>packet inspection:</strong> capturing live traffic with Wireshark or <code>tcpdump</code> to see protocols in action instead of memorizing diagrams.</li>
+            </ol>
+
+            <h2>3. how to practice networking the practical way</h2>
+            <p>
+                you do not need a rack of enterprise routers to learn this. use your own machine to inspect active
+                connections, trace routes, and read real packets:
+            </p>
+            <ul>
+                <li>run <code>ip a</code> (or <code>ipconfig</code>) and identify your local IP, subnet mask, and default gateway.</li>
+                <li>use <code>dig</code> or <code>nslookup</code> to trace how a domain resolves.</li>
+                <li>capture 30 seconds of browsing in Wireshark and filter by <code>dns</code>, <code>tcp.port == 443</code>, or <code>http</code>.</li>
+            </ul>
+
+            <h2>4. where to go from here</h2>
+            <p>
+                start with <a href="/blog/networking-basics/">networking basics</a> to get comfortable with IPs, ports,
+                and routers, then follow <a href="/blog/how-data-moves-across-the-internet/">how data actually moves
+                across the internet</a> and <a href="/blog/protocols-explained/">protocols explained</a>.
+            </p>
+        </div>
+
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#networking</span>
+                <span>#fundamentals</span>
+                <span>#cybersecurity</span>
+            </div>
+        </div>
+    </article>
+
+    <div class="quick-nav post-links">
+        <a href="/blog/cybersecurity-terminologies/">terminologies</a>
+        <a href="/blog/networking-basics/">network basics</a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

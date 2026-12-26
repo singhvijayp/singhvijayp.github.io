@@ -20,7 +20,7 @@
 
     <article class="post-wrapper">
         <div class="post-meta">
-            <span>december 2026</span>
+            <span>december 12, 2026</span>
             <span>9 min read</span>
         </div>
 
@@ -33,10 +33,19 @@
         </p>
 
         <div class="post-content">
+            <figure class="post-figure">
+                <img src="/assets/images/blog/cybersecurity-vulnerabilities.svg" alt="Overview of six common web vulnerabilities: SQLi, XSS, IDOR, CSRF, SSRF, and RCE with fixes" loading="lazy">
+                <figcaption>six high-impact web vulnerabilities, what they target, and how developers prevent them.</figcaption>
+            </figure>
+
             <h2>1. sql injection (sqli)</h2>
             <p>
-                when user input is interpolated into a database query without parameterization, an attacker can alter the
-                query’s logic—bypassing login checks, dumping entire tables, or modifying records.
+                when user input is pasted straight into a database query instead of using placeholders, an attacker can
+                change what the query asks the database to do—bypassing login checks, dumping tables, or editing records.
+            </p>
+            <p>
+                <strong>example:</strong> typing <code>' OR 1=1 --</code> into a vulnerable username field turns
+                <code>SELECT * FROM users WHERE name = '' OR 1=1 --'</code> into a condition that is always true.
             </p>
             <p><strong>prevention:</strong> always use parameterized queries / prepared statements and least-privilege database accounts.</p>
 
@@ -141,7 +150,6 @@
     </article>
 
     <div class="quick-nav post-links">
-        <a href="/blog/">all posts</a>
         <a href="/blog/owasp-top-10/">owasp top 10</a>
         <a href="/blog/how-to-do-bug-hunting/">bug hunting</a>
     </div>

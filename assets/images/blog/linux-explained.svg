@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+  <rect width="800" height="320" rx="12" fill="#141419"/>
+  <text x="400" y="38" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Linux Filesystem &amp; Permission Model</text>
+  <rect x="40" y="70" width="355" height="205" rx="10" fill="#1c1c24" stroke="#a26d9c" stroke-width="1.5"/>
+  <text x="217" y="98" fill="#a26d9c" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Root Directory ( / )</text>
+  <text x="65" y="130" fill="#7ff0b2" font-family="monospace" font-size="12">/etc</text>
+  <text x="155" y="130" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12">system &amp; service configs</text>
+  <text x="65" y="158" fill="#7ff0b2" font-family="monospace" font-size="12">/var/log</text>
+  <text x="155" y="158" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12">auth, kernel &amp; web logs</text>
+  <text x="65" y="186" fill="#7ff0b2" font-family="monospace" font-size="12">/home</text>
+  <text x="155" y="186" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12">user files &amp; SSH keys</text>
+  <text x="65" y="214" fill="#7ff0b2" font-family="monospace" font-size="12">/tmp</text>
+  <text x="155" y="214" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12">world-writable temp space</text>
+  <text x="65" y="242" fill="#7ff0b2" font-family="monospace" font-size="12">/proc</text>
+  <text x="155" y="242" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12">live running processes</text>
+  <rect x="415" y="70" width="345" height="205" rx="10" fill="#1c1c24" stroke="#7ff0b2" stroke-width="1.5"/>
+  <text x="587" y="98" fill="#7ff0b2" font-family="system-ui, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Permission Bits</text>
+  <text x="587" y="142" fill="#e8e8ee" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">- rwx r-x r--</text>
+  <text x="485" y="182" fill="#a26d9c" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Owner (7)</text>
+  <text x="587" y="182" fill="#7ff0b2" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Group (5)</text>
+  <text x="690" y="182" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Others (4)</text>
+  <text x="587" y="220" fill="#9a99a3" font-family="monospace" font-size="12" text-anchor="middle">r = 4 (read) · w = 2 (write) · x = 1 (exec)</text>
+  <text x="587" y="246" fill="#9a99a3" font-family="monospace" font-size="12" text-anchor="middle">chmod 754 script.sh</text>
+</svg>

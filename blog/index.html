@@ -25,7 +25,7 @@
         <div class="blog-header">
             <h1>blog</h1>
             <p>
-                notes on getting started with cybersecurity and learning one step at a time.
+                plain-english guides on networking, linux, vulnerabilities, and offensive security.
             </p>
         </div>
 
@@ -35,7 +35,7 @@
                 <div class="blog-search-wrap">
                     <i class="fas fa-search blog-search-icon" aria-hidden="true"></i>
                     <input type="search" id="blogSearch" class="blog-search-input"
-                        placeholder="search by keyword or #tag..." aria-label="Search blog posts by keyword or tag"
+                        placeholder="search by keyword" aria-label="Search blog posts by keyword"
                         autocomplete="off">
                     <button type="button" id="blogSearchClear" class="blog-search-clear" aria-label="Clear search"
                         hidden>×</button>
@@ -43,7 +43,7 @@
                 <div class="blog-tag-select-wrap">
                     <select id="blogTagSelect" class="blog-tag-select" aria-label="Filter posts by tag"></select>
                 </div>
-                <span id="blogCount" class="blog-count" aria-live="polite">10 posts</span>
+                <span id="blogCount" class="blog-count" aria-live="polite">14 posts</span>
             </div>
         </div>
 
@@ -51,69 +51,9 @@
         <div class="blog-list" id="blogList">
 
             <!-- BLOG ITEM -->
-            <a href="owasp-top-10/" class="blog-card" data-tags="websecurity,fundamentals">
+            <a href="how-to-become-a-penetration-tester/" class="blog-card" data-tags="offsec,career,pentesting,roadmap">
                 <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
-                    <span class="blog-read">9 min read</span>
-                </div>
-
-                <h2>
-                    owasp top 10, explained
-                </h2>
-                <p>
-                    a complete breakdown of A01 through A10—how each web
-                    security risk works in practice and how engineers fix it.
-                </p>
-                <div class="blog-card-tags">
-                    <span>#websecurity</span>
-                    <span>#fundamentals</span>
-                </div>
-            </a>
-
-            <!-- BLOG ITEM -->
-            <a href="cybersecurity-vulnerabilities/" class="blog-card" data-tags="websecurity,fundamentals">
-                <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
-                    <span class="blog-read">9 min read</span>
-                </div>
-
-                <h2>
-                    cyber security vulnerabilities
-                </h2>
-                <p>
-                    SQLi, XSS, IDOR, CSRF, SSRF, path traversal, RCE, and race
-                    conditions—root causes and primary defenses.
-                </p>
-                <div class="blog-card-tags">
-                    <span>#websecurity</span>
-                    <span>#fundamentals</span>
-                </div>
-            </a>
-
-            <!-- BLOG ITEM -->
-            <a href="how-to-do-bug-hunting/" class="blog-card" data-tags="websecurity,offsec">
-                <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
-                    <span class="blog-read">8 min read</span>
-                </div>
-
-                <h2>
-                    how to do bug hunting
-                </h2>
-                <p>
-                    reading scope, mapping the attack surface, hunting
-                    high-signal logic &amp; auth bugs, and writing clear PoC reports.
-                </p>
-                <div class="blog-card-tags">
-                    <span>#websecurity</span>
-                    <span>#offsec</span>
-                </div>
-            </a>
-
-            <!-- BLOG ITEM -->
-            <a href="how-to-become-a-penetration-tester/" class="blog-card" data-tags="offsec,career">
-                <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
+                    <span class="blog-date">december 26, 2026</span>
                     <span class="blog-read">9 min read</span>
                 </div>
 
@@ -127,92 +67,81 @@
                 <div class="blog-card-tags">
                     <span>#offsec</span>
                     <span>#career</span>
+                    <span>#pentesting</span>
+                    <span>#roadmap</span>
                 </div>
             </a>
 
             <!-- BLOG ITEM -->
-            <a href="cybersecurity-terminologies/" class="blog-card" data-tags="fundamentals">
+            <a href="how-to-do-bug-hunting/" class="blog-card" data-tags="websecurity,offsec,bugbounty,appsec">
                 <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
+                    <span class="blog-date">december 21, 2026</span>
                     <span class="blog-read">8 min read</span>
                 </div>
 
                 <h2>
-                    terminologies i need to understand for cybersecurity
+                    how to do bug hunting
                 </h2>
                 <p>
-                    clear definitions for vulnerability vs. exploit vs. risk,
-                    encoding vs. hashing vs. encryption, and red/blue team terms.
-                </p>
-                <div class="blog-card-tags">
-                    <span>#fundamentals</span>
-                </div>
-            </a>
-
-            <!-- BLOG ITEM -->
-            <a href="http-status-codes/" class="blog-card" data-tags="websecurity,networking">
-                <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
-                    <span class="blog-read">7 min read</span>
-                </div>
-
-                <h2>
-                    http status codes, explained
-                </h2>
-                <p>
-                    what 1xx, 2xx, 3xx, 4xx, and 5xx HTTP responses mean for
-                    debugging APIs, reading logs, and web security testing.
+                    reading scope, mapping the attack surface, hunting
+                    high-signal logic &amp; auth bugs, and writing clear PoC reports.
                 </p>
                 <div class="blog-card-tags">
                     <span>#websecurity</span>
-                    <span>#networking</span>
+                    <span>#offsec</span>
+                    <span>#bugbounty</span>
+                    <span>#appsec</span>
                 </div>
             </a>
 
             <!-- BLOG ITEM -->
-            <a href="protocols-explained/" class="blog-card" data-tags="networking,fundamentals">
+            <a href="owasp-top-10/" class="blog-card" data-tags="websecurity,appsec,fundamentals,cybersecurity">
                 <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
-                    <span class="blog-read">7 min read</span>
+                    <span class="blog-date">december 17, 2026</span>
+                    <span class="blog-read">9 min read</span>
                 </div>
 
                 <h2>
-                    protocols explained
+                    owasp top 10, explained
                 </h2>
                 <p>
-                    a plain-language guide to TCP, UDP, DNS, HTTP/HTTPS, SSH,
-                    and why encryption changes how safe those conversations are.
+                    a complete breakdown of A01 through A10—how each web
+                    security risk works in practice and how engineers fix it.
                 </p>
                 <div class="blog-card-tags">
-                    <span>#networking</span>
+                    <span>#websecurity</span>
+                    <span>#appsec</span>
                     <span>#fundamentals</span>
+                    <span>#cybersecurity</span>
                 </div>
             </a>
 
             <!-- BLOG ITEM -->
-            <a href="networking-basics/" class="blog-card" data-tags="networking,fundamentals">
+            <a href="cybersecurity-vulnerabilities/" class="blog-card" data-tags="websecurity,appsec,fundamentals,offsec">
                 <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
-                    <span class="blog-read">7 min read</span>
+                    <span class="blog-date">december 12, 2026</span>
+                    <span class="blog-read">9 min read</span>
                 </div>
 
                 <h2>
-                    networking basics
+                    cyber security vulnerabilities
                 </h2>
                 <p>
-                    how IP addresses, ports, DNS, routers, and packets work
-                    together to move data across local networks and the internet.
+                    SQLi, XSS, IDOR, CSRF, SSRF, path traversal, RCE, and race
+                    conditions—root causes and primary defenses.
                 </p>
                 <div class="blog-card-tags">
-                    <span>#networking</span>
+                    <span>#websecurity</span>
+                    <span>#appsec</span>
                     <span>#fundamentals</span>
+                    <span>#offsec</span>
                 </div>
             </a>
 
             <!-- BLOG ITEM -->
-            <a href="malware-explained/" class="blog-card" data-tags="malware,fundamentals">
+            <a href="malware-explained/" class="blog-card" data-tags="malware,fundamentals,cybersecurity,defence">
                 <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
+                    <span class="blog-date">december 8, 2026</span>
                     <span class="blog-read">10 min read</span>
                 </div>
 
@@ -226,13 +155,191 @@
                 <div class="blog-card-tags">
                     <span>#malware</span>
                     <span>#fundamentals</span>
+                    <span>#cybersecurity</span>
+                    <span>#defence</span>
                 </div>
             </a>
 
             <!-- BLOG ITEM -->
-            <a href="cybersecurity-basics/" class="blog-card" data-tags="fundamentals,career">
+            <a href="set-up-your-hacking-lab/" class="blog-card" data-tags="offsec,homelab,fundamentals,linux">
                 <div class="blog-top">
-                    <span class="blog-date">december 2026</span>
+                    <span class="blog-date">december 3, 2026</span>
+                    <span class="blog-read">9 min read</span>
+                </div>
+
+                <h2>
+                    set up your hacking lab
+                </h2>
+                <p>
+                    hypervisors, safe network isolation, attacker and target VMs,
+                    and snapshot habits for practicing security legally.
+                </p>
+                <div class="blog-card-tags">
+                    <span>#offsec</span>
+                    <span>#homelab</span>
+                    <span>#fundamentals</span>
+                    <span>#linux</span>
+                </div>
+            </a>
+
+            <!-- BLOG ITEM -->
+            <a href="linux-explained/" class="blog-card" data-tags="linux,fundamentals,cybersecurity,cli">
+                <div class="blog-top">
+                    <span class="blog-date">november 28, 2026</span>
+                    <span class="blog-read">9 min read</span>
+                </div>
+
+                <h2>
+                    linux explained
+                </h2>
+                <p>
+                    the filesystem hierarchy, users and permissions, SUID, and
+                    essential terminal pipelines every security engineer uses daily.
+                </p>
+                <div class="blog-card-tags">
+                    <span>#linux</span>
+                    <span>#fundamentals</span>
+                    <span>#cybersecurity</span>
+                    <span>#cli</span>
+                </div>
+            </a>
+
+            <!-- BLOG ITEM -->
+            <a href="http-status-codes/" class="blog-card" data-tags="websecurity,networking,http,fundamentals">
+                <div class="blog-top">
+                    <span class="blog-date">november 23, 2026</span>
+                    <span class="blog-read">7 min read</span>
+                </div>
+
+                <h2>
+                    http status codes, explained
+                </h2>
+                <p>
+                    what 1xx, 2xx, 3xx, 4xx, and 5xx HTTP responses mean for
+                    debugging APIs, reading logs, and web security testing.
+                </p>
+                <div class="blog-card-tags">
+                    <span>#websecurity</span>
+                    <span>#networking</span>
+                    <span>#http</span>
+                    <span>#fundamentals</span>
+                </div>
+            </a>
+
+            <!-- BLOG ITEM -->
+            <a href="protocols-explained/" class="blog-card" data-tags="networking,protocols,fundamentals,cybersecurity">
+                <div class="blog-top">
+                    <span class="blog-date">november 18, 2026</span>
+                    <span class="blog-read">7 min read</span>
+                </div>
+
+                <h2>
+                    protocols explained
+                </h2>
+                <p>
+                    a plain-language guide to TCP, UDP, DNS, HTTP/HTTPS, SSH,
+                    and why encryption changes how safe those conversations are.
+                </p>
+                <div class="blog-card-tags">
+                    <span>#networking</span>
+                    <span>#protocols</span>
+                    <span>#fundamentals</span>
+                    <span>#cybersecurity</span>
+                </div>
+            </a>
+
+            <!-- BLOG ITEM -->
+            <a href="master-networking-first/" class="blog-card" data-tags="networking,fundamentals,cybersecurity,roadmap">
+                <div class="blog-top">
+                    <span class="blog-date">november 13, 2026</span>
+                    <span class="blog-read">7 min read</span>
+                </div>
+
+                <h2>
+                    if you want to master cybersec, master networking first
+                </h2>
+                <p>
+                    why every attack, defense, and packet investigation depends on
+                    networking—and the five core pillars to learn first.
+                </p>
+                <div class="blog-card-tags">
+                    <span>#networking</span>
+                    <span>#fundamentals</span>
+                    <span>#cybersecurity</span>
+                    <span>#roadmap</span>
+                </div>
+            </a>
+
+            <!-- BLOG ITEM -->
+            <a href="how-data-moves-across-the-internet/" class="blog-card" data-tags="networking,protocols,fundamentals,cybersecurity">
+                <div class="blog-top">
+                    <span class="blog-date">november 8, 2026</span>
+                    <span class="blog-read">8 min read</span>
+                </div>
+
+                <h2>
+                    how data actually moves across the internet
+                </h2>
+                <p>
+                    the end-to-end journey of a request—from DNS and ARP to
+                    encapsulation, BGP routing, and TCP/TLS handshakes.
+                </p>
+                <div class="blog-card-tags">
+                    <span>#networking</span>
+                    <span>#protocols</span>
+                    <span>#fundamentals</span>
+                    <span>#cybersecurity</span>
+                </div>
+            </a>
+
+            <!-- BLOG ITEM -->
+            <a href="networking-basics/" class="blog-card" data-tags="networking,fundamentals,beginners,cybersecurity">
+                <div class="blog-top">
+                    <span class="blog-date">november 2, 2026</span>
+                    <span class="blog-read">7 min read</span>
+                </div>
+
+                <h2>
+                    networking basics
+                </h2>
+                <p>
+                    how IP addresses, ports, DNS, routers, and packets work
+                    together to move data across local networks and the internet.
+                </p>
+                <div class="blog-card-tags">
+                    <span>#networking</span>
+                    <span>#fundamentals</span>
+                    <span>#beginners</span>
+                    <span>#cybersecurity</span>
+                </div>
+            </a>
+
+            <!-- BLOG ITEM -->
+            <a href="cybersecurity-terminologies/" class="blog-card" data-tags="fundamentals,beginners,cybersecurity,glossary">
+                <div class="blog-top">
+                    <span class="blog-date">october 27, 2026</span>
+                    <span class="blog-read">8 min read</span>
+                </div>
+
+                <h2>
+                    terminologies i need to understand for cybersecurity
+                </h2>
+                <p>
+                    clear definitions for vulnerability vs. exploit vs. risk,
+                    encoding vs. hashing vs. encryption, and red/blue team terms.
+                </p>
+                <div class="blog-card-tags">
+                    <span>#fundamentals</span>
+                    <span>#beginners</span>
+                    <span>#cybersecurity</span>
+                    <span>#glossary</span>
+                </div>
+            </a>
+
+            <!-- BLOG ITEM -->
+            <a href="cybersecurity-basics/" class="blog-card" data-tags="fundamentals,beginners,career,roadmap">
+                <div class="blog-top">
+                    <span class="blog-date">october 20, 2026</span>
                     <span class="blog-read">8 min read</span>
                 </div>
 
@@ -245,7 +352,9 @@
                 </p>
                 <div class="blog-card-tags">
                     <span>#fundamentals</span>
+                    <span>#beginners</span>
                     <span>#career</span>
+                    <span>#roadmap</span>
                 </div>
             </a>
         </div>

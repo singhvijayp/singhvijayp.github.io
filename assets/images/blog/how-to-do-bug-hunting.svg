@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320">
+  <rect width="800" height="320" rx="12" fill="#141419"/>
+  <text x="400" y="38" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Practical Bug Bounty Hunting Workflow</text>
+  <rect x="35" y="80" width="165" height="155" rx="10" fill="#1c1c24" stroke="#a26d9c" stroke-width="1.5"/>
+  <text x="117" y="112" fill="#a26d9c" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">1. READ SCOPE</text>
+  <text x="117" y="144" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">In-scope domains</text>
+  <text x="117" y="164" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Excluded bugs</text>
+  <text x="117" y="184" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Rate limits &amp; rules</text>
+  <line x1="200" y1="157" x2="220" y2="157" stroke="#7ff0b2" stroke-width="2"/>
+  <rect x="220" y="80" width="165" height="155" rx="10" fill="#1c1c24" stroke="#a26d9c" stroke-width="1.5"/>
+  <text x="302" y="112" fill="#a26d9c" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">2. MAP THE APP</text>
+  <text x="302" y="144" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Use app normally</text>
+  <text x="302" y="164" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Proxy via Burp</text>
+  <text x="302" y="184" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Note roles &amp; APIs</text>
+  <line x1="385" y1="157" x2="405" y2="157" stroke="#7ff0b2" stroke-width="2"/>
+  <rect x="405" y="80" width="165" height="155" rx="10" fill="#1c1c24" stroke="#a26d9c" stroke-width="1.5"/>
+  <text x="487" y="112" fill="#a26d9c" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">3. HUNT LOGIC</text>
+  <text x="487" y="144" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">IDOR &amp; auth checks</text>
+  <text x="487" y="164" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Price/role tampering</text>
+  <text x="487" y="184" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">2-account testing</text>
+  <line x1="570" y1="157" x2="590" y2="157" stroke="#7ff0b2" stroke-width="2"/>
+  <rect x="590" y="80" width="175" height="155" rx="10" fill="#1c1c24" stroke="#7ff0b2" stroke-width="1.5"/>
+  <text x="677" y="112" fill="#7ff0b2" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle">4. REPORT PoC</text>
+  <text x="677" y="144" fill="#e8e8ee" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Clear repro steps</text>
+  <text x="677" y="164" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Real impact</text>
+  <text x="677" y="184" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Fix suggestion</text>
+  <text x="400" y="280" fill="#9a99a3" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">Two test accounts (User A &amp; User B) uncover more valid bugs than automated scanners.</text>
+</svg>

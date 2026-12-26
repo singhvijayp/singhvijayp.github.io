@@ -20,7 +20,7 @@
 
     <article class="post-wrapper">
         <div class="post-meta">
-            <span>december 2026</span>
+            <span>november 23, 2026</span>
             <span>7 min read</span>
         </div>
 
@@ -32,7 +32,18 @@
         </p>
 
         <div class="post-content">
+            <figure class="post-figure">
+                <img src="/assets/images/blog/http-status-codes.svg" alt="Chart of the five HTTP status code families from 1xx Informational to 5xx Server Error" loading="lazy">
+                <figcaption>quick mental model: 2xx = worked, 3xx = go elsewhere, 4xx = client mistake, 5xx = server broke.</figcaption>
+            </figure>
+
             <h2>the five status code classes</h2>
+            <p>
+                <strong>example:</strong> imagine ordering coffee at a counter. <code>200 OK</code> means here is your
+                coffee; <code>302 Found</code> means go to the pickup counter instead; <code>401 Unauthorized</code>
+                means show your ID first; and <code>500 Internal Server Error</code> means the espresso machine just
+                broke.
+            </p>
             <ul>
                 <li><strong>1xx (Informational)</strong> — request received, continuing process.</li>
                 <li><strong>2xx (Success)</strong> — request was understood and accepted.</li>
@@ -206,8 +217,7 @@
     </article>
 
     <div class="quick-nav post-links">
-        <a href="/blog/">all posts</a>
-        <a href="/blog/protocols-explained/">protocols explained</a>
+        <a href="/blog/protocols-explained/">protocols</a>
         <a href="/blog/how-to-do-bug-hunting/">bug hunting</a>
     </div>
 

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Data Actually Moves Across the Internet | Vijay Pratap Singh</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <article class="post-wrapper">
+        <div class="post-meta">
+            <span>november 8, 2026</span>
+            <span>8 min read</span>
+        </div>
+
+        <h1 class="post-title">how data actually moves across the internet</h1>
+
+        <p class="post-intro">
+            you type a URL and hit enter—and milliseconds later a full page renders. under the hood, your request
+            passes through name resolution, encapsulation, local switching, global routing, and encrypted handshakes.
+        </p>
+
+        <div class="post-content">
+            <figure class="post-figure">
+                <img src="/assets/images/blog/how-data-moves-across-the-internet.svg" alt="Four-stage diagram of an HTTPS request: DNS and ARP, Encapsulation, BGP Routing, and TCP/TLS Handshakes" loading="lazy">
+                <figcaption>every web request goes through name resolution, layered encapsulation, routing hops, and handshakes.</figcaption>
+            </figure>
+
+            <h2>1. step one: finding the server (DNS &amp; ARP)</h2>
+            <p>
+                your browser cannot route packets to a domain name like <code>example.com</code>; it needs an IP
+                address. it checks local caches first (browser, OS, <code>/etc/hosts</code>), then asks your
+                configured <strong>DNS resolver</strong>. if uncached, the resolver queries root servers, TLD servers
+                (<code>.com</code>), and finally the domain's authoritative nameserver to return the IP.
+            </p>
+            <p>
+                next, your device checks whether that IP is on your local subnet. since it is external, your OS sends
+                packets to your <strong>default gateway</strong> (your router), using <strong>ARP</strong> (Address
+                Resolution Protocol) to learn the router's MAC address on the local LAN.
+            </p>
+
+            <h2>2. step two: encapsulation down the stack</h2>
+            <p>
+                as your request leaves the application, each layer wraps the payload with its own header—a process called
+                <strong>encapsulation</strong>:
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>layer</th>
+                        <th>unit</th>
+                        <th>what gets added</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>application</td>
+                        <td>data</td>
+                        <td>the HTTP request (method, path, headers, body)</td>
+                    </tr>
+                    <tr>
+                        <td>transport</td>
+                        <td>segment</td>
+                        <td>TCP source/destination ports, sequence numbers, flags</td>
+                    </tr>
+                    <tr>
+                        <td>network</td>
+                        <td>packet</td>
+                        <td>source and destination IP addresses, TTL</td>
+                    </tr>
+                    <tr>
+                        <td>data link</td>
+                        <td>frame</td>
+                        <td>next-hop source and destination MAC addresses</td>
+                    </tr>
+                    <tr>
+                        <td>physical</td>
+                        <td>bits</td>
+                        <td>electrical signals, light pulses, or Wi-Fi radio waves</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>3. step three: hopping across routers &amp; networks</h2>
+            <p>
+                your home router strips the local Ethernet/Wi-Fi frame, reads the destination IP, replaces your private
+                IP with your public IP via <strong>NAT</strong>, and forwards the packet to your ISP. across the
+                internet backbone, routers use <strong>BGP (Border Gateway Protocol)</strong> to decide which
+                autonomous system (AS) gets the packet closer to its destination.
+            </p>
+            <p>
+                at every hop, the MAC addresses change to match the next link, while the source and destination IPs
+                (post-NAT) stay the same. each router also decrements the packet's <strong>TTL (Time To Live)</strong>
+                so misrouted packets cannot loop forever.
+            </p>
+
+            <blockquote>
+                IP addresses get a packet across the world; MAC addresses only get a frame to the very next hop.
+            </blockquote>
+
+            <h2>4. step four: TCP, TLS, and the HTTP response</h2>
+            <p>
+                before any HTTP data is sent over HTTPS, two handshakes happen:
+            </p>
+            <ol>
+                <li><strong>TCP 3-way handshake:</strong> <code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code> opens a reliable connection on port 443.</li>
+                <li><strong>TLS handshake:</strong> client and server agree on a cipher suite, the server presents its certificate, and both derive shared session keys.</li>
+                <li><strong>HTTP exchange:</strong> your encrypted <code>GET /</code> request travels to the server, which sends back a status code, headers, and HTML/JSON payload.</li>
+            </ol>
+
+            <h2>5. why this matters for security</h2>
+            <p>
+                every step in this journey has a security surface: DNS spoofing, ARP poisoning on local networks,
+                unencrypted HTTP interception, BGP hijacking, and misconfigured TLS. next, dive into
+                <a href="/blog/protocols-explained/">protocols explained</a> to see how each protocol behaves in detail.
+            </p>
+        </div>
+
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#networking</span>
+                <span>#fundamentals</span>
+                <span>#internet</span>
+            </div>
+        </div>
+    </article>
+
+    <div class="quick-nav post-links">
+        <a href="/blog/networking-basics/">network basics</a>
+        <a href="/blog/protocols-explained/">protocols</a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

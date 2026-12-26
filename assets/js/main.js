@@ -3,19 +3,66 @@
 // =========================
 const themeIcon = document.querySelector('.theme-icon');
 if (themeIcon) {
-    try {
-        if (localStorage.getItem('theme') === 'light') {
-            document.body.classList.add('light');
-            themeIcon.innerHTML = '<i class="fas fa-sun"></i>';
-        }
-    } catch (e) { /* storage unavailable */ }
-    themeIcon.addEventListener('click', () => {
-        document.body.classList.toggle('light');
-        const isLight = document.body.classList.contains('light');
-        try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) { /* storage unavailable */ }
+    const syncThemeIcon = (isLight) => {
         themeIcon.innerHTML = isLight
             ? '<i class="fas fa-sun"></i>'
             : '<i class="fas fa-moon"></i>';
+        themeIcon.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    };
+
+    try {
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light');
+            syncThemeIcon(true);
+        } else {
+            syncThemeIcon(false);
+        }
+    } catch (e) { /* storage unavailable */ }
+
+    const applyThemeToggle = () => {
+        document.body.classList.toggle('light');
+        const isLight = document.body.classList.contains('light');
+        try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) { /* storage unavailable */ }
+        syncThemeIcon(isLight);
+        themeIcon.classList.remove('is-toggling');
+        void themeIcon.offsetWidth;
+        themeIcon.classList.add('is-toggling');
+    };
+
+    themeIcon.addEventListener('click', () => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!document.startViewTransition || reducedMotion) {
+            applyThemeToggle();
+            return;
+        }
+
+        const rect = themeIcon.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const endRadius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+        );
+
+        const transition = document.startViewTransition(() => {
+            applyThemeToggle();
+        });
+
+        transition.ready.then(() => {
+            document.documentElement.animate(
+                {
+                    clipPath: [
+                        `circle(0px at ${x}px ${y}px)`,
+                        `circle(${endRadius}px at ${x}px ${y}px)`
+                    ]
+                },
+                {
+                    duration: 460,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    pseudoElement: '::view-transition-new(root)'
+                }
+            );
+        }).catch(() => { /* ignore aborted transition */ });
     });
 }
 
@@ -243,7 +290,7 @@ if (blogSearch && blogList) {
     if (blogTagSelect) {
         const allOpt = document.createElement('option');
         allOpt.value = 'all';
-        allOpt.textContent = 'all tags';
+        allOpt.textContent = `all tags (${cardData.length})`;
         blogTagSelect.appendChild(allOpt);
         sortedEntries.forEach(([tag, count]) => {
             const opt = document.createElement('option');
@@ -274,6 +321,18 @@ if (blogSearch && blogList) {
 
         blogTagsEl.appendChild(makeChip('all', 'all'));
         sortedEntries.forEach(([tag]) => blogTagsEl.appendChild(makeChip(`#${tag}`, tag)));
+    }
+
+    const urlTag = (new URLSearchParams(window.location.search).get('tag') || '')
+        .trim()
+        .toLowerCase()
+        .replace(/^#/, '');
+    if (urlTag) {
+        if (counts.has(urlTag)) {
+            activeTag = urlTag;
+        } else {
+            blogSearch.value = urlTag;
+        }
     }
 
     // Live-index any future post cards automatically when served over http(s)
@@ -324,6 +383,60 @@ if (blogSearch && blogList) {
     });
 
     applyFilter();
+}
+
+// =========================
+// POST FOOTER TAGS -> BLOG SEARCH
+// =========================
+document.querySelectorAll('.post-tags span').forEach(span => {
+    const raw = (span.textContent || '').trim();
+    const tag = raw.replace(/^#/, '').toLowerCase();
+    if (!tag) return;
+    const link = document.createElement('a');
+    link.href = `/blog/?tag=${encodeURIComponent(tag)}`;
+    link.textContent = raw;
+    span.replaceWith(link);
+});
+
+// =========================
+// RANDOM TWO POSTS IN POST FOOTER
+// =========================
+const postLinksNav = document.querySelector('.quick-nav.post-links');
+if (postLinksNav) {
+    const allBlogPosts = [
+        { href: '/blog/cybersecurity-basics/', title: 'getting started' },
+        { href: '/blog/cybersecurity-terminologies/', title: 'terminologies' },
+        { href: '/blog/networking-basics/', title: 'network basics' },
+        { href: '/blog/how-data-moves-across-the-internet/', title: 'internet data' },
+        { href: '/blog/master-networking-first/', title: 'networking 1st' },
+        { href: '/blog/protocols-explained/', title: 'protocols' },
+        { href: '/blog/http-status-codes/', title: 'http codes' },
+        { href: '/blog/linux-explained/', title: 'linux explained' },
+        { href: '/blog/set-up-your-hacking-lab/', title: 'hacking lab' },
+        { href: '/blog/malware-explained/', title: 'malware guide' },
+        { href: '/blog/cybersecurity-vulnerabilities/', title: 'vulnerabilities' },
+        { href: '/blog/owasp-top-10/', title: 'owasp top 10' },
+        { href: '/blog/how-to-do-bug-hunting/', title: 'bug hunting' },
+        { href: '/blog/how-to-become-a-penetration-tester/', title: 'pentesting' }
+    ];
+    const currentPath = window.location.pathname.endsWith('/')
+        ? window.location.pathname
+        : `${window.location.pathname}/`;
+    const candidates = allBlogPosts.filter(p => p.href !== currentPath);
+    for (let i = candidates.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    const picks = candidates.slice(0, 2);
+    if (picks.length === 2) {
+        postLinksNav.innerHTML = '';
+        picks.forEach(post => {
+            const a = document.createElement('a');
+            a.href = post.href;
+            a.textContent = post.title;
+            postLinksNav.appendChild(a);
+        });
+    }
 }
 // =========================
 // ABOUT PHOTO TOGGLE
