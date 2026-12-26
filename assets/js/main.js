@@ -397,6 +397,17 @@ document.querySelectorAll('.post-tags span').forEach(span => {
     link.textContent = raw;
     span.replaceWith(link);
 });
+
+// =========================
+// RESPONSIVE POST TABLES
+// =========================
+document.querySelectorAll('.post-content table').forEach(table => {
+    if (table.parentElement?.classList.contains('post-table-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'post-table-wrap';
+    table.parentNode.insertBefore(wrap, table);
+    wrap.appendChild(table);
+});
 // =========================
 // ABOUT PHOTO TOGGLE
 // =========================
