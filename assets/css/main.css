@@ -3056,18 +3056,20 @@ body.malware-page {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 1rem;
-    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
 }
 
 .experience-top h2 {
     margin: 0;
+    min-width: 0;
     font-size: 1.2rem;
     font-weight: 600;
     letter-spacing: -0.02em;
 }
 
 .experience-years {
+    flex-shrink: 0;
     font-family: 'Lexend', sans-serif;
     color: var(--muted2);
     font-size: 0.82rem;
@@ -3122,17 +3124,15 @@ body.malware-page {
     }
 
     .experience-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.25rem;
+        gap: 0.5rem;
     }
 
     .experience-top h2 {
-        font-size: 1.12rem;
+        font-size: 0.98rem;
     }
 
     .experience-years {
-        font-size: 0.78rem;
+        font-size: 0.72rem;
     }
 }
 
