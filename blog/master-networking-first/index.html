@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>If You Want to Master Cybersec, Master Networking First</title>
+    <title>If You Want to Master Cybersecurity, Master Networking First</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
@@ -21,14 +21,15 @@
     <article class="post-wrapper">
         <div class="post-meta">
             <span>november 13, 2026</span>
-            <span>7 min read</span>
+            <span>4 min read</span>
         </div>
 
-        <h1 class="post-title">if you want to master cybersec, master networking first</h1>
+        <h1 class="post-title">if you want to master cybersecurity, master networking first</h1>
 
         <p class="post-intro">
-            many beginners jump straight into exploit tools and bug bounty checklists—and immediately hit a wall.
-            almost every attack, defense, and investigation in cybersecurity happens over a network.
+            before you can secure a system, you need to understand how systems communicate. explore seven essential
+            networking concepts every aspiring cybersecurity professional should understand, from UDP and ICMP to DNS and
+            HTTP.
         </p>
 
         <div class="post-content">
@@ -37,56 +38,157 @@
                 <figcaption>offensive, defensive, and cloud security all sit on top of the same networking fundamentals.</figcaption>
             </figure>
 
-            <h2>1. why skipping networking slows everything down</h2>
             <p>
-                running a scanner without understanding TCP/IP is like driving without knowing how traffic signals
-                work. when a payload fails to connect back, a firewall drops a packet, or a DNS lookup resolves to an
-                internal address, tool output makes no sense unless you understand what is happening on the wire.
+                Every vulnerability, every exploit, every packet capture, and almost every network-based attack eventually
+                connects back to networking fundamentals. How can you identify suspicious traffic if you don't
+                understand normal traffic? How can you investigate a web request if you don't know how HTTP works?
             </p>
             <p>
-                <strong>example:</strong> if your reverse shell works inside your home lab but fails on a cloud target,
-                the reason is usually outbound firewall rules or NAT—something you only spot quickly if you understand
-                ports and routing.
+                Networking isn't just theory—it's where attackers observe, analyze, and identify potential entry points,
+                and where defenders learn to detect and stop them. Here are seven essential networking concepts that
+                quietly power the internet.
+            </p>
+
+            <h2>1. UDP (User Datagram Protocol)</h2>
+            <p><strong>No handshake. No delivery guarantee. Just speed.</strong></p>
+            <p>
+                UDP is a connectionless transport protocol that sends data without establishing a connection before
+                transmission. Unlike TCP, it doesn't guarantee delivery, ordering, or retransmission of lost packets,
+                making it lightweight for online gaming, live streaming, voice/video calls, DNS queries, and DHCP.
             </p>
             <p>
-                security concepts are layered directly on top of networking:
+                <strong>Cybersecurity perspective:</strong> UDP scanning can reveal services missed by TCP scans alone.
+                Security professionals use tools such as Nmap to identify exposed UDP services and investigate risks.
+            </p>
+
+            <h2>2. ICMP (Internet Control Message Protocol)</h2>
+            <p>
+                Ever used <code>ping</code> to check whether a server is reachable? That's ICMP—a network-layer protocol
+                for diagnostics, error reporting, and troubleshooting:
             </p>
             <ul>
-                <li><strong>reconnaissance:</strong> port scanning, banner grabbing, and subdomain enumeration are just structured network queries.</li>
-                <li><strong>exploitation:</strong> reverse shells, SSRF, and man-in-the-middle attacks rely on routing, NAT, ports, and protocol behavior.</li>
-                <li><strong>blue team &amp; SOC:</strong> reading firewall rules, analyzing PCAPs, and spotting C2 beacons require knowing what normal traffic looks like.</li>
+                <li><strong>Ping:</strong> Tests reachability using Echo Request and Echo Reply.</li>
+                <li><strong>Traceroute:</strong> Uses network responses to identify the path packets take.</li>
+                <li><strong>Destination Unreachable &amp; Time Exceeded:</strong> Reports unreachable destinations or expired TTLs.</li>
             </ul>
+            <p>
+                <strong>Cybersecurity perspective:</strong> ICMP sweeps help identify active hosts during
+                reconnaissance, and ICMP can also be abused for covert communication (ICMP tunneling).
+            </p>
 
-            <blockquote>
-                you cannot reliably spot malicious traffic if you have never studied what normal traffic looks like.
-            </blockquote>
+            <h2>3. Domain Names</h2>
+            <p>
+                Instead of memorizing numerical IP addresses, users enter human-readable domain names like
+                <code>google.com</code>, <code>github.com</code>, or <code>example.com</code>.
+            </p>
+            <p>
+                <strong>Cybersecurity perspective:</strong> Security professionals investigate domain ownership,
+                subdomains, DNS records, and related infrastructure during reconnaissance to map internet-facing assets.
+            </p>
 
-            <h2>2. the five networking pillars to master first</h2>
+            <h2>4. DNS (Domain Name System)</h2>
+            <p>DNS is a distributed naming system that translates domain names into IP addresses:</p>
             <ol>
-                <li><strong>IP addressing &amp; subnetting:</strong> private vs. public IPs, CIDR notation (<code>/24</code>, <code>/16</code>), default gateways, and NAT.</li>
-                <li><strong>ports &amp; transport protocols:</strong> how TCP differs from UDP, why the 3-way handshake matters, and what common ports (22, 53, 80, 443, 445, 3389) expose.</li>
-                <li><strong>DNS:</strong> how domain names turn into IP addresses, record types (<code>A</code>, <code>AAAA</code>, <code>CNAME</code>, <code>MX</code>, <code>TXT</code>), and why DNS is abused for exfiltration.</li>
-                <li><strong>HTTP &amp; TLS:</strong> headers, cookies, status codes, redirects, and how TLS certificates verify identity and encrypt traffic.</li>
-                <li><strong>packet inspection:</strong> capturing live traffic with Wireshark or <code>tcpdump</code> to see protocols in action instead of memorizing diagrams.</li>
+                <li>You enter a domain name in your browser.</li>
+                <li>Your system checks local DNS information such as its cache.</li>
+                <li>If necessary, it queries a recursive DNS resolver.</li>
+                <li>The resolver contacts DNS root, top-level domain, and authoritative name servers.</li>
+                <li>It obtains the required DNS record and returns the result so your browser can connect.</li>
             </ol>
-
-            <h2>3. how to practice networking the practical way</h2>
             <p>
-                you do not need a rack of enterprise routers to learn this. use your own machine to inspect active
-                connections, trace routes, and read real packets:
+                <strong>Cybersecurity perspective:</strong> Common DNS threats include <em>DNS Spoofing</em> (false
+                responses), <em>DNS Cache Poisoning</em> (corrupting cached data), <em>DNS Tunneling</em> (carrying
+                data via DNS), and <em>DNS Hijacking</em> (unauthorised redirection).
             </p>
-            <ul>
-                <li>run <code>ip a</code> (or <code>ipconfig</code>) and identify your local IP, subnet mask, and default gateway.</li>
-                <li>use <code>dig</code> or <code>nslookup</code> to trace how a domain resolves.</li>
-                <li>capture 30 seconds of browsing in Wireshark and filter by <code>dns</code>, <code>tcp.port == 443</code>, or <code>http</code>.</li>
-            </ul>
 
-            <h2>4. where to go from here</h2>
+            <h2>5. What Is a DNS Zone File?</h2>
+            <p>A DNS zone file is a structured text file containing authoritative DNS records for a particular DNS zone:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Record</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>A</code> / <code>AAAA</code></td>
+                        <td>Maps a hostname to an IPv4 / IPv6 address</td>
+                    </tr>
+                    <tr>
+                        <td><code>MX</code></td>
+                        <td>Specifies mail servers</td>
+                    </tr>
+                    <tr>
+                        <td><code>CNAME</code></td>
+                        <td>Creates an alias for another hostname</td>
+                    </tr>
+                    <tr>
+                        <td><code>NS</code></td>
+                        <td>Identifies authoritative name servers</td>
+                    </tr>
+                    <tr>
+                        <td><code>TXT</code></td>
+                        <td>Stores text info (domain verification &amp; email security)</td>
+                    </tr>
+                    <tr>
+                        <td><code>SOA</code></td>
+                        <td>Contains administrative information about a DNS zone</td>
+                    </tr>
+                </tbody>
+            </table>
             <p>
-                start with <a href="/blog/networking-basics/">networking basics</a> to get comfortable with IPs, ports,
-                and routers, then follow <a href="/blog/how-data-moves-across-the-internet/">how data actually moves
-                across the internet</a> and <a href="/blog/protocols-explained/">protocols explained</a>.
+                <strong>Cybersecurity perspective:</strong> Misconfigured DNS servers, exposed zone files, and
+                unauthorised zone transfers can disclose internal infrastructure details; DNS servers should restrict
+                zone transfers to authorised secondary servers.
             </p>
+
+            <h2>6. HTTP Request</h2>
+            <p>
+                An HTTP request is a message sent by a client to a server containing a <strong>Method</strong>,
+                <strong>URL/path</strong>, <strong>Headers</strong>, and an optional <strong>Body</strong>
+                (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>,
+                <code>HEAD</code>).
+            </p>
+            <pre><code>GET /index.html HTTP/1.1
+Host: example.com
+User-Agent: Mozilla/5.0
+Accept: text/html</code></pre>
+            <p>
+                <strong>Cybersecurity perspective:</strong> Security researchers inspect HTTP requests (often with Burp
+                Suite in authorised environments) to identify <a href="/blog/cybersecurity-vulnerabilities/">SQL
+                Injection, XSS, IDOR</a>, authentication/authorisation flaws, and improper input validation.
+            </p>
+
+            <h2>7. HTTP Response</h2>
+            <p>
+                After receiving a request, the server sends back an HTTP response with a status code, headers, and an
+                optional body (see <a href="/blog/http-status-codes/">HTTP status codes, explained</a>):
+            </p>
+            <pre><code>HTTP/1.1 200 OK
+Content-Type: text/html
+Server: ExampleServer
+
+&lt;html&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Welcome!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p>
+                <strong>Cybersecurity perspective:</strong> Security professionals examine status codes, unexpected
+                errors, response headers, cookie attributes (<code>HttpOnly</code>, <code>Secure</code>,
+                <code>SameSite</code>), unintended information disclosure, and response differences that may reveal
+                access-control issues.
+            </p>
+
+            <h2>Final Thoughts</h2>
+            <p>
+                Networking is not something you study only for exams, certifications, or interviews—it's the foundation
+                behind almost every security assessment. Once your fundamentals are strong, advanced concepts stop
+                feeling complicated and start making logical sense.
+            </p>
+            <blockquote>You cannot secure what you don't understand. And you cannot understand the internet without understanding networking.</blockquote>
+            <p><em>Secure Today. Safe Tomorrow.</em></p>
         </div>
 
         <div class="post-footer">
@@ -94,6 +196,7 @@
                 <span>#networking</span>
                 <span>#fundamentals</span>
                 <span>#cybersecurity</span>
+                <span>#roadmap</span>
             </div>
         </div>
     </article>

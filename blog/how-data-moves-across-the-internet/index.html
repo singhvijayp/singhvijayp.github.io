@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How Data Actually Moves Across the Internet</title>
+    <title>Networking Deep Dive: How Data Actually Moves Across the Internet</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
@@ -21,14 +21,14 @@
     <article class="post-wrapper">
         <div class="post-meta">
             <span>november 8, 2026</span>
-            <span>8 min read</span>
+            <span>5 min read</span>
         </div>
 
-        <h1 class="post-title">how data actually moves across the internet</h1>
+        <h1 class="post-title">networking deep dive: how data actually moves across the internet</h1>
 
         <p class="post-intro">
-            you type a URL and hit enter—and milliseconds later a full page renders. under the hood, your request
-            passes through name resolution, encapsulation, local switching, global routing, and encrypted handshakes.
+            you understand what a network is and that devices communicate—but what actually happens behind the scenes?
+            let's break down the OSI and TCP/IP models, TCP handshakes, connection termination, and TCP flags.
         </p>
 
         <div class="post-content">
@@ -37,101 +37,219 @@
                 <figcaption>every web request goes through name resolution, layered encapsulation, routing hops, and handshakes.</figcaption>
             </figure>
 
-            <h2>1. step one: finding the server (DNS &amp; ARP)</h2>
             <p>
-                your browser cannot route packets to a domain name like <code>example.com</code>; it needs an IP
-                address. it checks local caches first (browser, OS, <code>/etc/hosts</code>), then asks your
-                configured <strong>DNS resolver</strong>. if uncached, the resolver queries root servers, TLD servers
-                (<code>.com</code>), and finally the domain's authoritative nameserver to return the IP.
-            </p>
-            <p>
-                next, your device checks whether that IP is on your local subnet. since it is external, your OS sends
-                packets to your <strong>default gateway</strong> (your router), using <strong>ARP</strong> (Address
-                Resolution Protocol) to learn the router's MAC address on the local LAN.
+                How does a message travel from your phone to someone else's? What happens when you enter a website's
+                URL? How does a file reach another computer thousands of kilometres away? It might look like everything
+                happens instantly, but several protocols, processes, and network layers work together to make it
+                possible—and they are the foundation of how the modern internet operates.
             </p>
 
-            <h2>2. step two: encapsulation down the stack</h2>
+            <h2>The OSI Model — The Blueprint of Network Communication</h2>
             <p>
-                as your request leaves the application, each layer wraps the payload with its own header—a process called
-                <strong>encapsulation</strong>:
+                Building a reliable network isn't random. <strong>OSI (Open Systems Interconnection)</strong>, introduced
+                by ISO, is a conceptual framework explaining how different systems communicate regardless of their
+                hardware or software—much like putting a letter inside an addressed envelope for delivery and reversing
+                the process at the destination.
             </p>
+
+            <h3>The 7 Layers of the OSI Model</h3>
+            <p>Data moves down the layers on the sender's side, travels across the network, and moves back up on the receiver's side:</p>
+            <ul>
+                <li><strong>Layer 7 — Application:</strong> Closest to the end user; provides network services to applications (HTTP/HTTPS, SMTP, IMAP, DNS, FTP).</li>
+                <li><strong>Layer 6 — Presentation:</strong> Data representation, formatting, encoding, encryption, and compression (note: TLS provides encryption for modern apps, though it doesn't fit neatly into a single OSI layer).</li>
+                <li><strong>Layer 5 — Session:</strong> Manages communication sessions—establishing, maintaining, coordinating checkpoints, and terminating sessions.</li>
+                <li><strong>Layer 4 — Transport:</strong> End-to-end delivery between applications using <strong>TCP</strong> (reliable, ordered) and <strong>UDP</strong> (connectionless, lower overhead).</li>
+                <li><strong>Layer 3 — Network:</strong> Logical addressing (IP) and routing packets between different networks via routers.</li>
+                <li><strong>Layer 2 — Data Link:</strong> Local network communication via MAC addressing, frame creation, error detection, and switches.</li>
+                <li><strong>Layer 1 — Physical:</strong> Transmits raw binary bits through Ethernet cables, fibre-optic cables, radio waves, or electrical signals.</li>
+            </ul>
+
+            <h3>How to Remember the OSI Layers</h3>
+            <p>A popular mnemonic is: <strong>Please Do Not Throw Sausage Pizza Away</strong></p>
             <table>
                 <thead>
                     <tr>
-                        <th>layer</th>
-                        <th>unit</th>
-                        <th>what gets added</th>
+                        <th>Layer</th>
+                        <th>Name</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>application</td>
-                        <td>data</td>
-                        <td>the HTTP request (method, path, headers, body)</td>
+                        <td>7</td>
+                        <td>Application</td>
                     </tr>
                     <tr>
-                        <td>transport</td>
-                        <td>segment</td>
-                        <td>TCP source/destination ports, sequence numbers, flags</td>
+                        <td>6</td>
+                        <td>Presentation</td>
                     </tr>
                     <tr>
-                        <td>network</td>
-                        <td>packet</td>
-                        <td>source and destination IP addresses, TTL</td>
+                        <td>5</td>
+                        <td>Session</td>
                     </tr>
                     <tr>
-                        <td>data link</td>
-                        <td>frame</td>
-                        <td>next-hop source and destination MAC addresses</td>
+                        <td>4</td>
+                        <td>Transport</td>
                     </tr>
                     <tr>
-                        <td>physical</td>
-                        <td>bits</td>
-                        <td>electrical signals, light pulses, or Wi-Fi radio waves</td>
+                        <td>3</td>
+                        <td>Network</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Data Link</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Physical</td>
                     </tr>
                 </tbody>
             </table>
 
-            <h2>3. step three: hopping across routers &amp; networks</h2>
+            <h2>The TCP/IP Model — The Internet's Real-World Rulebook</h2>
             <p>
-                your home router strips the local Ethernet/Wi-Fi frame, reads the destination IP, replaces your private
-                IP with your public IP via <strong>NAT</strong>, and forwards the packet to your ISP. across the
-                internet backbone, routers use <strong>BGP (Border Gateway Protocol)</strong> to decide which
-                autonomous system (AS) gets the packet closer to its destination.
-            </p>
-            <p>
-                at every hop, the MAC addresses change to match the next link, while the source and destination IPs
-                (post-NAT) stay the same. each router also decrements the packet's <strong>TTL (Time To Live)</strong>
-                so misrouted packets cannot loop forever.
-            </p>
-
-            <blockquote>
-                IP addresses get a packet across the world; MAC addresses only get a frame to the very next hop.
-            </blockquote>
-
-            <h2>4. step four: TCP, TLS, and the HTTP response</h2>
-            <p>
-                before any HTTP data is sent over HTTPS, two handshakes happen:
+                <strong>TCP/IP (Transmission Control Protocol/Internet Protocol)</strong> began with ARPANET research in
+                the 1970s and became the practical 4-layer architecture powering modern internet communication:
             </p>
             <ol>
-                <li><strong>TCP 3-way handshake:</strong> <code>SYN</code> → <code>SYN-ACK</code> → <code>ACK</code> opens a reliable connection on port 443.</li>
-                <li><strong>TLS handshake:</strong> client and server agree on a cipher suite, the server presents its certificate, and both derive shared session keys.</li>
-                <li><strong>HTTP exchange:</strong> your encrypted <code>GET /</code> request travels to the server, which sends back a status code, headers, and HTML/JSON payload.</li>
+                <li><strong>Application Layer:</strong> Combines OSI Application, Presentation, and Session layers (HTTP, HTTPS, DNS, SMTP, FTP).</li>
+                <li><strong>Transport Layer:</strong> Communication between applications on different devices using TCP and UDP.</li>
+                <li><strong>Internet Layer:</strong> Logical addressing and routing between networks via IP.</li>
+                <li><strong>Network Access Layer:</strong> Local network communication and physical transmission (covering OSI Data Link and Physical layers).</li>
             </ol>
+            <table>
+                <thead>
+                    <tr>
+                        <th>OSI Model</th>
+                        <th>TCP/IP Model</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>7 layers</td>
+                        <td>4 layers</td>
+                    </tr>
+                    <tr>
+                        <td>Conceptual reference model</td>
+                        <td>Practical protocol architecture</td>
+                    </tr>
+                    <tr>
+                        <td>Developed by ISO</td>
+                        <td>Developed through ARPANET and DoD research</td>
+                    </tr>
+                    <tr>
+                        <td>Helps understand network functions</td>
+                        <td>Describes the protocols used for internet communication</td>
+                    </tr>
+                </tbody>
+            </table>
+            <blockquote>OSI helps you understand networking, while TCP/IP explains the architecture behind real-world internet communication.</blockquote>
 
-            <h2>5. why this matters for security</h2>
+            <h2>TCP and the Three-Way Handshake</h2>
             <p>
-                every step in this journey has a security surface: DNS spoofing, ARP poisoning on local networks,
-                unencrypted HTTP interception, BGP hijacking, and misconfigured TLS. next, dive into
-                <a href="/blog/protocols-explained/">protocols explained</a> to see how each protocol behaves in detail.
+                Before exchanging application data over TCP, both devices establish a connection and agree on initial
+                sequence numbers through the <strong>Three-Way Handshake</strong>:
             </p>
+            <ol>
+                <li><strong>SYN (Synchronize):</strong> Client initiates the connection by sending a SYN packet with an initial sequence number.</li>
+                <li><strong>SYN-ACK (Synchronize Acknowledgment):</strong> Server acknowledges the client's sequence number and sends its own.</li>
+                <li><strong>ACK (Acknowledgment):</strong> Client acknowledges the server's sequence number, and data transfer begins.</li>
+            </ol>
+            <pre><code>        CLIENT                         SERVER
+          |                              |
+          | -------- SYN ------------->  |
+          | <------ SYN + ACK ---------  |
+          | -------- ACK ------------->  |
+          |    CONNECTION ESTABLISHED    |</code></pre>
+            <p>
+                <strong>Why does this matter in cybersecurity?</strong> In a <strong>SYN Flood attack</strong> (a type of
+                DoS attack), an attacker sends many SYN requests without completing the final ACK. The server reserves
+                resources waiting for incomplete connections until legitimate users struggle to connect.
+            </p>
+
+            <h2>TCP Session Termination — The Four-Way Handshake</h2>
+            <p>A normal TCP connection closes in four controlled steps (or abruptly with an <code>RST</code> packet):</p>
+            <ol>
+                <li><strong>FIN (Client):</strong> Client indicates it has finished sending data.</li>
+                <li><strong>ACK (Server):</strong> Server acknowledges the FIN (it may still have data to send).</li>
+                <li><strong>FIN (Server):</strong> Once finished sending remaining data, server sends its own FIN.</li>
+                <li><strong>ACK (Client):</strong> Client acknowledges the server's FIN, closing the connection.</li>
+            </ol>
+            <pre><code>        CLIENT                         SERVER
+          |                              |
+          | -------- FIN ------------->  |
+          | <-------- ACK ------------   |
+          | <-------- FIN ------------   |
+          | -------- ACK ------------->  |
+          |      CONNECTION CLOSED       |</code></pre>
+
+            <h2>TCP Flags — The Control Signals of Communication</h2>
+            <p>Every TCP segment header includes control flags that direct each stage of a connection:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Flag</th>
+                        <th>Full Form</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>SYN</code></td>
+                        <td>Synchronize</td>
+                        <td>Initiates a connection</td>
+                    </tr>
+                    <tr>
+                        <td><code>ACK</code></td>
+                        <td>Acknowledgment</td>
+                        <td>Acknowledges received data or connection info</td>
+                    </tr>
+                    <tr>
+                        <td><code>FIN</code></td>
+                        <td>Finish</td>
+                        <td>Gracefully terminates a connection</td>
+                    </tr>
+                    <tr>
+                        <td><code>RST</code></td>
+                        <td>Reset</td>
+                        <td>Abruptly resets a connection</td>
+                    </tr>
+                    <tr>
+                        <td><code>PSH</code></td>
+                        <td>Push</td>
+                        <td>Requests buffered data be passed to the application promptly</td>
+                    </tr>
+                    <tr>
+                        <td><code>URG</code></td>
+                        <td>Urgent</td>
+                        <td>Indicates the urgent pointer field is significant</td>
+                    </tr>
+                </tbody>
+            </table>
+            <ul>
+                <li>Multiple <code>SYN</code> packets without <code>ACK</code> may indicate a SYN Flood.</li>
+                <li>Unexpected <code>RST</code> packets may indicate abruptly terminated connections.</li>
+                <li>Unusual combinations of TCP flags may indicate scanning activity or suspicious traffic.</li>
+                <li>Tools like Wireshark let you inspect TCP headers, identify flags, and follow conversations for pentesting, network security, or SOC analysis.</li>
+            </ul>
+
+            <h2>Conclusion</h2>
+            <p>
+                The OSI Model gives us a structured way to understand how data moves through layers, TCP/IP explains the
+                architecture behind the internet, and handshakes and TCP flags show how connections are established,
+                controlled, and closed. From SYN Flood attacks and port scanning to packet analysis, understanding how
+                <a href="/blog/protocols-explained/">protocols</a> work helps you recognise how they can be misused and
+                how to defend against them.
+            </p>
+            <blockquote>Networking isn't just an IT concept. It's the language of the digital world.</blockquote>
+            <p><strong>Secure today. Stay ahead tomorrow.</strong></p>
         </div>
 
         <div class="post-footer">
             <div class="post-tags">
                 <span>#networking</span>
+                <span>#protocols</span>
                 <span>#fundamentals</span>
-                <span>#internet</span>
+                <span>#cybersecurity</span>
             </div>
         </div>
     </article>
