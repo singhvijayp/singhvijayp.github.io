@@ -21,125 +21,525 @@
     <article class="post-wrapper">
         <div class="post-meta">
             <span>october 20, 2026</span>
-            <span>8 min read</span>
+            <span>13 min read</span>
         </div>
 
         <h1 class="post-title">how to get started with cybersecurity</h1>
 
         <p class="post-intro">
-            cybersecurity looks massive from the outside—hundreds of tools, certifications, and buzzwords. you do not
-            need to learn all of it at once. build solid IT fundamentals first, practise in legal labs, and grow from
-            there.
+            This article is for anyone starting from scratch. No advanced technical knowledge required. We'll explore
+            what cybersecurity means, the different career paths available, what you should learn first, and how to
+            start practising without spending a fortune.
         </p>
 
         <div class="post-content">
             <figure class="post-figure">
-                <img src="/assets/images/blog/cybersecurity-basics.svg" alt="Cybersecurity learning roadmap showing four steps from core basics to specialization" loading="lazy">
-                <figcaption>a four-step path: build IT foundations first, practice in safe labs, then pick a specialty.</figcaption>
+                <img src="/assets/images/blog/cybersecurity-basics.jpg" alt="Hands typing on a laptop in a dark workspace" loading="lazy">
+                <figcaption>
+                    photo by <a href="https://unsplash.com/@keepcoding?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditShareLink" target="_blank" rel="noopener noreferrer">keepcoding</a> on <a href="https://unsplash.com/photos/man-in-black-jacket-using-computer-lVF2HLzjopw?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditShareLink" target="_blank" rel="noopener noreferrer">Unsplash</a>
+                </figcaption>
             </figure>
 
-            <h2>1. understand what cybersecurity actually protects</h2>
+            <p>Let's start with a simple question.</p>
             <p>
-                before touching a single security tool, understand the goal: protecting systems, networks, and data from
-                unauthorized access or disruption. nearly every security decision comes back to the <strong>CIA
-                    triad</strong>:
+                Have you ever wondered what happens when someone tries to hack your Instagram account? How does a bank
+                protect millions of transactions every day? Or how do companies prevent strangers from accessing their
+                private information?
             </p>
-            <ul>
-                <li><strong>confidentiality</strong> — only authorized people or services can read sensitive data (example: encrypting your bank password with HTTPS so Wi-Fi eavesdroppers only see scrambled bytes).</li>
-                <li><strong>integrity</strong> — data cannot be silently altered or tampered with (example: verifying a Linux ISO download with SHA-256 so you know nobody injected malware into it).</li>
-                <li><strong>availability</strong> — legitimate users can access systems when needed (example: keeping offline backups so ransomware cannot lock a hospital out of patient records).</li>
-            </ul>
-
-            <h2>2. build the three core prerequisites</h2>
+            <p>That's where cybersecurity comes in.</p>
             <p>
-                security is applied computing. trying to learn exploitation or defense without knowing how normal
-                systems work is like trying to fix an engine without knowing what a piston does. focus on three pillars:
+                If you've been curious about hacking, online security, or building a career in technology, chances are
+                you've already come across the word <em>cybersecurity</em>.
             </p>
-
-            <h3>networking</h3>
             <p>
-                learn how devices find each other and exchange data: IPv4/IPv6, private vs. public IPs, NAT, DNS, TCP
-                vs. UDP, ports, and HTTP/HTTPS. if you want a structured starting point, read
-                <a href="/blog/networking-basics/">networking basics</a> and
-                <a href="/blog/protocols-explained/">protocols explained</a>.
+                Maybe you've watched videos about ethical hacking, seen someone using Kali Linux, or heard about bug
+                bounty hunters earning money by discovering vulnerabilities.
             </p>
-
-            <h3>linux &amp; the command line</h3>
+            <p>It all looks exciting. But when you're a beginner, there's usually one question that gets in the way:</p>
+            <p><strong>Where do I actually start?</strong></p>
             <p>
-                most servers and security tools run on Linux. get comfortable navigating directories, reading files,
-                managing permissions (<code>chmod</code>, <code>chown</code>), inspecting processes (<code>ps</code>,
-                <code>top</code>), and checking network sockets (<code>ss -tulnp</code>).
+                The internet is filled with tutorials, tools, certifications, and roadmaps. Everyone seems to recommend
+                something different. It can get confusing before you've even written your first command.
             </p>
-
-            <h3>web &amp; scripting basics</h3>
+            <p>So let's take a step back.</p>
             <p>
-                learn how browsers talk to servers (requests, headers, cookies, sessions, JSON APIs) and pick up basic
-                scripting in Python or Bash so you can automate repetitive tasks and read code you encounter.
+                This article is for anyone starting from scratch. No advanced technical knowledge required. We'll
+                explore what cybersecurity means, the different career paths available, what you should learn first, and
+                how to start practising without spending a fortune.
             </p>
+            <p>Let's get into it.</p>
 
+            <h2>01. So, What Exactly Is Cybersecurity?</h2>
+            <p>
+                In simple terms, cybersecurity is the practice of protecting computers, networks, applications, and
+                digital information from cyberattacks, unauthorized access, damage, or theft.
+            </p>
+            <p>Think about your smartphone for a moment.</p>
+            <p>
+                It contains your photographs, personal conversations, banking applications, passwords, emails, and
+                probably a lot of other private information.
+            </p>
+            <p>Now imagine someone gaining access to all of it without your permission.</p>
+            <p>That's a cybersecurity problem.</p>
+            <p>
+                The same principle applies to businesses, hospitals, banks, government organizations, and even entire
+                countries. They all depend on digital systems, and those systems need protection.
+            </p>
+            <p>
+                Cybersecurity professionals work to identify weaknesses, prevent attacks, protect sensitive information,
+                and respond when something goes wrong.
+            </p>
+            <p>And here's something worth understanding early:</p>
             <blockquote>
-                learn how the system works first; use security tools to test your understanding, not replace it.
+                Cybersecurity isn't just about hacking. It's about understanding how technology works, identifying what
+                can go wrong, and knowing how to protect it.
             </blockquote>
 
-            <h2>3. pick one lane to explore first</h2>
+            <h3>The CIA Triad: Three Principles Behind Cybersecurity</h3>
             <p>
-                cybersecurity splits into several distinct tracks. you can always pivot later, but picking one starting
-                lane keeps you from burning out:
+                Before exploring anything advanced, there's one fundamental concept you should know: the CIA Triad.
             </p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>track</th>
-                        <th>focus</th>
-                        <th>good starting topics</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>web / appsec</td>
-                        <td>finding &amp; fixing web flaws</td>
-                        <td>HTTP, <a href="/blog/owasp-top-10/">OWASP Top 10</a>, Burp Suite</td>
-                    </tr>
-                    <tr>
-                        <td>blue team / soc</td>
-                        <td>monitoring, logs &amp; defense</td>
-                        <td>SIEM, Windows Event Logs, <a href="/blog/malware-explained/">malware types</a></td>
-                    </tr>
-                    <tr>
-                        <td>network / pentesting</td>
-                        <td>auditing hosts &amp; services</td>
-                        <td>Nmap, enumeration, privilege escalation</td>
-                    </tr>
-                    <tr>
-                        <td>dfir</td>
-                        <td>forensics &amp; incident response</td>
-                        <td>disk/memory artifacts, timeline analysis</td>
-                    </tr>
-                </tbody>
-            </table>
+            <p>No, we're not talking about the Central Intelligence Agency!</p>
+            <p>
+                CIA stands for Confidentiality, Integrity, and Availability. These three principles form the foundation
+                of information security.
+            </p>
+            <p><strong>1. Confidentiality – Keeping Information Private</strong></p>
+            <p>Imagine your banking password. You wouldn't want a stranger accessing it, right?</p>
+            <p>Confidentiality ensures that information is available only to people who have permission to access it.</p>
+            <p><strong>2. Integrity – Keeping Information Accurate</strong></p>
+            <p>Imagine transferring ₹5,000 to someone, but the transaction details are secretly modified to ₹50,000.</p>
+            <p>That's an integrity problem.</p>
+            <p>Integrity ensures that information remains accurate and isn't changed without authorization.</p>
+            <p><strong>3. Availability – Keeping Systems Accessible</strong></p>
+            <p>
+                Imagine trying to access your bank's website, only to discover that it's unavailable because of a
+                cyberattack.
+            </p>
+            <p>
+                Availability ensures that systems, applications, and information remain accessible whenever authorized
+                users need them.
+            </p>
+            <p>
+                These three principles might sound basic, but almost every cybersecurity concept you'll encounter
+                connects to at least one of them.
+            </p>
 
-            <h2>4. practise only in legal, dedicated labs</h2>
+            <h2>02. Cybersecurity Is Bigger Than You Think</h2>
+            <p>Here's something I wish more beginners understood:</p>
+            <p>You don't have to become an ethical hacker to work in cybersecurity.</p>
             <p>
-                never test techniques on websites or networks you do not own or have written authorization to test.
-                use purpose-built, legal platforms:
+                It's a massive field with several specializations. Some professionals protect networks, others
+                investigate cybercrime, while some spend their time finding vulnerabilities in applications.
             </p>
+            <p>Let's look at the major areas.</p>
+
+            <h3>Network Security</h3>
+            <p>Protecting how devices communicate.</p>
+            <p>
+                Every time you connect your laptop to Wi-Fi or visit a website, information travels across a network.
+            </p>
+            <p>Network security focuses on protecting that communication from unauthorized access and attacks.</p>
+            <p>You'll come across concepts and technologies such as:</p>
             <ul>
-                <li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Web Security Academy</a> — free, high-quality interactive web security labs.</li>
-                <li><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a> — guided beginner paths for Linux, networking, blue team, and pentesting.</li>
-                <li><a href="https://hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box</a> — realistic boxes and challenges once you know the basics.</li>
-                <li><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener noreferrer">OverTheWire Bandit</a> — the classic Linux command-line wargame.</li>
+                <li>Firewalls</li>
+                <li>VPNs</li>
+                <li>Network monitoring</li>
+                <li>Intrusion Detection Systems (IDS)</li>
+                <li>Intrusion Prevention Systems (IPS)</li>
             </ul>
 
-            <h2>5. document what you learn</h2>
+            <h3>Application Security</h3>
+            <p>Making software safer to use.</p>
             <p>
-                tutorials feel productive until you close the tab and forget everything. keep short notes in your own
-                words: what the concept is, how a vulnerability works, how you tested it in a lab, and how a developer
-                fixes it.
+                Every application is built using code, and sometimes that code contains security weaknesses.
             </p>
             <p>
-                a sustainable weekly loop looks like this: study one concept, test it in a sandboxed lab, write a
-                one-page note, and review it a week later. consistency beats intensity every time.
+                Application security focuses on discovering and fixing those weaknesses before attackers exploit them.
             </p>
+            <p>Some common vulnerabilities include:</p>
+            <ul>
+                <li>SQL Injection (SQLi)</li>
+                <li>Cross-Site Scripting (XSS)</li>
+                <li>Broken Authentication</li>
+                <li>Broken Access Control</li>
+            </ul>
+            <p>
+                If you're interested in web applications, bug bounty hunting, or finding security flaws in websites,
+                this is an interesting area to explore.
+            </p>
+
+            <h3>Cloud Security</h3>
+            <p>Protecting data and infrastructure in the cloud.</p>
+            <p>
+                Companies increasingly store information and run applications using cloud platforms instead of
+                maintaining everything on their own physical servers.
+            </p>
+            <p>
+                Platforms such as AWS, Microsoft Azure, and Google Cloud Platform (GCP) need proper security
+                configurations.
+            </p>
+            <p>
+                Cloud security focuses on protecting these environments, their users, applications, and stored data.
+            </p>
+
+            <h3>Ethical Hacking and Penetration Testing</h3>
+            <p>Finding weaknesses before malicious attackers do.</p>
+            <p>This is probably the area most people imagine when they hear the word hacking.</p>
+            <p>Ethical hackers are authorized to test systems and identify security vulnerabilities.</p>
+            <p>
+                Penetration testers go a step further by simulating attacks within an agreed scope to evaluate how
+                secure an organization really is.
+            </p>
+            <p>The objective isn't to cause damage. It's to find weaknesses and help fix them.</p>
+
+            <h3>Social Engineering</h3>
+            <p>When the target isn't a computer, but a human being.</p>
+            <p>Not every cyberattack requires sophisticated technology.</p>
+            <p>Sometimes, manipulating a person is enough.</p>
+            <p>
+                Think about receiving an email that looks exactly like a message from your bank, asking you to verify
+                your account through a suspicious link.
+            </p>
+            <p>That's phishing, a common form of social engineering.</p>
+            <p>Other examples include impersonation, fraudulent calls, and deceptive messages.</p>
+            <p>
+                It's a reminder that even the strongest technical security can be undermined by human mistakes.
+            </p>
+
+            <h3>Digital Forensics and Incident Response</h3>
+            <p>Investigating what happened after an attack.</p>
+            <p>Imagine a company discovers that someone has accessed its internal systems.</p>
+            <p>Who accessed them? How did they get in? What information was compromised?</p>
+            <p>Digital forensics and incident response professionals investigate these questions.</p>
+            <p>
+                They examine digital evidence, identify attack methods, investigate compromised systems, and help
+                organizations recover.
+            </p>
+            <p><strong>Which domain should you choose?</strong></p>
+            <p>
+                Don't worry about choosing immediately. Explore different areas, experiment with beginner-level
+                exercises, and see what genuinely interests you.
+            </p>
+            <p>Your interests will become clearer as your knowledge grows.</p>
+
+            <h2>03. Your Roadmap: From Complete Beginner to Cybersecurity Learner</h2>
+            <p>Now comes the important part.</p>
+            <p>
+                If I were starting cybersecurity today with absolutely no experience, this is the order I'd follow.
+            </p>
+            <p>
+                You don't need to learn everything in a month. You don't need to purchase expensive courses. And you
+                certainly don't need to install every hacking tool you find on YouTube.
+            </p>
+            <p>Build your foundation first.</p>
+
+            <h3>Step 1 – Understand How the Internet Works</h3>
+            <p>Before learning how to attack or protect a network, understand what a network actually is.</p>
+            <p>Think about what happens when you type <code>google.com</code> into your browser.</p>
+            <p>
+                Your device communicates with different systems, DNS helps translate the domain name into an IP
+                address, and network protocols help deliver the information you requested.
+            </p>
+            <p>There's a lot happening behind that simple action.</p>
+            <p>Start learning:</p>
+            <ul>
+                <li>What is an IP address?</li>
+                <li>What are public and private IP addresses?</li>
+                <li>What is DNS?</li>
+                <li>What are ports and protocols?</li>
+                <li>What is the difference between TCP and UDP?</li>
+                <li>How do HTTP and HTTPS work?</li>
+                <li>What are routers, switches, and firewalls?</li>
+                <li>What is subnetting?</li>
+            </ul>
+            <p>
+                <strong>Your first goal:</strong> Understand how devices communicate and how information travels across
+                the internet.
+            </p>
+            <p>
+                Don't rush through this stage. Networking will appear repeatedly throughout your cybersecurity journey.
+            </p>
+
+            <h3>Step 2 – Learn Linux and Get Comfortable With the Terminal</h3>
+            <p>
+                You've probably seen cybersecurity tutorials where someone uses a black terminal filled with commands.
+            </p>
+            <p>That's often a Linux environment.</p>
+            <p>
+                Linux is widely used in servers, cybersecurity tools, and security research. Learning it will make your
+                journey considerably easier.
+            </p>
+            <p>Start with simple things:</p>
+            <ul>
+                <li><code>pwd</code> – Find your current directory.</li>
+                <li><code>ls</code> – List files and folders.</li>
+                <li><code>cd</code> – Navigate between directories.</li>
+                <li><code>mkdir</code> – Create a directory.</li>
+                <li><code>touch</code> – Create a file.</li>
+                <li><code>cp</code> – Copy files.</li>
+                <li><code>mv</code> – Move or rename files.</li>
+                <li><code>rm</code> – Remove files.</li>
+                <li><code>whoami</code> – Display your current username.</li>
+            </ul>
+            <p>Don't just memorize commands. Open a terminal and try them yourself.</p>
+            <p>You can begin with Ubuntu or explore Kali Linux once you're comfortable with the basics.</p>
+            <p>
+                <strong>Your first goal:</strong> Become comfortable navigating Linux without depending on graphical
+                interfaces for everything.
+            </p>
+
+            <h3>Step 3 – Understand the Fundamentals of Cybersecurity</h3>
+            <p>
+                Once you have a basic understanding of networking and Linux, start exploring security itself.
+            </p>
+            <p>Learn what makes systems vulnerable and how attackers take advantage of weaknesses.</p>
+            <p>Some important topics include:</p>
+            <ul>
+                <li>Malware: viruses, worms, Trojans, ransomware, and spyware.</li>
+                <li>Phishing and social engineering.</li>
+                <li>Password security and authentication.</li>
+                <li>Two-Factor Authentication (2FA) and Multi-Factor Authentication (MFA).</li>
+                <li>Encryption and basic cryptography.</li>
+                <li>Access control and permissions.</li>
+                <li>Common web and network vulnerabilities.</li>
+                <li>Risk management and security best practices.</li>
+            </ul>
+            <p>
+                You can also explore beginner-level certifications and structured courses to organize your learning.
+            </p>
+            <p>
+                Don't collect certificates just for the sake of collecting them. Understand the concepts and know how
+                to apply them.
+            </p>
+
+            <h3>Step 4 – Learn by Doing, Not Just Watching</h3>
+            <p>This is where cybersecurity starts getting interesting.</p>
+            <p>
+                You can watch hundreds of videos explaining SQL Injection, network scanning, or password attacks. But
+                until you actually practise these concepts, your understanding will remain limited.
+            </p>
+            <p>Fortunately, you don't need a company or professional laboratory to get started.</p>
+            <p>There are platforms designed specifically for learning cybersecurity through practical exercises.</p>
+            <p>Here are two worth exploring:</p>
+            <p><strong><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a></strong></p>
+            <p>Great for beginners.</p>
+            <p>
+                TryHackMe offers guided learning paths and interactive rooms that explain concepts while allowing you
+                to practise them.
+            </p>
+            <p>It's a good starting point if you're new to Linux, networking, and security fundamentals.</p>
+            <p><strong><a href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box</a></strong></p>
+            <p>Great for developing practical skills.</p>
+            <p>
+                Hack The Box offers hands-on cybersecurity labs, vulnerable machines, and challenges that help develop
+                penetration testing and problem-solving abilities.
+            </p>
+            <p>Start with beginner-friendly content and gradually challenge yourself.</p>
+            <p>
+                Remember, completing a room isn't the same as understanding it. Take notes and learn why each
+                technique works.
+            </p>
+
+            <h3>Step 5 – Build Your Own Cybersecurity Lab</h3>
+            <p>Want to experiment beyond guided tutorials?</p>
+            <p>Build your own virtual lab.</p>
+            <p>
+                You don't need multiple physical computers. A virtualization platform allows you to run different
+                operating systems on a single machine.
+            </p>
+            <p>For example, you can use:</p>
+            <ul>
+                <li><strong>VirtualBox:</strong> To create and manage virtual machines.</li>
+                <li><strong>Kali Linux:</strong> A Linux distribution containing numerous security tools.</li>
+                <li><strong>Windows:</strong> To understand Windows environments and endpoint security.</li>
+                <li><strong>Ubuntu:</strong> To practise Linux administration and server management.</li>
+            </ul>
+            <p>Once everything is configured, you can experiment with tools such as:</p>
+            <ul>
+                <li><strong>Nmap:</strong> Network discovery and port scanning.</li>
+                <li><strong>Wireshark:</strong> Network traffic analysis.</li>
+                <li><strong>Burp Suite:</strong> Web application security testing.</li>
+            </ul>
+            <p>
+                Start small. Scan your own lab network, inspect network traffic, and observe how different systems
+                communicate.
+            </p>
+            <p>As you progress, introduce intentionally vulnerable applications and machines.</p>
+            <p>
+                Keep your experiments isolated and only test systems you own or have explicit permission to assess.
+            </p>
+
+            <h3>Step 6 – Create a Portfolio and Document Your Progress</h3>
+            <p>Here's something many beginners overlook.</p>
+            <p>
+                Learning cybersecurity is important, but being able to demonstrate what you've learned is equally
+                valuable.
+            </p>
+            <p>Imagine two candidates applying for an entry-level security position.</p>
+            <p>
+                One has completed several courses. The other has completed courses, built projects, documented lab
+                exercises, and published technical write-ups.
+            </p>
+            <p>The second candidate has something concrete to discuss during an interview.</p>
+            <p>Start building your digital footprint early.</p>
+            <p>You can:</p>
+            <ul>
+                <li>Upload projects and scripts to GitHub.</li>
+                <li>Maintain notes about networking and Linux.</li>
+                <li>Write CTF and lab walkthroughs.</li>
+                <li>Document your security experiments.</li>
+                <li>Share useful technical concepts on LinkedIn.</li>
+                <li>Build a personal website to showcase your work.</li>
+            </ul>
+            <p>
+                You don't need groundbreaking projects. Even a well-documented beginner project demonstrates curiosity
+                and initiative.
+            </p>
+            <blockquote>
+                Your portfolio should tell the story of what you can do, not just what you've watched or completed.
+            </blockquote>
+
+            <h2>04. Six Mistakes That Can Slow Down Your Journey</h2>
+            <p>
+                Learning cybersecurity isn't always difficult because of the technical concepts. Sometimes, it's the
+                way we approach learning that creates unnecessary obstacles.
+            </p>
+            <p>Here are six things I'd strongly recommend avoiding.</p>
+
+            <h3>1. Watching Tutorials Without Practising</h3>
+            <p>Watching someone perform a task doesn't mean you can perform it yourself.</p>
+            <p>
+                After every tutorial, try repeating the exercise independently. Experiment, make mistakes, and figure
+                out why something isn't working.
+            </p>
+            <p>That's how you develop actual problem-solving skills.</p>
+
+            <h3>2. Jumping Straight Into Ethical Hacking</h3>
+            <p>Kali Linux won't magically make you a hacker.</p>
+            <p>
+                Installing security tools without understanding networking, operating systems, or basic security
+                concepts is like trying to repair a car without knowing how its engine works.
+            </p>
+            <p>Build the fundamentals first. The advanced stuff will make much more sense later.</p>
+
+            <h3>3. Collecting Certifications Without Developing Skills</h3>
+            <p>Certifications can help you demonstrate structured knowledge and strengthen your resume.</p>
+            <p>However, they don't automatically make you a skilled cybersecurity professional.</p>
+            <p>Practical experience, technical understanding, projects, and problem-solving abilities matter too.</p>
+            <p>Learn because you want to understand security, not simply because you want another certificate.</p>
+
+            <h3>4. Practising on Systems Without Permission</h3>
+            <p>This deserves special attention.</p>
+            <p>
+                Never attempt to access, scan, exploit, or interfere with systems that you don't own or have explicit
+                authorization to test.
+            </p>
+            <p>
+                Unauthorized cyber activities can have serious legal consequences under India's Information Technology
+                Act, 2000, and applicable laws elsewhere.
+            </p>
+            <p>
+                Use your own laboratory, dedicated learning platforms, or properly authorized bug bounty programs.
+            </p>
+            <blockquote>
+                Being an ethical hacker means respecting boundaries, not just knowing how to exploit vulnerabilities.
+            </blockquote>
+
+            <h3>5. Ignoring Documentation</h3>
+            <p>
+                You might solve an interesting challenge today and completely forget how you approached it a few weeks
+                later.
+            </p>
+            <p>Document your process.</p>
+            <p>
+                Write down the problem, the commands you used, what you discovered, and what you learned.
+            </p>
+            <p>Your notes will become one of your most useful learning resources.</p>
+
+            <h3>6. Comparing Yourself With Experienced Professionals</h3>
+            <p>Social media can make cybersecurity look like a competition.</p>
+            <p>
+                Someone has earned a certification, someone else has found a critical vulnerability, and another
+                person has landed a security job.
+            </p>
+            <p>It's easy to feel like you're falling behind.</p>
+            <p>
+                But remember, you don't see all the failed attempts, confusing concepts, and countless hours of
+                practice behind those achievements.
+            </p>
+            <p>You don't have to catch up with everyone.</p>
+            <p>You just have to become better than you were yesterday.</p>
+
+            <h2>05. Why Choose Cybersecurity?</h2>
+            <p>Let's talk about the bigger picture.</p>
+            <p>
+                Almost every industry today depends on technology. Banking, healthcare, education, transportation,
+                entertainment, government services, and businesses all handle valuable digital information.
+            </p>
+            <p>And wherever valuable information exists, there is a need to protect it.</p>
+            <p>The cybersecurity industry has been facing a significant shortage of skilled professionals.</p>
+            <p>Some widely cited industry estimates highlight the scale:</p>
+            <ul>
+                <li>Cybercrime was projected to cost the global economy approximately <strong>$9.4 trillion by 2025</strong>.</li>
+                <li>The global cybersecurity workforce gap was estimated at approximately <strong>3.5 million unfilled positions</strong>.</li>
+                <li>A frequently cited estimate suggested that a cyberattack occurs somewhere in the world approximately <strong>every 39 seconds</strong>.</li>
+            </ul>
+            <p>
+                These are historical industry estimates and projections, not verified real-time statistics. However,
+                they help illustrate the growing importance of digital security.
+            </p>
+            <p>Cybersecurity also offers several career directions, including:</p>
+            <ul>
+                <li>Security Analyst</li>
+                <li>SOC Analyst</li>
+                <li>Penetration Tester</li>
+                <li>Security Researcher</li>
+                <li>Application Security Engineer</li>
+                <li>Cloud Security Engineer</li>
+                <li>Digital Forensics Analyst</li>
+                <li>Incident Responder</li>
+            </ul>
+            <p>You don't have to decide your entire career today.</p>
+            <p>Explore, learn, and gradually discover where your strengths and interests fit.</p>
+
+            <h2>06. A Few Words Before You Begin</h2>
+            <p>If you've made it this far, here's what I want you to take away.</p>
+            <p>
+                You don't need to be a programming genius. You don't need an expensive laptop or a collection of
+                premium certifications. You don't need to understand every technical concept before taking your first
+                step.
+            </p>
+            <p>Start with what you have.</p>
+            <p>
+                Learn how the internet works. Spend time with Linux. Understand the fundamentals. Practise in safe
+                environments. Build small projects. Document everything.
+            </p>
+            <p>
+                Some days you'll understand a concept in ten minutes. Other days, you'll spend hours trying to figure
+                out a single error.
+            </p>
+            <p>Both are part of the process.</p>
+            <p>
+                And please, don't mistake knowing the names of hundreds of tools for actually understanding
+                cybersecurity.
+            </p>
+            <p>
+                The real skill lies in knowing what you're doing, why you're doing it, and how to interpret the
+                results.
+            </p>
+            <p><strong>Stay curious. Keep experimenting. Learn responsibly.</strong></p>
+            <p>
+                You don't have to become a cybersecurity expert overnight. You just have to take the first step and
+                keep moving.
+            </p>
+            <p><em>Secure Today. Safe Tomorrow.</em></p>
+            <p>
+                <em>If you found this article useful, share it with someone who's interested in cybersecurity but
+                    doesn't know where to begin. And if you're on the same learning journey, feel free to connect with
+                    me and let's grow together.</em>
+            </p>
+            <p><strong>Stay Updated. Stay Secure.</strong></p>
         </div>
 
         <div class="post-footer">

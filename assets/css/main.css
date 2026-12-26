@@ -59,6 +59,13 @@ body {
     transition: background-color 0.35s ease, color 0.35s ease;
 }
 
+code,
+pre,
+kbd,
+samp {
+    font-family: 'Ubuntu', sans-serif;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
     animation: none;
@@ -2690,10 +2697,10 @@ html:has(.home-page) {
 }
 
 .post-content h2 {
-    margin: 0.6rem 0 0;
-    padding-top: 1.25rem;
+    margin: 0.9rem 0 0;
+    padding-top: 1.4rem;
     border-top: 1px solid var(--border);
-    font-size: 1.3rem;
+    font-size: 1.45rem;
     font-weight: 600;
     letter-spacing: -0.02em;
 }
@@ -2705,8 +2712,8 @@ html:has(.home-page) {
 }
 
 .post-content h3 {
-    margin: 0.5rem 0 0;
-    font-size: 1.05rem;
+    margin: 0.7rem 0 0;
+    font-size: 1.15rem;
     font-weight: 600;
     color: var(--accent);
 }
@@ -2732,7 +2739,7 @@ html:has(.home-page) {
 }
 
 .post-content code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: 'Ubuntu', sans-serif;
     font-size: 0.86em;
     padding: 0.12rem 0.4rem;
     border-radius: 6px;
@@ -2747,7 +2754,7 @@ html:has(.home-page) {
     background: rgba(0, 0, 0, 0.25);
     border: 1px solid var(--border);
     overflow-x: auto;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: 'Ubuntu', sans-serif;
     font-size: 0.84rem;
     line-height: 1.6;
 }
@@ -2773,7 +2780,9 @@ body.light .post-content pre {
 
 .post-figure img {
     width: 100%;
+    max-height: 360px;
     height: auto;
+    object-fit: cover;
     display: block;
     border-radius: 8px;
 }
