@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Bounty Hunting: The Complete Guide from Beginner to Pro</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+
+<body>
+    <div class="top-bar">
+        <a href="/blog/" class="back-link">← back</a>
+        <div class="theme-icon">
+            <i class="fas fa-moon"></i>
+        </div>
+    </div>
+
+    <article class="post-wrapper">
+        <div class="post-meta">
+            <span>december 21, 2026</span>
+            <span>28 min read</span>
+        </div>
+
+        <h1 class="post-title">bug bounty hunting: the complete guide from beginner to pro</h1>
+
+        <p class="post-intro">
+            Imagine discovering a security vulnerability in a popular website.
+        </p>
+
+        <div class="post-content">
+            <figure class="post-figure">
+                <img src="/assets/images/blog/how-to-do-bug-hunting.svg" alt="Four-step bug bounty workflow: Read Scope, Map the App, Hunt Logic, Report PoC" loading="lazy">
+                <figcaption>a repeatable workflow: verify scope first, learn the app thoroughly, then test authorization and logic.</figcaption>
+            </figure>
+
+            <p>Imagine discovering a security vulnerability in a popular website.</p>
+            <p>You investigate it, understand how it works, demonstrate its impact, and responsibly report it to the company.</p>
+            <p>The company validates your discovery, fixes the vulnerability, and rewards you for helping protect its users.</p>
+            <p>Sounds interesting, right?</p>
+            <p>Welcome to the world of <strong>Bug Bounty Hunting</strong>.</p>
+            <p>Bug bounty hunting is one of the most exciting areas of cybersecurity. It combines technical knowledge, curiosity, problem-solving, creativity, and a little bit of detective work.</p>
+            <p>But let's get something straight.</p>
+            <p>Bug bounty hunting isn't just about running tools, scanning websites, or finding random vulnerabilities. It's about understanding how applications work, identifying weaknesses, validating security issues, and reporting them professionally.</p>
+            <p>Whether you're an absolute beginner or someone who already understands networking, Linux, and web technologies, this guide will help you understand the complete bug bounty hunting journey.</p>
+            <p>We'll cover everything from the fundamentals and essential tools to reconnaissance, vulnerability discovery, advanced techniques, reporting, and building a professional bug hunting workflow.</p>
+            <p>Let's begin.</p>
+            <h2>1. What Is Bug Bounty Hunting?</h2>
+            <p>Bug bounty hunting is the process of identifying and responsibly reporting security vulnerabilities in websites, applications, APIs, and other digital assets through authorized security programs.</p>
+            <p>Organizations invite independent security researchers to test specific systems and report vulnerabilities they discover.</p>
+            <p>In return, researchers may receive:</p>
+            <ul>
+                <li>Monetary rewards.</li>
+                <li>Recognition.</li>
+                <li>Hall of Fame mentions.</li>
+                <li>Reputation and platform points.</li>
+                <li>Opportunities to participate in private programs.</li>
+                <li>Experience in real-world application security.</li>
+            </ul>
+            <p>Imagine a company operating an online shopping platform.</p>
+            <p>It has thousands of users, payment functionality, customer accounts, APIs, and an administrative dashboard.</p>
+            <p>The company's internal security team works to protect the platform, but no security team can guarantee that every vulnerability has been discovered.</p>
+            <p>The company launches a bug bounty program and invites external researchers to investigate its approved assets.</p>
+            <p>A researcher discovers that one user can access another user's private order information because the application does not properly verify ownership.</p>
+            <p>The researcher documents the issue and submits a report.</p>
+            <p>The security team validates the finding, fixes the vulnerability, and may reward the researcher.</p>
+            <p>That's bug bounty hunting.</p>
+            <h3>Bug Bounty Hunting vs Penetration Testing</h3>
+            <p>These terms are related, but they are not identical.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bug Bounty Hunting</th>
+                        <th>Penetration Testing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Usually performed by independent researchers</td>
+                        <td>Usually performed by hired security professionals or teams</td>
+                    </tr>
+                    <tr>
+                        <td>Often has an ongoing testing period</td>
+                        <td>Usually has a defined assessment period</td>
+                    </tr>
+                    <tr>
+                        <td>Researchers may choose their own testing approach within the rules</td>
+                        <td>Testing follows an agreed scope and methodology</td>
+                    </tr>
+                    <tr>
+                        <td>Rewards are often based on valid findings</td>
+                        <td>Payment is generally based on the testing engagement</td>
+                    </tr>
+                    <tr>
+                        <td>Multiple researchers may test the same program</td>
+                        <td>A dedicated team usually conducts the assessment</td>
+                    </tr>
+                    <tr>
+                        <td>Focuses on discovering and reporting eligible vulnerabilities</td>
+                        <td>May include broader security assessments and reporting</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Both require technical skills, ethical conduct, and a strong understanding of security.</p>
+            <h2>2. How Does a Bug Bounty Program Work?</h2>
+            <p>A bug bounty program is an agreement between an organization and security researchers.</p>
+            <p>The organization defines which systems can be tested, what testing activities are permitted, and how vulnerabilities should be reported.</p>
+            <p>A typical bug bounty process looks like this:</p>
+            <ol>
+                <li>A company launches a bug bounty program.</li>
+                <li>The company defines its scope and testing rules.</li>
+                <li>A researcher joins the program.</li>
+                <li>The researcher studies the application and its attack surface.</li>
+                <li>The researcher identifies and validates potential vulnerabilities.</li>
+                <li>The researcher submits a detailed report.</li>
+                <li>The security team reviews and validates the finding.</li>
+                <li>The organization fixes the issue.</li>
+                <li>The researcher may receive a reward or recognition.</li>
+            </ol>
+            <h3>Important Terms You Should Know</h3>
+            <p><strong>Program:</strong> An organization's security testing opportunity.</p>
+            <p><strong>Scope:</strong> The specific websites, applications, APIs, IP addresses, or other assets that researchers are authorized to test.</p>
+            <p><strong>In-Scope:</strong> Assets and vulnerability types permitted by the program.</p>
+            <p><strong>Out-of-Scope:</strong> Assets, activities, or vulnerability types that are excluded from testing or rewards.</p>
+            <p><strong>Triage:</strong> The process of reviewing a submitted vulnerability report.</p>
+            <p><strong>Duplicate:</strong> A vulnerability that has already been reported by another researcher or is already known to the organization.</p>
+            <p><strong>Valid Finding:</strong> A vulnerability that meets the program's requirements and can be reproduced.</p>
+            <p><strong>Bounty:</strong> A monetary reward offered for eligible vulnerability discoveries.</p>
+            <p><strong>VDP:</strong> A Vulnerability Disclosure Program that accepts vulnerability reports but may not offer monetary rewards.</p>
+            <p><strong>Safe Harbor:</strong> A program's statement describing the legal protections and conditions for good-faith security research. Its protection is not unlimited and depends on the actual policy and applicable law.</p>
+            <p><strong>Hall of Fame:</strong> A public recognition page listing researchers who have contributed to an organization's security.</p>
+            <p>Understanding these terms will make it easier to navigate bug bounty platforms.</p>
+            <h2>3. Bug Bounty Platforms You Should Know</h2>
+            <p>There are several platforms where researchers can discover programs, understand testing requirements, and submit vulnerability reports.</p>
+            <p>Here are some of the most popular options.</p>
+            <h3>3.1 HackerOne</h3>
+            <p>Website: https://www.hackerone.com/</p>
+            <p>HackerOne connects organizations with independent security researchers.</p>
+            <p>It offers public and private bug bounty programs, vulnerability disclosure programs, and other security testing opportunities.</p>
+            <p>Researchers can build their reputation by submitting valid vulnerability reports and participating in programs.</p>
+            <h3>3.2 Bugcrowd</h3>
+            <p>Website: https://www.bugcrowd.com/</p>
+            <p>Bugcrowd is another major crowdsourced cybersecurity platform.</p>
+            <p>It offers bug bounty programs, vulnerability disclosure programs, and other security testing engagements.</p>
+            <p>Researchers can explore programs, review their requirements, and submit findings through the platform.</p>
+            <h3>3.3 Intigriti</h3>
+            <p>Website: https://www.intigriti.com/</p>
+            <p>Intigriti is a European bug bounty and vulnerability disclosure platform.</p>
+            <p>It connects organizations with security researchers and provides opportunities to test authorized assets.</p>
+            <h3>3.4 YesWeHack</h3>
+            <p>Website: https://www.yeswehack.com/</p>
+            <p>YesWeHack provides bug bounty and vulnerability disclosure programs for organizations.</p>
+            <p>It also offers opportunities for researchers to participate in coordinated security testing.</p>
+            <h3>3.5 Open Bug Bounty</h3>
+            <p>Website: https://www.openbugbounty.org/</p>
+            <p>Open Bug Bounty is a coordinated vulnerability disclosure platform that allows researchers to report certain types of vulnerabilities.</p>
+            <p>Always review the platform's policies and the target website's authorization requirements before testing.</p>
+            <h3>Which Platform Should Beginners Start With?</h3>
+            <p>Start by exploring public programs and vulnerability disclosure programs.</p>
+            <p>Don't immediately chase the highest-paying opportunities.</p>
+            <p>Look for programs with:</p>
+            <ul>
+                <li>Clearly defined scope.</li>
+                <li>Beginner-friendly documentation.</li>
+                <li>Web applications or APIs.</li>
+                <li>A reasonable testing policy.</li>
+                <li>Clear reporting requirements.</li>
+                <li>A useful response and disclosure process.</li>
+            </ul>
+            <p>A vulnerability disclosure program can be a good place to gain experience, even when it does not offer monetary rewards.</p>
+            <h2>4. What Should You Learn Before Starting Bug Bounty Hunting?</h2>
+            <p>You don't need to be an expert programmer or an experienced penetration tester to begin learning bug bounty hunting.</p>
+            <p>However, you need a solid technical foundation.</p>
+            <p>Jumping directly into vulnerability scanning without understanding how applications work will make it difficult to recognize real security issues.</p>
+            <p>Here are the essential areas to learn.</p>
+            <h3>4.1 Networking Fundamentals</h3>
+            <p>Networking is the foundation of communication between computers, servers, and applications.</p>
+            <p>You should understand:</p>
+            <ul>
+                <li>IP addresses.</li>
+                <li>Public and private IP addresses.</li>
+                <li>MAC addresses.</li>
+                <li>DNS.</li>
+                <li>DHCP.</li>
+                <li>Subnetting.</li>
+                <li>TCP and UDP.</li>
+                <li>Common ports.</li>
+                <li>HTTP and HTTPS.</li>
+                <li>Firewalls.</li>
+                <li>Proxies.</li>
+                <li>VPNs.</li>
+            </ul>
+            <p>You should also understand how a browser communicates with a web server.</p>
+            <p>For example, when you visit a website:</p>
+            <ol>
+                <li>Your browser resolves the domain name using DNS.</li>
+                <li>It establishes a network connection with the server.</li>
+                <li>It negotiates TLS when using HTTPS.</li>
+                <li>It sends an HTTP request.</li>
+                <li>The server processes the request.</li>
+                <li>The server returns an HTTP response.</li>
+                <li>Your browser displays the webpage.</li>
+            </ol>
+            <p>Understanding this process makes it easier to investigate web application behavior.</p>
+            <h3>4.2 Linux Fundamentals</h3>
+            <p>Linux is widely used in cybersecurity and penetration testing.</p>
+            <p>You should become comfortable using the terminal.</p>
+            <p>Learn commands such as:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>pwd</code></td>
+                        <td>Display the current directory</td>
+                    </tr>
+                    <tr>
+                        <td><code>ls</code></td>
+                        <td>List files and directories</td>
+                    </tr>
+                    <tr>
+                        <td><code>cd</code></td>
+                        <td>Change directories</td>
+                    </tr>
+                    <tr>
+                        <td><code>mkdir</code></td>
+                        <td>Create a directory</td>
+                    </tr>
+                    <tr>
+                        <td><code>touch</code></td>
+                        <td>Create an empty file or update its timestamp</td>
+                    </tr>
+                    <tr>
+                        <td><code>cat</code></td>
+                        <td>Display file contents</td>
+                    </tr>
+                    <tr>
+                        <td><code>grep</code></td>
+                        <td>Search for matching text</td>
+                    </tr>
+                    <tr>
+                        <td><code>find</code></td>
+                        <td>Search for files and directories</td>
+                    </tr>
+                    <tr>
+                        <td><code>curl</code></td>
+                        <td>Make HTTP requests</td>
+                    </tr>
+                    <tr>
+                        <td><code>wget</code></td>
+                        <td>Download files</td>
+                    </tr>
+                    <tr>
+                        <td><code>chmod</code></td>
+                        <td>Change file permissions</td>
+                    </tr>
+                    <tr>
+                        <td><code>ps</code></td>
+                        <td>Display running processes</td>
+                    </tr>
+                    <tr>
+                        <td><code>ss</code></td>
+                        <td>Display socket information</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>You should also understand:</p>
+            <ul>
+                <li>File permissions.</li>
+                <li>Users and groups.</li>
+                <li>Root privileges.</li>
+                <li>Package management.</li>
+                <li>Bash scripting.</li>
+                <li>Environment variables.</li>
+                <li>Processes and services.</li>
+            </ul>
+            <p>Kali Linux and Ubuntu are useful environments for learning these concepts.</p>
+            <h3>4.3 Web Technologies</h3>
+            <p>Bug bounty hunting frequently involves web applications.</p>
+            <p>You need to understand how websites are built and how their components communicate.</p>
+            <p>Learn:</p>
+            <p><strong>HTML:</strong> The structure of webpages.</p>
+            <p><strong>CSS:</strong> The visual appearance and layout of webpages.</p>
+            <p><strong>JavaScript:</strong> The programming language used to add interactivity and client-side functionality.</p>
+            <p><strong>PHP, Python, Java, or Node.js:</strong> Common technologies used for backend development.</p>
+            <p><strong>SQL:</strong> A language used to interact with relational databases.</p>
+            <p><strong>JSON:</strong> A common format for exchanging data between applications and APIs.</p>
+            <p>You don't need to become a professional developer before starting, but you should be able to read basic code and understand application behavior.</p>
+            <h3>4.4 HTTP and HTTPS</h3>
+            <p>HTTP is one of the most important topics in web application security.</p>
+            <p>You should understand:</p>
+            <ul>
+                <li>HTTP methods: GET, POST, PUT, PATCH, DELETE.</li>
+                <li>HTTP status codes.</li>
+                <li>Request headers.</li>
+                <li>Response headers.</li>
+                <li>Cookies.</li>
+                <li>Sessions.</li>
+                <li>Authentication.</li>
+                <li>Authorization.</li>
+                <li>URL parameters.</li>
+                <li>Request bodies.</li>
+                <li>Content types.</li>
+                <li>HTTPS and TLS.</li>
+            </ul>
+            <p>For example, a login request may contain:</p>
+            <ul>
+                <li>A request method.</li>
+                <li>A login endpoint.</li>
+                <li>A username.</li>
+                <li>A password.</li>
+                <li>Cookies or authentication information.</li>
+                <li>Additional headers.</li>
+            </ul>
+            <p>Understanding how these elements work is essential when analyzing application traffic.</p>
+            <h3>4.5 Databases and SQL</h3>
+            <p>Many web applications rely on databases to store information.</p>
+            <p>Learn:</p>
+            <ul>
+                <li>Tables and columns.</li>
+                <li>Primary keys.</li>
+                <li>Foreign keys.</li>
+                <li>SELECT statements.</li>
+                <li>INSERT statements.</li>
+                <li>UPDATE statements.</li>
+                <li>DELETE statements.</li>
+                <li>JOIN operations.</li>
+                <li>Database permissions.</li>
+                <li>Basic database security.</li>
+            </ul>
+            <p>Understanding SQL will help you recognize database-related vulnerabilities such as SQL Injection.</p>
+            <h3>4.6 Programming Fundamentals</h3>
+            <p>You don't need to master every programming language.</p>
+            <p>However, Python is particularly useful for automating repetitive tasks and processing information.</p>
+            <p>Learn:</p>
+            <ul>
+                <li>Variables.</li>
+                <li>Data types.</li>
+                <li>Conditional statements.</li>
+                <li>Loops.</li>
+                <li>Functions.</li>
+                <li>Lists and dictionaries.</li>
+                <li>File handling.</li>
+                <li>Regular expressions.</li>
+                <li>HTTP requests.</li>
+                <li>Basic JSON processing.</li>
+            </ul>
+            <p>Also learn enough JavaScript to understand client-side behavior and browser-based vulnerabilities.</p>
+            <h2>5. Setting Up Your Bug Bounty Hunting Lab</h2>
+            <p>Before testing real applications, create a controlled environment where you can learn safely.</p>
+            <p>A good starting setup includes:</p>
+            <p><strong>Operating System:</strong> Kali Linux or Ubuntu.</p>
+            <p><strong>Virtualization:</strong> VirtualBox or VMware.</p>
+            <p><strong>Browser:</strong> Firefox or Chromium.</p>
+            <p><strong>Proxy:</strong> Burp Suite Community Edition.</p>
+            <p><strong>Traffic Analysis:</strong> Wireshark.</p>
+            <p><strong>Command Line:</strong> Bash and Python.</p>
+            <p><strong>Note Taking:</strong> Obsidian, Notion, or Markdown files.</p>
+            <p><strong>Practice Applications:</strong></p>
+            <ul>
+                <li>OWASP Juice Shop.</li>
+                <li>DVWA.</li>
+                <li>OWASP WebGoat.</li>
+                <li>PortSwigger Web Security Academy labs.</li>
+            </ul>
+            <h3>Why Build a Lab?</h3>
+            <p>A personal lab allows you to:</p>
+            <ul>
+                <li>Understand HTTP requests and responses.</li>
+                <li>Practice modifying application traffic.</li>
+                <li>Learn how vulnerabilities work.</li>
+                <li>Test tools without affecting real users.</li>
+                <li>Experiment with different application configurations.</li>
+                <li>Develop your own testing methodology.</li>
+            </ul>
+            <p>Intentionally vulnerable applications should be isolated from public networks and should never be exposed to the internet without a properly designed security setup.</p>
+            <h2>6. Essential Bug Bounty Hunting Tools</h2>
+            <p>Tools help researchers automate tasks, inspect traffic, discover assets, and investigate vulnerabilities.</p>
+            <p>However, remember one thing:</p>
+            <p><strong>A tool is only as useful as the person operating it.</strong></p>
+            <p>You should understand what a tool does, what its output means, and how to validate its findings.</p>
+            <h3>6.1 Burp Suite</h3>
+            <p>Website: https://portswigger.net/burp</p>
+            <p>Purpose: Web application security testing.</p>
+            <p>Burp Suite is one of the most important tools for web security researchers.</p>
+            <p>It acts as an intercepting proxy between your browser and the web application.</p>
+            <p>Important features include:</p>
+            <ul>
+                <li>Proxy.</li>
+                <li>HTTP history.</li>
+                <li>Repeater.</li>
+                <li>Intruder.</li>
+                <li>Decoder.</li>
+                <li>Comparer.</li>
+                <li>Sequencer.</li>
+                <li>Scanner (in supported editions).</li>
+            </ul>
+            <p><strong>Why learn it?</strong></p>
+            <p>It allows you to inspect and modify HTTP requests, analyze application responses, and investigate potential vulnerabilities.</p>
+            <h3>6.2 OWASP ZAP</h3>
+            <p>Website: https://www.zaproxy.org/</p>
+            <p>Purpose: Web application security testing.</p>
+            <p>OWASP ZAP is an open-source web application security testing tool.</p>
+            <p>It provides:</p>
+            <ul>
+                <li>Intercepting proxy.</li>
+                <li>Request and response inspection.</li>
+                <li>Passive scanning.</li>
+                <li>Active scanning.</li>
+                <li>Spidering.</li>
+                <li>Automation features.</li>
+            </ul>
+            <h3>6.3 Nmap</h3>
+            <p>Website: https://nmap.org/</p>
+            <p>Purpose: Network discovery and service enumeration.</p>
+            <p>Nmap helps identify:</p>
+            <ul>
+                <li>Live hosts.</li>
+                <li>Open ports.</li>
+                <li>Running services.</li>
+                <li>Service versions.</li>
+                <li>Potentially exposed network services.</li>
+            </ul>
+            <h3>6.4 Subfinder</h3>
+            <p>Website: https://github.com/projectdiscovery/subfinder</p>
+            <p>Purpose: Subdomain discovery.</p>
+            <p>Subfinder is a passive subdomain enumeration tool that helps researchers identify publicly discoverable subdomains.</p>
+            <h3>6.5 Amass</h3>
+            <p>Website: https://github.com/owasp-amass/amass</p>
+            <p>Purpose: Attack surface mapping and asset discovery.</p>
+            <p>Amass helps discover and map an organization's external attack surface.</p>
+            <h3>6.6 httpx</h3>
+            <p>Website: https://github.com/projectdiscovery/httpx</p>
+            <p>Purpose: HTTP probing.</p>
+            <p>httpx helps identify which discovered hosts respond to HTTP or HTTPS requests and collect useful response information.</p>
+            <h3>6.7 ffuf</h3>
+            <p>Website: https://github.com/ffuf/ffuf</p>
+            <p>Purpose: Web content discovery.</p>
+            <p>ffuf can help identify accessible directories, files, and virtual hosts through controlled fuzzing.</p>
+            <p>Use it carefully and respect the program's rate limits.</p>
+            <h3>6.8 Katana</h3>
+            <p>Website: https://github.com/projectdiscovery/katana</p>
+            <p>Purpose: Web crawling.</p>
+            <p>Katana is a web crawler that helps discover URLs, endpoints, and other application resources.</p>
+            <h3>6.9 Nuclei</h3>
+            <p>Website: https://github.com/projectdiscovery/nuclei</p>
+            <p>Purpose: Template-based vulnerability scanning.</p>
+            <p>Nuclei uses templates to detect a variety of potential security issues.</p>
+            <p>Always validate findings manually.</p>
+            <h3>6.10 Wireshark</h3>
+            <p>Website: https://www.wireshark.org/</p>
+            <p>Purpose: Network traffic analysis.</p>
+            <p>Wireshark allows you to capture and analyze network packets.</p>
+            <h3>6.11 Additional Tools Worth Learning</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SQLmap</td>
+                        <td>SQL injection testing</td>
+                    </tr>
+                    <tr>
+                        <td>Nikto</td>
+                        <td>Web server security checks</td>
+                    </tr>
+                    <tr>
+                        <td>Gobuster</td>
+                        <td>Directory and DNS enumeration</td>
+                    </tr>
+                    <tr>
+                        <td>WhatWeb</td>
+                        <td>Website technology identification</td>
+                    </tr>
+                    <tr>
+                        <td>Wappalyzer</td>
+                        <td>Technology fingerprinting</td>
+                    </tr>
+                    <tr>
+                        <td>Git</td>
+                        <td>Version control and repository analysis</td>
+                    </tr>
+                    <tr>
+                        <td>jq</td>
+                        <td>JSON processing</td>
+                    </tr>
+                    <tr>
+                        <td>Postman</td>
+                        <td>API development and testing</td>
+                    </tr>
+                    <tr>
+                        <td>Browser DevTools</td>
+                        <td>Inspecting client-side application behavior</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>You do not need to learn all these tools simultaneously.</p>
+            <p>Start with Burp Suite, Nmap, curl, browser developer tools, and basic Linux commands.</p>
+            <h2>7. Understanding Reconnaissance</h2>
+            <p>Reconnaissance, commonly called recon, is the process of gathering information about an authorized target before performing deeper security testing.</p>
+            <p>It helps researchers understand what assets exist, which technologies are being used, and where potential weaknesses may be present.</p>
+            <p>Reconnaissance is often one of the most important parts of bug bounty hunting.</p>
+            <p>A researcher who understands the target's architecture and functionality is better positioned to identify meaningful vulnerabilities.</p>
+            <p>There are two main types of reconnaissance.</p>
+            <h3>7.1 Passive Reconnaissance</h3>
+            <p>Passive reconnaissance involves collecting information from publicly available sources without directly interacting with the target's systems in a testing manner.</p>
+            <p>Examples include:</p>
+            <ul>
+                <li>Search engines.</li>
+                <li>Public DNS records.</li>
+                <li>Certificate transparency logs.</li>
+                <li>Public Git repositories.</li>
+                <li>Public documentation.</li>
+                <li>Internet archives.</li>
+                <li>Publicly available technology information.</li>
+            </ul>
+            <p>Useful tools and resources:</p>
+            <ul>
+                <li>Google.</li>
+                <li>crt.sh.</li>
+                <li>SecurityTrails.</li>
+                <li>Shodan.</li>
+                <li>Censys.</li>
+                <li>Subfinder.</li>
+                <li>Amass.</li>
+            </ul>
+            <p>Passive reconnaissance is generally less intrusive, but you must still respect program rules concerning third-party services and data collection.</p>
+            <h3>7.2 Active Reconnaissance</h3>
+            <p>Active reconnaissance involves interacting directly with authorized target infrastructure to gather information.</p>
+            <p>Examples include:</p>
+            <ul>
+                <li>Checking HTTP responses.</li>
+                <li>Identifying exposed services.</li>
+                <li>Discovering accessible directories.</li>
+                <li>Crawling websites.</li>
+                <li>Inspecting application endpoints.</li>
+                <li>Identifying technologies through permitted requests.</li>
+            </ul>
+            <p>Useful tools:</p>
+            <ul>
+                <li>Nmap.</li>
+                <li>httpx.</li>
+                <li>ffuf.</li>
+                <li>Katana.</li>
+                <li>Burp Suite.</li>
+                <li>OWASP ZAP.</li>
+            </ul>
+            <p>Active reconnaissance can generate significant traffic. Follow the program's rate limits, exclusions, and testing restrictions.</p>
+            <h2>8. Subdomain Enumeration and Asset Discovery</h2>
+            <p>Organizations often operate more than one domain or subdomain.</p>
+            <p>For example:</p>
+            <ul>
+                <li><code>example.com</code></li>
+                <li><code>api.example.com</code></li>
+                <li><code>admin.example.com</code></li>
+                <li><code>dev.example.com</code></li>
+                <li><code>staging.example.com</code></li>
+                <li><code>support.example.com</code></li>
+            </ul>
+            <p>Each may represent a different application, service, or environment.</p>
+            <p>Subdomain enumeration helps researchers discover publicly identifiable subdomains belonging to an authorized organization.</p>
+            <h3>What Should You Look For?</h3>
+            <p>Pay attention to:</p>
+            <ul>
+                <li>Development environments.</li>
+                <li>Staging environments.</li>
+                <li>Test applications.</li>
+                <li>API endpoints.</li>
+                <li>Legacy applications.</li>
+                <li>Administrative portals.</li>
+                <li>Documentation websites.</li>
+                <li>Forgotten or outdated services.</li>
+            </ul>
+            <p>A subdomain is not automatically vulnerable simply because it has an interesting name.</p>
+            <p>It must be within the program's scope, and any potential security issue must be independently validated.</p>
+            <h3>Useful Tools</h3>
+            <ul>
+                <li>Subfinder.</li>
+                <li>Amass.</li>
+                <li>crt.sh.</li>
+                <li>Certificate transparency services.</li>
+                <li>DNS lookup utilities.</li>
+            </ul>
+            <h3>What Is a Dangling DNS Record?</h3>
+            <p>A dangling DNS record occurs when a domain or subdomain points to an external resource that is no longer configured or claimed by its intended owner.</p>
+            <p>Depending on the cloud provider and configuration, this may create a subdomain takeover risk.</p>
+            <p>However, a DNS record pointing to an unavailable resource does not automatically prove that takeover is possible.</p>
+            <p>Researchers must verify the actual configuration and follow the program's testing rules.</p>
+            <h2>9. Understanding the Web Application Attack Surface</h2>
+            <p>After discovering the authorized assets, the next step is understanding the application's functionality.</p>
+            <p>Every feature represents a potential area for security testing.</p>
+            <p>For example, consider an e-commerce application.</p>
+            <p>It may contain:</p>
+            <ul>
+                <li>User registration.</li>
+                <li>Login functionality.</li>
+                <li>Password recovery.</li>
+                <li>User profiles.</li>
+                <li>Product listings.</li>
+                <li>Shopping carts.</li>
+                <li>Payment processing.</li>
+                <li>Order history.</li>
+                <li>File uploads.</li>
+                <li>Search functionality.</li>
+                <li>APIs.</li>
+                <li>Administrative features.</li>
+            </ul>
+            <p>Each feature handles different types of input, permissions, and application logic.</p>
+            <h3>What Should You Investigate?</h3>
+            <p><strong>Authentication:</strong> How does the application verify users?</p>
+            <p><strong>Authorization:</strong> Can users access only the resources they are permitted to access?</p>
+            <p><strong>Input Handling:</strong> How does the application process user-controlled data?</p>
+            <p><strong>File Uploads:</strong> Does the application safely handle uploaded content?</p>
+            <p><strong>APIs:</strong> Are API endpoints properly authenticated and authorized?</p>
+            <p><strong>Business Logic:</strong> Can application workflows be abused?</p>
+            <p><strong>Session Management:</strong> Are sessions generated, stored, and invalidated securely?</p>
+            <p><strong>Error Handling:</strong> Does the application expose sensitive information through errors?</p>
+            <p>Build a map of the application's functionality before jumping into vulnerability testing.</p>
+            <h2>10. The Vulnerabilities Every Bug Bounty Hunter Should Master</h2>
+            <p>Understanding common vulnerabilities is the foundation of successful bug bounty hunting.</p>
+            <p>The following topics are especially important for web application security researchers.</p>
+            <h3>10.1 Broken Access Control</h3>
+            <p>Learn how applications enforce permissions and protect user resources.</p>
+            <p>Important concepts:</p>
+            <ul>
+                <li>IDOR.</li>
+                <li>Horizontal privilege escalation.</li>
+                <li>Vertical privilege escalation.</li>
+                <li>Forced browsing.</li>
+                <li>Missing authorization checks.</li>
+                <li>Insecure API permissions.</li>
+            </ul>
+            <h3>10.2 SQL Injection</h3>
+            <p>Understand how applications communicate with databases and how unsafe query construction creates security weaknesses.</p>
+            <p>Learn:</p>
+            <ul>
+                <li>Error-based SQL Injection.</li>
+                <li>Union-based SQL Injection.</li>
+                <li>Boolean-based blind SQL Injection.</li>
+                <li>Time-based blind SQL Injection.</li>
+                <li>Database-specific behavior.</li>
+                <li>Parameterized queries.</li>
+            </ul>
+            <h3>10.3 Cross-Site Scripting</h3>
+            <p>Learn how untrusted data can influence browser execution.</p>
+            <p>Understand:</p>
+            <ul>
+                <li>Stored XSS.</li>
+                <li>Reflected XSS.</li>
+                <li>DOM-based XSS.</li>
+                <li>Output encoding.</li>
+                <li>HTML contexts.</li>
+                <li>JavaScript contexts.</li>
+                <li>Content Security Policy.</li>
+            </ul>
+            <h3>10.4 Server-Side Request Forgery</h3>
+            <p>Understand how server-side applications make external requests and how insufficient destination validation can expose internal resources.</p>
+            <h3>10.5 Cross-Site Request Forgery</h3>
+            <p>Learn how browsers handle cookies, authenticated requests, and anti-CSRF protections.</p>
+            <h3>10.6 Authentication Vulnerabilities</h3>
+            <p>Understand:</p>
+            <ul>
+                <li>Weak authentication mechanisms.</li>
+                <li>Password reset weaknesses.</li>
+                <li>Account takeover risks.</li>
+                <li>Credential stuffing.</li>
+                <li>Brute-force protections.</li>
+                <li>Multi-factor authentication.</li>
+                <li>Session management.</li>
+            </ul>
+            <h3>10.7 File Upload Vulnerabilities</h3>
+            <p>Learn how applications validate file extensions, MIME types, file contents, filenames, and storage locations.</p>
+            <h3>10.8 Server-Side Template Injection</h3>
+            <p>Understand how server-side template engines process expressions and why untrusted input must never become executable template source.</p>
+            <h3>10.9 Path Traversal</h3>
+            <p>Learn how file paths are handled and how applications can accidentally expose files outside permitted directories.</p>
+            <h3>10.10 API Security Vulnerabilities</h3>
+            <p>Modern applications rely heavily on APIs.</p>
+            <p>Learn:</p>
+            <ul>
+                <li>Broken Object Level Authorization (BOLA).</li>
+                <li>Broken Function Level Authorization.</li>
+                <li>Broken Authentication.</li>
+                <li>Excessive Data Exposure.</li>
+                <li>Mass Assignment.</li>
+                <li>Improper Rate Limiting.</li>
+                <li>Security Misconfiguration.</li>
+            </ul>
+            <p>Also understand the OWASP API Security Top 10.</p>
+            <h3>Additional Vulnerabilities Worth Exploring</h3>
+            <p>Once you understand the fundamentals, study:</p>
+            <ul>
+                <li>Open Redirect.</li>
+                <li>Host Header Injection.</li>
+                <li>HTTP Request Smuggling.</li>
+                <li>Insecure Deserialization.</li>
+                <li>XML External Entity (XXE).</li>
+                <li>Race Conditions.</li>
+                <li>Business Logic Vulnerabilities.</li>
+                <li>Cache Poisoning.</li>
+                <li>Cache Deception.</li>
+                <li>WebSocket Security.</li>
+                <li>OAuth and OpenID Connect Misconfigurations.</li>
+                <li>JWT Implementation Weaknesses.</li>
+                <li>Prototype Pollution.</li>
+                <li>Subdomain Takeover.</li>
+            </ul>
+            <p>These topics provide a strong foundation for progressing into more advanced web security research.</p>
+            <h2>11. API Hacking: A Skill Every Modern Bug Hunter Needs</h2>
+            <p>APIs are an essential part of modern applications.</p>
+            <p>Mobile applications, websites, payment systems, and third-party integrations often communicate through APIs.</p>
+            <p>A website may display a user-friendly interface, but much of its functionality is powered by backend API endpoints.</p>
+            <p>For example:</p>
+            <p><code>https://example.com/api/users/123</code></p>
+            <p>This endpoint might return information associated with a particular user.</p>
+            <p>The security question is whether the application verifies that the requesting user is authorized to access that information.</p>
+            <h3>What Should You Learn?</h3>
+            <p><strong>REST APIs:</strong> Understand HTTP methods, endpoints, status codes, and JSON responses.</p>
+            <p><strong>Authentication:</strong> Learn API keys, bearer tokens, session cookies, and OAuth.</p>
+            <p><strong>Authorization:</strong> Understand how APIs verify access to specific objects and operations.</p>
+            <p><strong>Mass Assignment:</strong> Learn how accepting unexpected user-controlled fields can affect sensitive application properties.</p>
+            <p><strong>Rate Limiting:</strong> Understand how applications restrict excessive requests.</p>
+            <p><strong>BOLA:</strong> Learn how APIs can expose objects belonging to other users when authorization checks are missing.</p>
+            <p><strong>JWT:</strong> Understand JSON Web Tokens, their structure, validation, expiration, and common implementation mistakes.</p>
+            <h3>Useful Tools</h3>
+            <ul>
+                <li>Burp Suite.</li>
+                <li>Postman.</li>
+                <li>Insomnia.</li>
+                <li>curl.</li>
+                <li>Browser Developer Tools.</li>
+                <li>OWASP ZAP.</li>
+            </ul>
+            <p>API security is an excellent area to develop once you are comfortable with HTTP and basic web application testing.</p>
+            <h2>12. Business Logic Vulnerabilities: Think Beyond Payloads</h2>
+            <p>Not every vulnerability is caused by incorrect input validation or insecure code.</p>
+            <p>Some weaknesses exist in the way an application is designed to operate.</p>
+            <p>These are called business logic vulnerabilities.</p>
+            <p>Imagine an e-commerce website.</p>
+            <p>A normal purchase process might be:</p>
+            <ol>
+                <li>Select a product.</li>
+                <li>Add it to the cart.</li>
+                <li>Apply a discount.</li>
+                <li>Complete payment.</li>
+                <li>Receive an order confirmation.</li>
+            </ol>
+            <p>A business logic weakness could exist if the application incorrectly handles discounts, transaction states, quantities, refunds, or account balances.</p>
+            <h3>Common Examples</h3>
+            <ul>
+                <li>Applying a discount multiple times when it should only be used once.</li>
+                <li>Manipulating transaction workflows.</li>
+                <li>Reusing a one-time operation.</li>
+                <li>Abusing referral systems.</li>
+                <li>Bypassing purchase restrictions.</li>
+                <li>Manipulating account balances through application logic.</li>
+                <li>Performing actions in an unexpected sequence.</li>
+            </ul>
+            <h3>How to Find Business Logic Vulnerabilities</h3>
+            <p>Start by understanding the application's normal workflow.</p>
+            <p>Then ask:</p>
+            <ul>
+                <li>What assumptions does the application make?</li>
+                <li>Which actions are supposed to happen only once?</li>
+                <li>Are there restrictions on quantities or values?</li>
+                <li>Does the server independently validate important information?</li>
+                <li>Can a workflow be completed in an unexpected order?</li>
+                <li>Are transactions handled consistently?</li>
+            </ul>
+            <p>Business logic testing requires patience and creativity.</p>
+            <p>It is one of the areas where understanding the application matters more than running automated scanners.</p>
+            <h2>13. Understanding Vulnerability Severity</h2>
+            <p>Not every security issue has the same level of impact.</p>
+            <p>A vulnerability exposing sensitive customer records is generally more serious than a minor cosmetic issue.</p>
+            <p>Bug bounty programs use severity assessment systems to help prioritize findings.</p>
+            <p>One widely used standard is CVSS.</p>
+            <h3>CVSS Severity Levels</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Score</th>
+                        <th>Severity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>0.0</td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td>0.1–3.9</td>
+                        <td>Low</td>
+                    </tr>
+                    <tr>
+                        <td>4.0–6.9</td>
+                        <td>Medium</td>
+                    </tr>
+                    <tr>
+                        <td>7.0–8.9</td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td>9.0–10.0</td>
+                        <td>Critical</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>However, bug bounty programs may use their own severity frameworks, reward policies, and vulnerability rating taxonomies.</p>
+            <h3>What Determines Severity?</h3>
+            <p>Consider the following factors:</p>
+            <p><strong>Confidentiality:</strong> Can an attacker access information they should not see?</p>
+            <p><strong>Integrity:</strong> Can an attacker modify information or application behavior?</p>
+            <p><strong>Availability:</strong> Can an attacker disrupt the application's availability?</p>
+            <p><strong>Privileges Required:</strong> Does exploitation require an existing account or special permissions?</p>
+            <p><strong>User Interaction:</strong> Does another user need to perform an action?</p>
+            <p><strong>Attack Complexity:</strong> How difficult is the vulnerability to exploit?</p>
+            <p><strong>Business Impact:</strong> What would the vulnerability mean for the organization and its users?</p>
+            <p>A good bug hunter does not exaggerate severity.</p>
+            <p>The impact must be supported by reproducible evidence.</p>
+            <h2>14. How to Write a Professional Bug Bounty Report</h2>
+            <p>Finding a vulnerability is only part of the job.</p>
+            <p>You must also explain it clearly.</p>
+            <p>A weak report can make a valid vulnerability difficult to understand. A well-written report helps the security team reproduce the issue and evaluate its impact.</p>
+            <h3>What Should a Bug Report Include?</h3>
+            <p><strong>1. Title</strong></p>
+            <p>Write a clear and descriptive vulnerability title.</p>
+            <p>Example:</p>
+            <p><code>IDOR Allows Unauthorized Access to Other Users' Invoice Records</code></p>
+            <p><strong>2. Summary</strong></p>
+            <p>Briefly explain the vulnerability and where it exists.</p>
+            <p><strong>3. Affected Asset</strong></p>
+            <p>Mention the in-scope domain, endpoint, application, or API.</p>
+            <p><strong>4. Steps to Reproduce</strong></p>
+            <p>Provide clear, numbered instructions.</p>
+            <p>Explain the conditions required to reproduce the issue using authorized test accounts.</p>
+            <p><strong>5. Proof of Concept</strong></p>
+            <p>Provide evidence demonstrating the security weakness.</p>
+            <p>This may include:</p>
+            <ul>
+                <li>Screenshots.</li>
+                <li>Redacted HTTP requests and responses.</li>
+                <li>Screen recordings.</li>
+                <li>Relevant logs.</li>
+                <li>Safe reproduction steps.</li>
+            </ul>
+            <p><strong>6. Impact</strong></p>
+            <p>Explain what an attacker could realistically achieve.</p>
+            <p>Do not claim impacts that you have not demonstrated.</p>
+            <p><strong>7. Remediation</strong></p>
+            <p>Suggest practical measures that could address the underlying weakness.</p>
+            <h3>Example Bug Report</h3>
+            <p><strong>Title:</strong> Unauthorized Access to Another User's Invoice Through Broken Object Level Authorization</p>
+            <p><strong>Summary:</strong></p>
+            <p>The application does not properly verify whether an authenticated user owns the invoice they are requesting. As a result, one user may be able to access invoice information belonging to another account.</p>
+            <p><strong>Affected Asset:</strong></p>
+            <p><code>https://example.com/api/invoices/{invoice_id}</code></p>
+            <p><strong>Steps to Reproduce:</strong></p>
+            <ol>
+                <li>Create two authorized test accounts.</li>
+                <li>Log in using the first account.</li>
+                <li>Access an invoice belonging to that account.</li>
+                <li>Record the relevant invoice identifier.</li>
+                <li>Using the second test account, request an invoice identifier belonging to the first account.</li>
+                <li>Observe whether the application returns information without verifying ownership.</li>
+            </ol>
+            <p><strong>Expected Result:</strong></p>
+            <p>The application should deny access to invoices that do not belong to the authenticated user.</p>
+            <p><strong>Actual Result:</strong></p>
+            <p>The application returns another user's invoice information.</p>
+            <p><strong>Impact:</strong></p>
+            <p>An attacker with an account could potentially access private invoice information belonging to other users.</p>
+            <p><strong>Remediation:</strong></p>
+            <p>Implement server-side object-level authorization checks for every invoice request. Verify that the authenticated user has permission to access the requested invoice.</p>
+            <p>This is an illustrative report. Never test another person's account or access real customer information without explicit authorization.</p>
+            <h2>15. Why Bug Bounty Reports Get Rejected</h2>
+            <p>Not every submission receives a bounty.</p>
+            <p>Sometimes, researchers discover a genuine technical issue that does not meet the program's requirements.</p>
+            <p>Here are common reasons for rejection.</p>
+            <h3>1. Out of Scope</h3>
+            <p>The affected asset is not authorized for testing or reporting.</p>
+            <h3>2. Duplicate</h3>
+            <p>Another researcher has already reported the same underlying vulnerability.</p>
+            <h3>3. Not Applicable</h3>
+            <p>The finding does not represent a security vulnerability under the program's policy.</p>
+            <h3>4. Informational</h3>
+            <p>The issue provides information but does not demonstrate meaningful security impact.</p>
+            <h3>5. Not Reproducible</h3>
+            <p>The security team cannot reproduce the reported behavior.</p>
+            <h3>6. Insufficient Impact</h3>
+            <p>The researcher identifies unusual behavior but cannot demonstrate a realistic security consequence.</p>
+            <h3>7. Missing Evidence</h3>
+            <p>The report does not contain enough information to validate the finding.</p>
+            <h3>8. Known Issue</h3>
+            <p>The organization is already aware of the problem.</p>
+            <h3>How to Avoid Rejections</h3>
+            <ul>
+                <li>Read the program policy carefully.</li>
+                <li>Confirm that the asset is in scope.</li>
+                <li>Check known issues when available.</li>
+                <li>Reproduce the finding before reporting.</li>
+                <li>Explain the security impact.</li>
+                <li>Include clear evidence.</li>
+                <li>Avoid submitting scanner output without validation.</li>
+                <li>Follow the program's reporting guidelines.</li>
+            </ul>
+            <p>A rejected report is not necessarily wasted effort. Review the feedback, understand what went wrong, and improve your methodology.</p>
+            <h2>16. Building Your Own Bug Bounty Hunting Workflow</h2>
+            <p>Successful researchers develop a repeatable process.</p>
+            <p>Instead of randomly jumping between tools and websites, create a structured workflow.</p>
+            <p>Here is a practical example.</p>
+            <h3>Phase 1: Program Selection</h3>
+            <p>Choose a program that matches your current skill level.</p>
+            <p>Review:</p>
+            <ul>
+                <li>Program rules.</li>
+                <li>Scope.</li>
+                <li>Out-of-scope assets.</li>
+                <li>Allowed testing methods.</li>
+                <li>Rate limits.</li>
+                <li>Reward conditions.</li>
+                <li>Disclosure policy.</li>
+            </ul>
+            <h3>Phase 2: Reconnaissance</h3>
+            <p>Collect information about the authorized target.</p>
+            <p>Identify:</p>
+            <ul>
+                <li>Domains and subdomains.</li>
+                <li>Web applications.</li>
+                <li>APIs.</li>
+                <li>Technologies.</li>
+                <li>Public endpoints.</li>
+                <li>Application functionality.</li>
+            </ul>
+            <h3>Phase 3: Asset Mapping</h3>
+            <p>Organize the discovered assets.</p>
+            <p>Separate them into categories such as:</p>
+            <ul>
+                <li>Main website.</li>
+                <li>Authentication system.</li>
+                <li>API.</li>
+                <li>User dashboard.</li>
+                <li>Administrative application.</li>
+                <li>Development environment.</li>
+            </ul>
+            <p>Only test assets that are explicitly authorized.</p>
+            <h3>Phase 4: Application Analysis</h3>
+            <p>Explore the application's functionality.</p>
+            <p>Understand:</p>
+            <ul>
+                <li>User roles.</li>
+                <li>Authentication flows.</li>
+                <li>Session management.</li>
+                <li>API communication.</li>
+                <li>File uploads.</li>
+                <li>Account management.</li>
+                <li>Business workflows.</li>
+            </ul>
+            <h3>Phase 5: Vulnerability Testing</h3>
+            <p>Test for relevant vulnerabilities.</p>
+            <p>Prioritize:</p>
+            <ul>
+                <li>Broken Access Control.</li>
+                <li>IDOR and BOLA.</li>
+                <li>Authentication weaknesses.</li>
+                <li>SQL Injection.</li>
+                <li>XSS.</li>
+                <li>SSRF.</li>
+                <li>Business logic issues.</li>
+                <li>API security problems.</li>
+            </ul>
+            <h3>Phase 6: Validation</h3>
+            <p>Confirm that the finding:</p>
+            <ul>
+                <li>Is reproducible.</li>
+                <li>Affects an authorized asset.</li>
+                <li>Violates an actual security boundary.</li>
+                <li>Has a demonstrable impact.</li>
+                <li>Does not rely on unsafe or prohibited testing.</li>
+            </ul>
+            <h3>Phase 7: Reporting</h3>
+            <p>Prepare a clear report with evidence, reproduction steps, impact, and remediation.</p>
+            <h3>Phase 8: Follow-Up</h3>
+            <p>Respond professionally to questions from the security team.</p>
+            <p>If a report is rejected, understand the reasoning and learn from it.</p>
+            <p>If it is accepted, keep track of the resolution and any disclosure requirements.</p>
+            <h2>17. Advanced Bug Bounty Hunting: Moving Beyond the Basics</h2>
+            <p>Once you understand common web vulnerabilities and can consistently perform structured testing, you can explore more advanced areas.</p>
+            <p>These topics often require deeper knowledge of application architecture, protocols, browser behavior, and backend systems.</p>
+            <h3>17.1 HTTP Request Smuggling</h3>
+            <p>HTTP Request Smuggling involves discrepancies in how different HTTP components interpret request boundaries.</p>
+            <p>It can affect systems using multiple layers, such as reverse proxies and backend servers.</p>
+            <p>Study:</p>
+            <ul>
+                <li>Content-Length.</li>
+                <li>Transfer-Encoding.</li>
+                <li>HTTP parsing.</li>
+                <li>Proxy and backend behavior.</li>
+                <li>Request boundary handling.</li>
+            </ul>
+            <h3>17.2 Race Conditions</h3>
+            <p>Race conditions occur when application behavior depends on the timing or ordering of concurrent operations.</p>
+            <p>They may affect:</p>
+            <ul>
+                <li>Payments.</li>
+                <li>Coupon redemption.</li>
+                <li>Inventory.</li>
+                <li>Account balances.</li>
+                <li>One-time operations.</li>
+            </ul>
+            <p>Understand how concurrent requests interact with database transactions and application state.</p>
+            <h3>17.3 OAuth and Authentication Flows</h3>
+            <p>OAuth and OpenID Connect are widely used for delegated authorization and authentication.</p>
+            <p>Study:</p>
+            <ul>
+                <li>Authorization Code Flow.</li>
+                <li>Redirect URI validation.</li>
+                <li>State parameter.</li>
+                <li>PKCE.</li>
+                <li>Token handling.</li>
+                <li>Scope validation.</li>
+                <li>Account linking.</li>
+            </ul>
+            <p>Misconfigurations in authentication flows can create serious account security risks.</p>
+            <h3>17.4 JSON Web Token Security</h3>
+            <p>JWTs are commonly used to represent claims between systems.</p>
+            <p>Understand:</p>
+            <ul>
+                <li>Token structure.</li>
+                <li>Header.</li>
+                <li>Payload.</li>
+                <li>Signature.</li>
+                <li>Expiration.</li>
+                <li>Issuer and audience validation.</li>
+                <li>Key management.</li>
+            </ul>
+            <p>Never assume that a decoded JWT is trustworthy. The application must correctly validate its signature and claims.</p>
+            <h3>17.5 Prototype Pollution</h3>
+            <p>Prototype Pollution is a JavaScript-related vulnerability involving unsafe modification of object prototypes.</p>
+            <p>Depending on the application and its usage of polluted objects, it may cause unexpected behavior or lead to more serious security issues.</p>
+            <h3>17.6 Web Cache Poisoning and Cache Deception</h3>
+            <p>These vulnerabilities involve differences in how applications and caching systems interpret requests and responses.</p>
+            <p>Study:</p>
+            <ul>
+                <li>Cache keys.</li>
+                <li>Cache headers.</li>
+                <li>Unkeyed inputs.</li>
+                <li>Response caching.</li>
+                <li>Static and dynamic content.</li>
+                <li>CDN behavior.</li>
+            </ul>
+            <h3>17.7 Advanced API Security</h3>
+            <p>Explore:</p>
+            <ul>
+                <li>GraphQL security.</li>
+                <li>API authorization.</li>
+                <li>Mass assignment.</li>
+                <li>Excessive data exposure.</li>
+                <li>Token validation.</li>
+                <li>API rate limiting.</li>
+                <li>Object-level access control.</li>
+            </ul>
+            <h3>17.8 Source Code Review</h3>
+            <p>As your skills improve, learn to review application source code.</p>
+            <p>Study:</p>
+            <ul>
+                <li>Authentication implementation.</li>
+                <li>Authorization middleware.</li>
+                <li>Database queries.</li>
+                <li>Input validation.</li>
+                <li>File handling.</li>
+                <li>Session management.</li>
+                <li>Dependency management.</li>
+                <li>Security configuration.</li>
+            </ul>
+            <p>Source code review helps you understand the root cause of vulnerabilities instead of only observing their external behavior.</p>
+            <h2>18. Bug Bounty Hunting Is Not About Money Alone</h2>
+            <p>Let's be realistic.</p>
+            <p>Bug bounty hunting is not a guaranteed income source.</p>
+            <p>You may spend days or weeks researching an application without finding a valid vulnerability.</p>
+            <p>Your first reports may be rejected. You may encounter duplicates, unclear policies, or findings that have little security impact.</p>
+            <p>Rewards vary significantly depending on the program, vulnerability severity, business impact, and program rules.</p>
+            <p>Some valid reports receive no monetary reward, especially under disclosure programs that do not offer bounties.</p>
+            <p>So don't approach bug bounty hunting with the expectation of earning money immediately.</p>
+            <p>Instead, focus on developing skills.</p>
+            <p>Your early goals should be:</p>
+            <ul>
+                <li>Understand HTTP deeply.</li>
+                <li>Become comfortable with Burp Suite.</li>
+                <li>Learn the OWASP Top 10.</li>
+                <li>Complete practical web security labs.</li>
+                <li>Understand API testing.</li>
+                <li>Write clear vulnerability reports.</li>
+                <li>Develop a consistent testing methodology.</li>
+            </ul>
+            <p>The money and recognition may come later, but the skills you develop will remain valuable throughout your cybersecurity career.</p>
+            <h2>19. Best Resources to Learn Bug Bounty Hunting</h2>
+            <p>The following resources can help you move from beginner to advanced-level web security research.</p>
+            <h3>Web Security and Practical Labs</h3>
+            <p><strong>PortSwigger Web Security Academy</strong></p>
+            <p>https://portswigger.net/web-security</p>
+            <p>A free resource with detailed explanations and interactive labs covering many web application vulnerabilities.</p>
+            <p><strong>TryHackMe</strong></p>
+            <p>https://tryhackme.com/</p>
+            <p>Guided cybersecurity learning paths covering networking, Linux, web security, and penetration testing.</p>
+            <p><strong>Hack The Box</strong></p>
+            <p>https://www.hackthebox.com/</p>
+            <p>Practical cybersecurity labs, challenges, and training environments.</p>
+            <p><strong>OWASP Juice Shop</strong></p>
+            <p>https://owasp.org/www-project-juice-shop/</p>
+            <p>An intentionally vulnerable web application for practicing application security.</p>
+            <p><strong>OWASP WebGoat</strong></p>
+            <p>https://owasp.org/www-project-webgoat/</p>
+            <p>A deliberately insecure application that teaches common web security weaknesses.</p>
+            <h3>Documentation and Security References</h3>
+            <p><strong>OWASP Top 10</strong></p>
+            <p>https://owasp.org/www-project-top-ten/</p>
+            <p>Understand common web application security risks.</p>
+            <p><strong>OWASP API Security Top 10</strong></p>
+            <p>https://owasp.org/www-project-api-security/</p>
+            <p>Learn about security risks affecting modern APIs.</p>
+            <p><strong>MDN Web Docs</strong></p>
+            <p>https://developer.mozilla.org/</p>
+            <p>Understand web technologies, browser behavior, JavaScript, HTTP, and APIs.</p>
+            <p><strong>CVE</strong></p>
+            <p>https://www.cve.org/</p>
+            <p>Research publicly identified vulnerabilities.</p>
+            <p><strong>NVD</strong></p>
+            <p>https://nvd.nist.gov/</p>
+            <p>Explore vulnerability information and CVSS-related details.</p>
+            <h3>Bug Bounty Platforms</h3>
+            <ul>
+                <li>https://www.hackerone.com/</li>
+                <li>https://www.bugcrowd.com/</li>
+                <li>https://www.intigriti.com/</li>
+                <li>https://www.yeswehack.com/</li>
+                <li>https://www.openbugbounty.org/</li>
+            </ul>
+            <h3>Learning From Other Researchers</h3>
+            <p>Study publicly disclosed vulnerability reports and security write-ups.</p>
+            <p>Pay attention to:</p>
+            <ul>
+                <li>How researchers identified the issue.</li>
+                <li>What application behavior they investigated.</li>
+                <li>How they validated the vulnerability.</li>
+                <li>What evidence they provided.</li>
+                <li>How they explained the impact.</li>
+                <li>How the organization fixed the problem.</li>
+            </ul>
+            <p>Don't simply copy payloads or techniques. Understand the reasoning behind each discovery.</p>
+            <h2>20. A 90-Day Bug Bounty Learning Roadmap</h2>
+            <p>If you're starting from scratch, here's a structured three-month learning plan.</p>
+            <p>The goal isn't to become an expert in 90 days. The goal is to build the foundation needed to begin conducting meaningful, authorized security research.</p>
+            <h3>Month 1: Build the Foundation</h3>
+            <p><strong>Week 1 — Networking and Linux</strong></p>
+            <ul>
+                <li>Learn IP addresses, DNS, TCP, UDP, and common ports.</li>
+                <li>Practice basic Linux commands.</li>
+                <li>Understand files, permissions, and processes.</li>
+                <li>Learn how browsers communicate with servers.</li>
+            </ul>
+            <p><strong>Week 2 — Web Technologies</strong></p>
+            <ul>
+                <li>Learn HTML, CSS, and JavaScript fundamentals.</li>
+                <li>Understand how websites are structured.</li>
+                <li>Learn basic backend concepts.</li>
+                <li>Understand databases and SQL.</li>
+            </ul>
+            <p><strong>Week 3 — HTTP and Browser Security</strong></p>
+            <ul>
+                <li>Study HTTP requests and responses.</li>
+                <li>Learn methods and status codes.</li>
+                <li>Understand cookies and sessions.</li>
+                <li>Explore browser developer tools.</li>
+                <li>Install and configure Burp Suite.</li>
+            </ul>
+            <p><strong>Week 4 — Security Fundamentals</strong></p>
+            <ul>
+                <li>Study authentication and authorization.</li>
+                <li>Learn the OWASP Top 10.</li>
+                <li>Understand common web application vulnerabilities.</li>
+                <li>Complete beginner-friendly security labs.</li>
+            </ul>
+            <h3>Month 2: Learn Practical Web Security</h3>
+            <p><strong>Week 5 — SQL Injection and XSS</strong></p>
+            <ul>
+                <li>Understand SQL Injection.</li>
+                <li>Study stored, reflected, and DOM-based XSS.</li>
+                <li>Practice in authorized training labs.</li>
+                <li>Learn how to validate findings.</li>
+            </ul>
+            <p><strong>Week 6 — Access Control and Authentication</strong></p>
+            <ul>
+                <li>Study IDOR and BOLA.</li>
+                <li>Understand privilege escalation.</li>
+                <li>Learn session security.</li>
+                <li>Practice authentication testing.</li>
+            </ul>
+            <p><strong>Week 7 — APIs and Server-Side Vulnerabilities</strong></p>
+            <ul>
+                <li>Understand REST APIs.</li>
+                <li>Learn API authentication.</li>
+                <li>Study SSRF, path traversal, and file upload vulnerabilities.</li>
+                <li>Explore API testing with Burp Suite and Postman.</li>
+            </ul>
+            <p><strong>Week 8 — Reconnaissance</strong></p>
+            <ul>
+                <li>Learn passive and active reconnaissance.</li>
+                <li>Study subdomain enumeration.</li>
+                <li>Understand asset discovery.</li>
+                <li>Practice mapping applications in authorized environments.</li>
+            </ul>
+            <h3>Month 3: Start Real-World Research</h3>
+            <p><strong>Week 9 — Business Logic</strong></p>
+            <ul>
+                <li>Understand application workflows.</li>
+                <li>Study race conditions.</li>
+                <li>Learn how business logic vulnerabilities occur.</li>
+                <li>Practice identifying unusual application behavior.</li>
+            </ul>
+            <p><strong>Week 10 — Bug Bounty Platforms</strong></p>
+            <ul>
+                <li>Create researcher accounts.</li>
+                <li>Explore public programs.</li>
+                <li>Read program policies.</li>
+                <li>Understand scope and reporting requirements.</li>
+                <li>Select a beginner-friendly program.</li>
+            </ul>
+            <p><strong>Week 11 — Authorized Testing</strong></p>
+            <ul>
+                <li>Perform structured reconnaissance.</li>
+                <li>Map the application.</li>
+                <li>Explore its functionality.</li>
+                <li>Test relevant vulnerability classes within scope.</li>
+                <li>Document potential findings.</li>
+            </ul>
+            <p><strong>Week 12 — Reporting and Improvement</strong></p>
+            <ul>
+                <li>Validate potential vulnerabilities.</li>
+                <li>Write professional reports.</li>
+                <li>Review publicly disclosed reports.</li>
+                <li>Improve your methodology.</li>
+                <li>Build a personal vulnerability research portfolio.</li>
+            </ul>
+            <p>At the end of 90 days, you should have a much stronger foundation in web application security and a repeatable approach to authorized bug bounty research.</p>
+            <h2>21. The Mindset of a Successful Bug Hunter</h2>
+            <p>Technical skills are important, but mindset matters just as much.</p>
+            <p>The best researchers are not necessarily the people who know the most tools or memorize the most payloads.</p>
+            <p>They are the people who understand how applications behave and know how to question their assumptions.</p>
+            <p>Develop these habits:</p>
+            <p><strong>Be Curious:</strong> Explore how applications work instead of blindly following tutorials.</p>
+            <p><strong>Be Patient:</strong> A meaningful vulnerability may take days or weeks to discover.</p>
+            <p><strong>Think Like an Attacker:</strong> Consider how application features could be misused, while staying within authorized testing boundaries.</p>
+            <p><strong>Think Like a Developer:</strong> Understand why the vulnerability exists and how it should be fixed.</p>
+            <p><strong>Document Everything:</strong> Keep organized notes about targets, observations, testing methods, and findings.</p>
+            <p><strong>Learn From Rejections:</strong> A rejected report can teach you about scope, severity, reproducibility, and impact.</p>
+            <p><strong>Stay Updated:</strong> Web technologies and security vulnerabilities evolve constantly.</p>
+            <p><strong>Be Professional:</strong> Respect program owners, other researchers, and the people whose information you are helping protect.</p>
+            <h2>Conclusion: From Learning to Finding Your First Bug</h2>
+            <p>Bug bounty hunting is a journey.</p>
+            <p>It starts with understanding how the internet works, learning Linux, exploring web technologies, and studying application security.</p>
+            <p>Then comes reconnaissance, vulnerability discovery, API testing, business logic analysis, and professional reporting.</p>
+            <p>There is no shortcut to becoming a skilled bug hunter.</p>
+            <p>You need to build your fundamentals, practice consistently, learn from mistakes, and develop the ability to understand application behavior.</p>
+            <p>Don't measure your progress only by the number of vulnerabilities you find or the amount of money you earn.</p>
+            <p>Measure it by how much better you understand security today compared with yesterday.</p>
+            <p>Start small. Practice legally. Document your findings. Keep improving.</p>
+            <p>And remember:</p>
+            <p><strong>The goal isn't just to find a bug. It's to understand why it exists, prove its impact, and help make the internet safer.</strong></p>
+            <p>Happy Hunting. Stay Ethical. Stay Curious.</p>
+        </div>
+
+        <div class="post-footer">
+            <div class="post-tags">
+                <span>#bughunting</span>
+                <span>#bugbounty</span>
+                <span>#websecurity</span>
+                <span>#methodology</span>
+            </div>
+        </div>
+    </article>
+
+    <div class="quick-nav post-links">
+        <a href="/blog/vulnerabilities/">vulnerabilities</a>
+        <a href="/blog/pentester-roadmap/">pentesting</a>
+    </div>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+
+</html>

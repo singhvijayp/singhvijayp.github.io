@@ -91,7 +91,7 @@
                 <li>Weak or default passwords.</li>
                 <li>Outdated software.</li>
                 <li>Improper access controls.</li>
-                <li><a href="/blog/cybersecurity-vulnerabilities/">SQL Injection vulnerabilities</a>.</li>
+                <li><a href="/blog/vulnerabilities/">SQL Injection vulnerabilities</a>.</li>
                 <li>Misconfigured servers.</li>
             </ul>
             <blockquote>A vulnerability is the weakness itself, not the attack.</blockquote>
@@ -338,7 +338,7 @@
                 <li><strong>3. Privilege Escalation (Privesc):</strong> Gaining permissions beyond those originally assigned—either <em>Vertical</em> (low-privileged account → administrator/root) or <em>Horizontal</em> (accessing another user's account at a similar privilege level).</li>
                 <li><strong>4. Lateral Movement:</strong> Moving from one compromised system or account to another within an environment using compromised credentials or weaknesses.</li>
                 <li><strong>5. Pivoting:</strong> Using an already accessible or compromised system as a stepping stone to reach other network segments or systems that aren't directly accessible.</li>
-                <li><strong>6. Reverse Shell:</strong> The target system initiates a connection back to a waiting listener, providing interactive command-line access. Always study these in isolated, authorized environments like a <a href="/blog/set-up-your-hacking-lab/">local hacking lab</a>.</li>
+                <li><strong>6. Reverse Shell:</strong> The target system initiates a connection back to a waiting listener, providing interactive command-line access. Always study these in isolated, authorized environments like a <a href="/blog/hacking-lab/">local hacking lab</a>.</li>
                 <li><strong>7. Command and Control (C2):</strong> The infrastructure and communication mechanisms used to send instructions to compromised systems or receive data back.</li>
             </ul>
 
@@ -367,8 +367,8 @@
 
             <h2>04. Web Application Security Terminologies</h2>
             <p>
-                If you're interested in web security, <a href="/blog/how-to-become-a-penetration-tester/">penetration
-                testing</a>, or <a href="/blog/how-to-do-bug-hunting/">bug bounty hunting</a>, this section is
+                If you're interested in web security, <a href="/blog/pentester-roadmap/">penetration
+                testing</a>, or <a href="/blog/bug-hunting/">bug bounty hunting</a>, this section is
                 particularly important. Web applications combine browsers, servers, databases, APIs, and authentication
                 systems—and each component can introduce weaknesses.
             </p>
@@ -416,10 +416,10 @@
             </table>
 
             <ul>
-                <li><strong>5. <a href="/blog/cybersecurity-vulnerabilities/">SQL Injection (SQLi)</a>:</strong> Improperly handled user input becomes part of a database query, letting attackers read or modify data or bypass authentication.</li>
+                <li><strong>5. <a href="/blog/vulnerabilities/">SQL Injection (SQLi)</a>:</strong> Improperly handled user input becomes part of a database query, letting attackers read or modify data or bypass authentication.</li>
                 <li><strong>6. Cross-Site Scripting (XSS):</strong> Untrusted content executes as script in another user's browser—<em>Stored</em> (saved by app), <em>Reflected</em> (returned in response), or <em>DOM-Based</em> (unsafe client-side DOM handling).</li>
                 <li><strong>7. Cross-Site Request Forgery (CSRF):</strong> Tricks an authenticated user's browser into sending an unwanted request to a site where they are logged in. Mitigated with anti-CSRF tokens and cookie settings.</li>
-                <li><strong>8. <a href="/blog/owasp-top-10/">Server-Side Request Forgery (SSRF)</a>:</strong> Manipulating a server into making unintended requests to internal services or other resources.</li>
+                <li><strong>8. <a href="/blog/vulnerabilities/">Server-Side Request Forgery (SSRF)</a>:</strong> Manipulating a server into making unintended requests to internal services or other resources.</li>
                 <li><strong>9. IDOR – Insecure Direct Object Reference:</strong> Accessing another user's resources by manipulating object identifiers (e.g., changing an account ID in a URL) when authorization checks are missing.</li>
             </ul>
 
@@ -454,7 +454,7 @@
                 You cannot understand cybersecurity properly without understanding
                 <a href="/blog/master-networking-first/">networking</a>. Almost every security operation involves
                 communication between devices, systems, or networks. (See <a href="/blog/networking-basics/">networking
-                basics</a> and <a href="/blog/how-data-moves-across-the-internet/">how data moves across the internet</a>.)
+                basics</a> and <a href="/blog/internet-anatomy/">how data moves across the internet</a>.)
             </p>
             <ul>
                 <li><strong>1. IP Address:</strong> Numerical identifier assigned to a network interface—<code>IPv4</code> (32-bit, e.g., <code>192.168.1.1</code>) or <code>IPv6</code> (128-bit, e.g., <code>2001:db8::1</code>).</li>
@@ -581,7 +581,7 @@
             <h2>08. Understanding Red Team, Blue Team, and Purple Team</h2>
             <p>These three terms describe different approaches to improving an organization's security:</p>
             <ul>
-                <li><strong>Red Team – The Attackers:</strong> Simulates adversarial behaviour through authorized <a href="/blog/how-to-become-a-penetration-tester/">penetration testing</a> and attack simulations to discover how an attacker might compromise the environment.</li>
+                <li><strong>Red Team – The Attackers:</strong> Simulates adversarial behaviour through authorized <a href="/blog/pentester-roadmap/">penetration testing</a> and attack simulations to discover how an attacker might compromise the environment.</li>
                 <li><strong>Blue Team – The Defenders:</strong> Focuses on protecting systems, monitoring infrastructure, investigating alerts, and stopping threats before they cause serious damage.</li>
                 <li><strong>Purple Team – Working Together:</strong> Brings Red and Blue Teams together—the Red Team simulates an authorized attack while the Blue Team verifies whether monitoring detects it, then both share findings to strengthen defences.</li>
             </ul>
@@ -630,7 +630,6 @@
         <div class="post-footer">
             <div class="post-tags">
                 <span>#terminology</span>
-                <span>#glossary</span>
                 <span>#cybersecurity</span>
                 <span>#fundamentals</span>
             </div>
@@ -639,7 +638,7 @@
 
     <div class="quick-nav post-links">
         <a href="/blog/cybersec-basics/">cybersec basics</a>
-        <a href="/blog/cybersecurity-vulnerabilities/">vulnerabilities</a>
+        <a href="/blog/vulnerabilities/">vulnerabilities</a>
     </div>
 
     <script src="/assets/js/main.js"></script>

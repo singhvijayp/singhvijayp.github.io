@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTTP Status Codes Explained</title>
+    <title>HTTP Status Codes Explained: Understanding Web Responses from 1xx to 5xx</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
@@ -21,14 +21,13 @@
     <article class="post-wrapper">
         <div class="post-meta">
             <span>november 23, 2026</span>
-            <span>7 min read</span>
+            <span>11 min read</span>
         </div>
 
-        <h1 class="post-title">http status codes, explained</h1>
+        <h1 class="post-title">http status codes explained: understanding web responses from 1xx to 5xx</h1>
 
         <p class="post-intro">
-            every HTTP response begins with a three-digit status code. whether you are debugging an API, reading access
-            logs, or testing web security in Burp Suite, knowing what each range signals saves huge amounts of time.
+            Learn HTTP status codes from 1xx to 5xx, understand their meanings, and discover how penetration testers analyse web server responses.
         </p>
 
         <div class="post-content">
@@ -37,178 +36,363 @@
                 <figcaption>quick mental model: 2xx = worked, 3xx = go elsewhere, 4xx = client mistake, 5xx = server broke.</figcaption>
             </figure>
 
-            <h2>the five status code classes</h2>
-            <p>
-                <strong>example:</strong> imagine ordering coffee at a counter. <code>200 OK</code> means here is your
-                coffee; <code>302 Found</code> means go to the pickup counter instead; <code>401 Unauthorized</code>
-                means show your ID first; and <code>500 Internal Server Error</code> means the espresso machine just
-                broke.
-            </p>
+            <p>Every time you visit a website, submit a form, log in to an account, or interact with an API, something happens behind the scenes.</p>
+            <p>But how do you know whether your request was successful, redirected, rejected, or failed?</p>
+            <p>That's where <strong>HTTP Status Codes</strong> come in.</p>
+            <p>If you've ever encountered messages like <code>200 OK</code>, <code>301 Moved Permanently</code>, <code>403 Forbidden</code>, or <code>404 Not Found</code>, you've already seen HTTP status codes in action.</p>
+            <p>But these codes are more than just numbers displayed by a browser. They help developers, system administrators, and penetration testers understand how web applications respond to different requests.</p>
+            <p>In cybersecurity, even a small difference in a server's response can reveal something important about how an application works.</p>
+            <p>Let's break them down.</p>
+            <h2>What Are HTTP Status Codes?</h2>
+            <p>HTTP (Hypertext Transfer Protocol) status codes are three-digit numbers returned by a server in response to an HTTP request made by a client.</p>
+            <p>In simple terms, they tell us what happened to the request.</p>
+            <p>Whenever a client, such as a web browser, mobile application, or API tool, sends a request to a server, the server responds with an HTTP response. The status code is included in the response's status line.</p>
+            <p>For example:</p>
+            <pre><code>HTTP/1.1 200 OK</code></pre>
+            <p>Here's what each part means:</p>
             <ul>
-                <li><strong>1xx (Informational)</strong> — request received, continuing process.</li>
-                <li><strong>2xx (Success)</strong> — request was understood and accepted.</li>
-                <li><strong>3xx (Redirection)</strong> — further action needed (usually following a <code>Location</code> header).</li>
-                <li><strong>4xx (Client Error)</strong> — problem with the client’s request, auth, or permissions.</li>
-                <li><strong>5xx (Server Error)</strong> — server failed to fulfill a valid request.</li>
+                <li><strong>HTTP/1.1:</strong> The HTTP protocol version.</li>
+                <li><strong>200:</strong> The numerical status code.</li>
+                <li><strong>OK:</strong> The reason phrase describing the result.</li>
             </ul>
-
-            <h2>1xx &amp; 2xx — informational and success</h2>
+            <p>Every HTTP status code belongs to one of five categories, determined by its first digit.</p>
+            <h2>The Five Categories of HTTP Status Codes</h2>
             <table>
                 <thead>
                     <tr>
-                        <th>code</th>
-                        <th>name</th>
-                        <th>what it means</th>
+                        <th>Category</th>
+                        <th>Meaning</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><code>101</code></td>
+                        <td>1xx</td>
+                        <td>Informational — The request has been received and processing is continuing.</td>
+                    </tr>
+                    <tr>
+                        <td>2xx</td>
+                        <td>Successful — The request was successfully processed.</td>
+                    </tr>
+                    <tr>
+                        <td>3xx</td>
+                        <td>Redirection — Further action is required to complete the request.</td>
+                    </tr>
+                    <tr>
+                        <td>4xx</td>
+                        <td>Client Error — The request cannot be fulfilled because of a client-side issue.</td>
+                    </tr>
+                    <tr>
+                        <td>5xx</td>
+                        <td>Server Error — The server failed to fulfil an apparently valid request.</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Let's understand the important status codes in each category.</p>
+            <h2>1. 1xx — Informational Responses</h2>
+            <p>These responses indicate that the server has received the initial request information and communication is continuing.</p>
+            <p>They are generally temporary responses sent before the final response.</p>
+            <h3>100 — Continue</h3>
+            <p>The server has received the initial part of the request and has not rejected it. It is telling the client to continue sending the remaining request content.</p>
+            <p><strong>Example:</strong> A client wants to upload a large file. The server responds with <code>100 Continue</code>, allowing the client to proceed with the upload.</p>
+            <h3>101 — Switching Protocols</h3>
+            <p>The server agrees to switch the communication protocol as requested by the client.</p>
+            <p><strong>Example:</strong> A browser requests an upgrade from HTTP to the WebSocket protocol, and the server accepts the protocol switch.</p>
+            <h3>102 — Processing</h3>
+            <p>The server has received and is processing the request, but it has not yet completed it.</p>
+            <p><strong>Example:</strong> A server is handling a complex operation that may take some time to finish.</p>
+            <h2>2. 2xx — Successful Responses</h2>
+            <p>This is the category we generally want to see.</p>
+            <p>It indicates that the client's request was successfully received, understood, and accepted.</p>
+            <p>However, different 2xx codes describe different types of successful operations.</p>
+            <h3>200 — OK</h3>
+            <p>The request was successful. The response usually contains the requested resource or the result of the requested action.</p>
+            <p><strong>Example:</strong> You open a webpage, and the server successfully returns its content.</p>
+            <h3>201 — Created</h3>
+            <p>The request was successful, and a new resource was created.</p>
+            <p><strong>Example:</strong> You register a new account, and the server successfully creates your user profile.</p>
+            <h3>202 — Accepted</h3>
+            <p>The server has accepted the request for processing, but the processing has not necessarily been completed.</p>
+            <p><strong>Example:</strong> You submit a report for background processing, and the server accepts the task to be handled later.</p>
+            <h3>204 — No Content</h3>
+            <p>The request was successfully processed, but the server has no content to return in the response body.</p>
+            <p><strong>Example:</strong> You delete a resource through an API, and the server confirms the operation without returning additional information.</p>
+            <h3>206 — Partial Content</h3>
+            <p>The server is returning only part of the requested resource.</p>
+            <p><strong>Example:</strong> A video player requests a specific byte range of a video file instead of downloading the entire file.</p>
+            <h2>3. 3xx — Redirection Responses</h2>
+            <p>These responses indicate that the client needs to take another action, usually by accessing a different URL.</p>
+            <p>Redirection responses are commonly used when websites change URLs, resources move, or browsers need to reuse cached content.</p>
+            <h3>301 — Moved Permanently</h3>
+            <p>The requested resource has permanently moved to a new URL. The new location is generally provided through the <code>Location</code> header.</p>
+            <p><strong>Example:</strong> A website permanently moves from an old URL to a new domain.</p>
+            <h3>302 — Found</h3>
+            <p>The requested resource is temporarily available at a different URL.</p>
+            <p>The original URL should generally continue to be used for future requests.</p>
+            <p><strong>Example:</strong> A website temporarily redirects visitors to a maintenance page.</p>
+            <h3>303 — See Other</h3>
+            <p>The server tells the client to retrieve the result from another URL, generally using a GET request.</p>
+            <p><strong>Example:</strong> After submitting a form, a website redirects the user to a confirmation page.</p>
+            <h3>304 — Not Modified</h3>
+            <p>The requested resource has not changed since the client's cached version was stored.</p>
+            <p>The browser can reuse its cached copy instead of downloading the resource again.</p>
+            <p><strong>Example:</strong> You revisit a webpage, and the browser checks whether its cached content is still valid. The server responds with <code>304 Not Modified</code>.</p>
+            <h3>307 — Temporary Redirect</h3>
+            <p>The requested resource is temporarily available at another URL, and the client must preserve the original HTTP method when following the redirect.</p>
+            <p><strong>Example:</strong> A POST request is temporarily redirected to another endpoint without changing it into a GET request.</p>
+            <h3>308 — Permanent Redirect</h3>
+            <p>The requested resource has permanently moved to another URL. The original HTTP method must be preserved when following the redirect.</p>
+            <p><strong>Example:</strong> A website permanently changes an API endpoint while maintaining the original request method.</p>
+            <h2>4. 4xx — Client Error Responses</h2>
+            <p>This category is particularly important when analysing web applications and APIs.</p>
+            <p>A 4xx response generally indicates that the request cannot be fulfilled because of an issue with the request, authentication, permissions, or the requested resource.</p>
+            <p>Here are some commonly encountered codes.</p>
+            <h3>400 — Bad Request</h3>
+            <p>The server cannot process the request because it contains invalid syntax, incorrect formatting, or other request-related issues.</p>
+            <p><strong>Example:</strong> An API request contains malformed JSON.</p>
+            <h3>401 — Unauthorized</h3>
+            <p>The request lacks valid authentication credentials. The client needs to authenticate to access the requested resource.</p>
+            <p><strong>Example:</strong> You try to access a protected API endpoint without a valid login token.</p>
+            <h3>403 — Forbidden</h3>
+            <p>The server understands the request but refuses to provide access to the requested resource.</p>
+            <p><strong>Example:</strong> A regular user tries to access an administrator-only page.</p>
+            <h3>404 — Not Found</h3>
+            <p>The server cannot find the requested resource.</p>
+            <p><strong>Example:</strong> You visit a webpage using a URL that doesn't exist.</p>
+            <h3>405 — Method Not Allowed</h3>
+            <p>The HTTP method used in the request is not supported for the requested resource.</p>
+            <p><strong>Example:</strong> An API endpoint supports GET requests but rejects DELETE requests.</p>
+            <h3>406 — Not Acceptable</h3>
+            <p>The server cannot provide a response matching the formats specified in the client's <code>Accept</code> headers.</p>
+            <p><strong>Example:</strong> A client requests a particular response format that the server does not support.</p>
+            <h3>408 — Request Timeout</h3>
+            <p>The server did not receive the complete request within the time it was willing to wait.</p>
+            <p><strong>Example:</strong> A client takes too long to send its request to the server.</p>
+            <h3>409 — Conflict</h3>
+            <p>The request conflicts with the current state of the resource.</p>
+            <p><strong>Example:</strong> A user attempts to create an account using a username that is already registered.</p>
+            <h3>410 — Gone</h3>
+            <p>The requested resource is no longer available, and the server indicates that this is likely a permanent condition.</p>
+            <p><strong>Example:</strong> A website removes an old page and explicitly indicates that it will not return.</p>
+            <h3>413 — Content Too Large</h3>
+            <p>The request body exceeds the size limit accepted by the server.</p>
+            <p><strong>Example:</strong> You attempt to upload a file that exceeds the application's upload limit.</p>
+            <h3>414 — URI Too Long</h3>
+            <p>The requested URI is longer than the server is willing to process.</p>
+            <p><strong>Example:</strong> A request contains an excessively long URL or query string.</p>
+            <h3>415 — Unsupported Media Type</h3>
+            <p>The server refuses to process the request because the supplied content format is not supported.</p>
+            <p><strong>Example:</strong> An API expects JSON but receives an unsupported content type.</p>
+            <h3>422 — Unprocessable Content</h3>
+            <p>The server understands the request format, but it cannot process the instructions or data provided.</p>
+            <p><strong>Example:</strong> An account registration request contains valid JSON but fails validation because the email address is invalid.</p>
+            <h3>429 — Too Many Requests</h3>
+            <p>The client has sent too many requests within a given period.</p>
+            <p>This response is commonly associated with rate limiting.</p>
+            <p><strong>Example:</strong> An API blocks further requests temporarily because a client has exceeded its allowed request limit.</p>
+            <h2>5. 5xx — Server Error Responses</h2>
+            <p>Unlike 4xx responses, 5xx status codes indicate that the server failed to fulfil an apparently valid request.</p>
+            <p>These errors may occur because of server-side problems, application failures, configuration issues, or temporary service interruptions.</p>
+            <h3>500 — Internal Server Error</h3>
+            <p>The server encountered an unexpected condition that prevented it from completing the request.</p>
+            <p><strong>Example:</strong> An application encounters an unhandled exception while processing a request.</p>
+            <h3>501 — Not Implemented</h3>
+            <p>The server does not support the functionality required to fulfil the request.</p>
+            <p><strong>Example:</strong> A client sends a request using a feature or method that the server has not implemented.</p>
+            <h3>502 — Bad Gateway</h3>
+            <p>A server acting as a gateway or proxy receives an invalid response from an upstream server.</p>
+            <p><strong>Example:</strong> A reverse proxy attempts to communicate with an application server but receives an invalid response.</p>
+            <h3>503 — Service Unavailable</h3>
+            <p>The server is temporarily unable to handle the request, often because of maintenance or excessive traffic.</p>
+            <p><strong>Example:</strong> A website becomes unavailable during heavy traffic or scheduled maintenance.</p>
+            <h3>504 — Gateway Timeout</h3>
+            <p>A gateway or proxy server does not receive a timely response from an upstream server.</p>
+            <p><strong>Example:</strong> A reverse proxy waits for an application server, but the application takes too long to respond.</p>
+            <h3>505 — HTTP Version Not Supported</h3>
+            <p>The server does not support the HTTP protocol version used in the request.</p>
+            <p><strong>Example:</strong> A client attempts to communicate using an HTTP version that the server does not support.</p>
+            <h2>Why Should Penetration Testers Understand HTTP Status Codes?</h2>
+            <p>Understanding HTTP status codes is an essential part of web application security testing.</p>
+            <p>When performing penetration testing, we don't just look at what a website displays. We also analyse how the server responds to different requests.</p>
+            <p>A status code can provide clues about authentication, access control, application behaviour, and server configuration.</p>
+            <p>Here are a few examples:</p>
+            <ul>
+                <li><strong>200 OK:</strong> Check whether the response exposes sensitive information or unintended data.</li>
+                <li><strong>301 / 302:</strong> Examine redirect behaviour and investigate potential open redirect vulnerabilities.</li>
+                <li><strong>401 Unauthorized:</strong> Understand how authentication is implemented and how protected endpoints respond to missing or invalid credentials.</li>
+                <li><strong>403 Forbidden:</strong> Examine access controls and verify whether users can access resources beyond their permissions.</li>
+                <li><strong>404 Not Found:</strong> Understand how the application handles unavailable resources and whether its responses reveal unnecessary information.</li>
+                <li><strong>405 Method Not Allowed:</strong> Check whether HTTP methods are correctly restricted for different endpoints.</li>
+                <li><strong>429 Too Many Requests:</strong> Understand rate-limiting behaviour and how the application handles excessive requests.</li>
+                <li><strong>500 Internal Server Error:</strong> Investigate unexpected application behaviour and check whether error responses expose sensitive technical details.</li>
+                <li><strong>502 / 503 / 504:</strong> Investigate possible backend failures, service availability issues, and infrastructure problems.</li>
+            </ul>
+            <p>One important thing to remember: <strong>A status code alone does not confirm a vulnerability.</strong> It is a signal that helps us understand the application's behaviour and decide what to investigate next.</p>
+            <h3>Analysing Status Codes with Burp Suite</h3>
+            <p>Tools like Burp Suite make this analysis easier.</p>
+            <p>During an authorised security assessment, you can:</p>
+            <ol>
+                <li>Intercept HTTP requests sent by your browser.</li>
+                <li>Inspect the server's response and status code.</li>
+                <li>Modify request parameters and headers.</li>
+                <li>Compare responses from different requests.</li>
+                <li>Investigate unexpected status codes and application behaviour.</li>
+            </ol>
+            <p>For example, you might send a request as a normal user and receive <code>403 Forbidden</code>. You can then investigate whether the application's access controls are correctly enforced across other endpoints.</p>
+            <p>This is how understanding basic HTTP communication becomes useful during real-world penetration testing.</p>
+            <h2>Quick Reference: Important HTTP Status Codes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>100</td>
+                        <td>Continue</td>
+                    </tr>
+                    <tr>
+                        <td>101</td>
                         <td>Switching Protocols</td>
-                        <td>upgrading connection (commonly HTTP → WebSocket)</td>
                     </tr>
                     <tr>
-                        <td><code>200</code></td>
+                        <td>200</td>
                         <td>OK</td>
-                        <td>standard successful GET/POST response</td>
                     </tr>
                     <tr>
-                        <td><code>201</code></td>
+                        <td>201</td>
                         <td>Created</td>
-                        <td>new resource created (typical after POST)</td>
                     </tr>
                     <tr>
-                        <td><code>204</code></td>
+                        <td>202</td>
+                        <td>Accepted</td>
+                    </tr>
+                    <tr>
+                        <td>204</td>
                         <td>No Content</td>
-                        <td>succeeded with no response body (common on DELETE)</td>
                     </tr>
-                </tbody>
-            </table>
-
-            <h2>3xx — redirection</h2>
-            <table>
-                <thead>
                     <tr>
-                        <th>code</th>
-                        <th>name</th>
-                        <th>what it means</th>
+                        <td>206</td>
+                        <td>Partial Content</td>
                     </tr>
-                </thead>
-                <tbody>
                     <tr>
-                        <td><code>301</code></td>
+                        <td>301</td>
                         <td>Moved Permanently</td>
-                        <td>cached by browsers; permanent URL change</td>
                     </tr>
                     <tr>
-                        <td><code>302</code></td>
+                        <td>302</td>
                         <td>Found</td>
-                        <td>temporary redirect; browsers may convert POST to GET</td>
                     </tr>
                     <tr>
-                        <td><code>304</code></td>
+                        <td>303</td>
+                        <td>See Other</td>
+                    </tr>
+                    <tr>
+                        <td>304</td>
                         <td>Not Modified</td>
-                        <td>client’s cached copy is still fresh</td>
                     </tr>
                     <tr>
-                        <td><code>307 / 308</code></td>
-                        <td>Temporary / Permanent Redirect</td>
-                        <td>strictly preserves the original HTTP method (POST stays POST)</td>
+                        <td>307</td>
+                        <td>Temporary Redirect</td>
                     </tr>
-                </tbody>
-            </table>
-            <p>
-                <strong>security note:</strong> watch <code>302</code>/<code>307</code> redirects carefully—if the
-                <code>Location</code> header comes from user input (e.g., <code>?next=</code>), it may indicate an
-                <strong>Open Redirect</strong>, or an admin page redirecting unauthenticated users while still leaking
-                sensitive HTML in the response body!
-            </p>
-
-            <h2>4xx — client errors</h2>
-            <table>
-                <thead>
                     <tr>
-                        <th>code</th>
-                        <th>name</th>
-                        <th>what it means</th>
+                        <td>308</td>
+                        <td>Permanent Redirect</td>
                     </tr>
-                </thead>
-                <tbody>
                     <tr>
-                        <td><code>400</code></td>
+                        <td>400</td>
                         <td>Bad Request</td>
-                        <td>malformed syntax, invalid JSON, or missing parameters</td>
                     </tr>
                     <tr>
-                        <td><code>401</code></td>
+                        <td>401</td>
                         <td>Unauthorized</td>
-                        <td>unauthenticated—missing or invalid credentials/token</td>
                     </tr>
                     <tr>
-                        <td><code>403</code></td>
+                        <td>403</td>
                         <td>Forbidden</td>
-                        <td>authenticated, but lacking permission for this resource</td>
                     </tr>
                     <tr>
-                        <td><code>404</code></td>
+                        <td>404</td>
                         <td>Not Found</td>
-                        <td>endpoint or resource does not exist (or hidden intentionally)</td>
                     </tr>
                     <tr>
-                        <td><code>405</code></td>
+                        <td>405</td>
                         <td>Method Not Allowed</td>
-                        <td>e.g., sending POST to a GET-only route</td>
                     </tr>
                     <tr>
-                        <td><code>429</code></td>
+                        <td>406</td>
+                        <td>Not Acceptable</td>
+                    </tr>
+                    <tr>
+                        <td>408</td>
+                        <td>Request Timeout</td>
+                    </tr>
+                    <tr>
+                        <td>409</td>
+                        <td>Conflict</td>
+                    </tr>
+                    <tr>
+                        <td>410</td>
+                        <td>Gone</td>
+                    </tr>
+                    <tr>
+                        <td>413</td>
+                        <td>Content Too Large</td>
+                    </tr>
+                    <tr>
+                        <td>414</td>
+                        <td>URI Too Long</td>
+                    </tr>
+                    <tr>
+                        <td>415</td>
+                        <td>Unsupported Media Type</td>
+                    </tr>
+                    <tr>
+                        <td>422</td>
+                        <td>Unprocessable Content</td>
+                    </tr>
+                    <tr>
+                        <td>429</td>
                         <td>Too Many Requests</td>
-                        <td>rate limit triggered</td>
                     </tr>
-                </tbody>
-            </table>
-
-            <blockquote>
-                remember the rule: <code>401</code> means “who are you?”, <code>403</code> means “i know who you are,
-                and you can’t come in.”
-            </blockquote>
-
-            <h2>5xx — server errors</h2>
-            <table>
-                <thead>
                     <tr>
-                        <th>code</th>
-                        <th>name</th>
-                        <th>what it means</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><code>500</code></td>
+                        <td>500</td>
                         <td>Internal Server Error</td>
-                        <td>unhandled exception on the backend (often worth checking during fuzzing)</td>
                     </tr>
                     <tr>
-                        <td><code>502</code></td>
+                        <td>501</td>
+                        <td>Not Implemented</td>
+                    </tr>
+                    <tr>
+                        <td>502</td>
                         <td>Bad Gateway</td>
-                        <td>reverse proxy/load balancer received an invalid response from upstream</td>
                     </tr>
                     <tr>
-                        <td><code>503</code></td>
+                        <td>503</td>
                         <td>Service Unavailable</td>
-                        <td>server overloaded or down for maintenance</td>
                     </tr>
                     <tr>
-                        <td><code>504</code></td>
+                        <td>504</td>
                         <td>Gateway Timeout</td>
-                        <td>upstream server took too long to respond</td>
+                    </tr>
+                    <tr>
+                        <td>505</td>
+                        <td>HTTP Version Not Supported</td>
                     </tr>
                 </tbody>
             </table>
+            <h2>Final Thoughts</h2>
+            <p>HTTP status codes may look like simple three-digit numbers, but they communicate important information about how web applications work.</p>
+            <p>Whether you're learning web development, exploring APIs, or starting your journey in penetration testing, understanding these responses will help you analyse HTTP communication more effectively.</p>
+            <p>The next time you see a <code>403</code>, <code>404</code>, or <code>500</code> error, don't just treat it as a failed request. Look at what the response tells you.</p>
+            <p>Because in cybersecurity, sometimes the most useful information isn't in the request itself, but in how the server responds.</p>
+            <p><strong>Understand the Response. Analyse the Behaviour. Think Like a Pentester.</strong></p>
+            <h2>Secure Today. Safe Tomorrow.</h2>
         </div>
 
         <div class="post-footer">
             <div class="post-tags">
-                <span>#http</span>
                 <span>#web</span>
                 <span>#networking</span>
                 <span>#cybersecurity</span>
@@ -218,7 +402,7 @@
 
     <div class="quick-nav post-links">
         <a href="/blog/protocols-explained/">protocols</a>
-        <a href="/blog/how-to-do-bug-hunting/">bug hunting</a>
+        <a href="/blog/bug-hunting/">bug hunting</a>
     </div>
 
     <script src="/assets/js/main.js"></script>

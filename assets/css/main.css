@@ -4,6 +4,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 
+/* ==========================================================================
+   Table of Contents
+   1. Global Styles, Theme Variables & Navigation
+   2. Home Page (Hero, Directory, Cards, About, Experience, Footer)
+   3. About Page
+   4. Education Page
+   5. Projects Page
+   6. Blog Listing
+   7. Blog Post & Malware Guide
+   8. Experience Page
+   9. Gallery, Philosophy & Playground Pages
+  10. My Life Right Now, Recommendations & What I Use Pages
+   ========================================================================== */
+
 /* Global Styles */
 :root {
     --bg: #000;
@@ -3258,7 +3272,6 @@ body.malware-page {
     }
 }
 
-/* Philosophy Page */
 /* Philosophy Page */
 .philosophy-header {
     width: 100%;

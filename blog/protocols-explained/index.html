@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Protocols Explained</title>
+    <title>Networking Protocols Explained: The Language Behind the Internet</title>
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/main.css">
@@ -21,14 +21,13 @@
     <article class="post-wrapper">
         <div class="post-meta">
             <span>november 18, 2026</span>
-            <span>7 min read</span>
+            <span>13 min read</span>
         </div>
 
-        <h1 class="post-title">protocols explained</h1>
+        <h1 class="post-title">networking protocols explained: the language behind the internet</h1>
 
         <p class="post-intro">
-            if networks are the roads, protocols are the rules of the road. they define how devices open a session,
-            format messages, recover from lost packets, and keep conversations private.
+            A beginner-friendly guide to essential networking protocols, how they work, where they are used, and their importance in cybersecurity.
         </p>
 
         <div class="post-content">
@@ -37,89 +36,475 @@
                 <figcaption>TCP confirms both sides are ready before sending data; UDP sends datagrams immediately with minimal overhead.</figcaption>
             </figure>
 
-            <h2>1. why protocols are layered</h2>
-            <p>
-                rather than building one monolithic standard, the internet stacks focused protocols in layers (commonly
-                taught via the <strong>TCP/IP</strong> or <strong>OSI</strong> model). IP handles addressing across
-                networks, TCP or UDP handles transport between ports, and application protocols (HTTP, DNS, SSH) define
-                what the data actually means.
-            </p>
-
-            <h2>2. tcp vs. udp</h2>
-            <p>
-                almost all internet traffic rides on one of two transport protocols, each making a different tradeoff:
-            </p>
+            <p>Imagine two people trying to communicate without speaking the same language. They wouldn't understand each other, no matter how advanced their technology was.</p>
+            <p>Computer networks face the same problem.</p>
+            <p>When devices communicate, they need a common set of rules that define how information is formatted, transmitted, received, and interpreted. These rules are known as <strong>network protocols</strong>.</p>
+            <p>Every time you open a website, send an email, transfer a file, or connect to a Wi-Fi network, multiple protocols work together behind the scenes.</p>
+            <p>Understanding these protocols is essential for anyone entering networking, ethical hacking, penetration testing, or cybersecurity.</p>
+            <p>Let's explore the protocols that power modern communication.</p>
+            <h2>1. HTTP (Hypertext Transfer Protocol)</h2>
+            <p>HTTP is the foundation of communication between web browsers and web servers.</p>
+            <p>Whenever you visit a website, your browser sends an HTTP request to a server, and the server responds with the requested information.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Loading websites</li>
+                <li>Submitting web forms</li>
+                <li>Communicating with web applications</li>
+                <li>Accessing REST APIs</li>
+            </ul>
+            <p><strong>Common methods:</strong> GET, POST, PUT, PATCH, DELETE.</p>
+            <p><strong>Default port:</strong> TCP 80.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>HTTP traffic is not encrypted by default. Information transmitted over plain HTTP can potentially be intercepted or modified by someone positioned to observe the traffic.</p>
+            <p>Security testers examine HTTP requests and responses to identify vulnerabilities such as SQL Injection, Cross-Site Scripting (XSS), and broken access controls.</p>
+            <h2>2. HTTPS (Hypertext Transfer Protocol Secure)</h2>
+            <p>HTTPS is the secure version of HTTP.</p>
+            <p>It uses TLS (Transport Layer Security) to encrypt communication between a client and a server.</p>
+            <p>When you see the padlock symbol in your browser, it generally means the connection uses HTTPS.</p>
+            <p><strong>How does it work?</strong></p>
+            <ol>
+                <li>Your browser connects to the website.</li>
+                <li>The server presents its digital certificate.</li>
+                <li>The browser verifies the certificate and establishes secure session keys through the TLS handshake.</li>
+                <li>HTTP communication continues inside the encrypted connection.</li>
+            </ol>
+            <p><strong>Default port:</strong> TCP 443.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>HTTPS protects data confidentiality and integrity during transmission and helps authenticate the server.</p>
+            <p>However, HTTPS does not automatically mean a website is trustworthy or free from vulnerabilities. Phishing websites and malicious services can also use valid TLS certificates.</p>
+            <h2>3. FTP (File Transfer Protocol)</h2>
+            <p>FTP is a protocol used to transfer files between a client and a server.</p>
+            <p>It allows users to upload, download, rename, and manage files on a remote system.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Website file management</li>
+                <li>Transferring files between systems</li>
+                <li>Sharing files within an organisation</li>
+            </ul>
+            <p><strong>Default ports:</strong> TCP 21 for control and traditionally TCP 20 for active-mode data connections.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Traditional FTP does not encrypt credentials or transferred data.</p>
+            <p>This means usernames, passwords, and files can be exposed if traffic is intercepted.</p>
+            <p>For secure file transfers, alternatives such as SFTP or FTPS are preferred.</p>
+            <h2>4. SFTP (SSH File Transfer Protocol)</h2>
+            <p>SFTP is a secure file transfer protocol that operates over SSH.</p>
+            <p>Unlike traditional FTP, SFTP encrypts both authentication information and transferred files.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Secure file uploads and downloads</li>
+                <li>Remote server administration workflows</li>
+                <li>Automated file transfers</li>
+                <li>Managing files on Linux servers</li>
+            </ul>
+            <p><strong>Default port:</strong> TCP 22.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>SFTP provides a more secure way to transfer files over untrusted networks.</p>
+            <p>Security administrators should still enforce strong authentication, restrict account permissions, and monitor file access.</p>
+            <p>Remember: SFTP and FTPS are different protocols. SFTP operates over SSH, while FTPS adds TLS protection to FTP.</p>
+            <h2>5. SSH (Secure Shell)</h2>
+            <p>SSH is a cryptographic network protocol used to securely access and manage remote systems.</p>
+            <p>It is especially popular among Linux administrators, system engineers, and cybersecurity professionals.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Remote Linux administration</li>
+                <li>Secure command-line access</li>
+                <li>Remote server management</li>
+                <li>Secure tunnelling and port forwarding</li>
+                <li>Secure file transfers through related tools</li>
+            </ul>
+            <p><strong>Default port:</strong> TCP 22.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>SSH is essential for managing remote infrastructure securely.</p>
+            <p>However, exposed SSH services can become targets for password guessing, brute-force attempts, and exploitation of outdated implementations.</p>
+            <p>Best practices include using SSH keys, disabling unnecessary password authentication, restricting access, and keeping software updated.</p>
+            <h2>6. DNS (Domain Name System)</h2>
+            <p>DNS translates human-readable domain names into information such as IP addresses.</p>
+            <p>Without DNS, accessing websites would often require remembering numerical IP addresses.</p>
+            <p>For example, when you enter <code>example.com</code>, your device uses DNS to find the destination's IP address.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Domain name resolution</li>
+                <li>Finding mail servers</li>
+                <li>Discovering service records</li>
+                <li>Supporting internet and internal network communication</li>
+            </ul>
+            <p><strong>Common port:</strong> UDP 53 for traditional queries; TCP 53 is also used, including for zone transfers and responses requiring TCP.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>DNS is frequently involved in reconnaissance and network-based attacks.</p>
+            <p>Common threats include:</p>
+            <ul>
+                <li>DNS Spoofing</li>
+                <li>DNS Cache Poisoning</li>
+                <li>DNS Tunnelling</li>
+                <li>DNS Hijacking</li>
+            </ul>
+            <p>Security teams monitor DNS traffic to identify suspicious domains, unusual queries, and potential malware communication.</p>
+            <h2>7. DHCP (Dynamic Host Configuration Protocol)</h2>
+            <p>DHCP automatically assigns network configuration to devices when they join a network.</p>
+            <p>Instead of manually configuring an IP address on every device, DHCP allows a server to provide the required settings.</p>
+            <p>These may include:</p>
+            <ul>
+                <li>IP address</li>
+                <li>Subnet mask</li>
+                <li>Default gateway</li>
+                <li>DNS server addresses</li>
+                <li>Lease duration</li>
+            </ul>
+            <p><strong>Default ports:</strong> UDP 67 for servers and UDP 68 for clients in IPv4 DHCP.</p>
+            <h3>The DHCP DORA Process</h3>
+            <p>DHCP commonly uses a four-step process known as DORA:</p>
+            <ol>
+                <li><strong>Discover</strong> — The client searches for available DHCP servers.</li>
+                <li><strong>Offer</strong> — A server offers an IP address and configuration.</li>
+                <li><strong>Request</strong> — The client requests the offered configuration.</li>
+                <li><strong>Acknowledge</strong> — The server confirms the assignment.</li>
+            </ol>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>A rogue DHCP server can provide incorrect network settings and potentially redirect traffic through an attacker-controlled gateway or DNS server.</p>
+            <p>DHCP starvation attacks attempt to exhaust the available address pool by sending numerous DHCP requests.</p>
+            <h2>8. TCP (Transmission Control Protocol)</h2>
+            <p>TCP is a connection-oriented transport protocol that provides reliable and ordered data delivery.</p>
+            <p>Before transferring application data, TCP normally establishes a connection through the three-way handshake.</p>
+            <p><strong>Common characteristics:</strong></p>
+            <ul>
+                <li>Connection-oriented communication</li>
+                <li>Reliable data delivery</li>
+                <li>Sequence numbers</li>
+                <li>Acknowledgments</li>
+                <li>Retransmission of lost data</li>
+                <li>Flow and congestion control</li>
+            </ul>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Web browsing</li>
+                <li>Email communication</li>
+                <li>SSH</li>
+                <li>FTP</li>
+                <li>File transfers</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Understanding TCP is essential for packet analysis, network scanning, and investigating connection-based attacks.</p>
+            <p>SYN Flood attacks specifically exploit the TCP connection establishment process.</p>
+            <h2>9. UDP (User Datagram Protocol)</h2>
+            <p>UDP is a connectionless transport protocol designed for lightweight communication.</p>
+            <p>Unlike TCP, it does not establish a connection before sending data or guarantee delivery and ordering.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Online gaming</li>
+                <li>Voice and video calls</li>
+                <li>DNS queries</li>
+                <li>DHCP</li>
+                <li>Real-time streaming</li>
+            </ul>
+            <p><strong>Default port:</strong> No single default port. UDP services use different port numbers.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>UDP scanning can help identify exposed services that TCP scanning might not reveal.</p>
+            <p>UDP is also involved in amplification attacks, where attackers abuse certain publicly accessible services to send much larger amounts of traffic towards a victim.</p>
+            <h2>10. ICMP (Internet Control Message Protocol)</h2>
+            <p>ICMP is used by network devices to communicate diagnostic information and report network errors.</p>
+            <p>It helps identify connectivity problems and understand how packets travel through a network.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Ping</li>
+                <li>Traceroute</li>
+                <li>Destination unreachable messages</li>
+                <li>Time exceeded messages</li>
+            </ul>
+            <p><strong>Protocol number:</strong> IP protocol 1 in IPv4. ICMPv6 uses IPv6 Next Header value 58.</p>
+            <p>ICMP does not use TCP or UDP port numbers.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>ICMP can assist attackers and security professionals during network reconnaissance.</p>
+            <p>ICMP sweeps can identify active hosts, while unusual ICMP traffic may indicate tunnelling or other suspicious activity.</p>
+            <h2>11. ARP (Address Resolution Protocol)</h2>
+            <p>ARP helps devices discover the MAC address associated with an IPv4 address on a local network.</p>
+            <p>For example, when your computer wants to communicate with another device on the same LAN, it needs the destination's MAC address to construct the Ethernet frame.</p>
+            <p><strong>How does ARP work?</strong></p>
+            <ol>
+                <li>The device checks its ARP cache.</li>
+                <li>If the mapping is unavailable, it broadcasts an ARP Request.</li>
+                <li>The device with the matching IP address responds with an ARP Reply.</li>
+                <li>The sender stores the IP-to-MAC mapping in its ARP cache.</li>
+            </ol>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>ARP does not provide built-in authentication.</p>
+            <p>This makes networks vulnerable to ARP Spoofing or ARP Poisoning, where an attacker sends forged ARP messages to manipulate IP-to-MAC mappings.</p>
+            <p>This technique can be used in Man-in-the-Middle attacks on vulnerable local networks.</p>
+            <h2>12. ICMPv6 and NDP (Neighbor Discovery Protocol)</h2>
+            <p>IPv6 networks use Neighbor Discovery Protocol (NDP) instead of ARP for discovering neighbouring devices and routers.</p>
+            <p>NDP operates using ICMPv6 messages.</p>
+            <p><strong>Common functions:</strong></p>
+            <ul>
+                <li>Router Discovery</li>
+                <li>Neighbor Discovery</li>
+                <li>Address resolution</li>
+                <li>Duplicate Address Detection</li>
+                <li>Neighbor reachability detection</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Misconfigured IPv6 networks can introduce security risks even when an organisation primarily uses IPv4.</p>
+            <p>Attackers may abuse rogue router advertisements or other NDP weaknesses to manipulate local network communication.</p>
+            <h2>13. SMTP (Simple Mail Transfer Protocol)</h2>
+            <p>SMTP is used to send and relay email messages between mail clients and mail servers.</p>
+            <p>Whenever you send an email, SMTP is involved in delivering it to the appropriate mail infrastructure.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Sending emails</li>
+                <li>Relaying messages between mail servers</li>
+                <li>Automated email notifications</li>
+            </ul>
+            <p><strong>Common ports:</strong></p>
+            <ul>
+                <li>TCP 25 — Server-to-server mail transfer</li>
+                <li>TCP 587 — Message submission</li>
+                <li>TCP 465 — SMTP submission over implicit TLS</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Email is one of the most common attack vectors.</p>
+            <p>Attackers exploit weak email security configurations, spoof sender identities, and distribute phishing messages.</p>
+            <p>Security mechanisms such as SPF, DKIM, and DMARC help organisations reduce email spoofing and improve email authentication.</p>
+            <h2>14. POP3 (Post Office Protocol Version 3)</h2>
+            <p>POP3 is an email retrieval protocol that allows clients to download messages from a mail server.</p>
+            <p>Traditionally, it downloads messages to the local device, although modern clients can support different storage behaviours.</p>
+            <p><strong>Common ports:</strong></p>
+            <ul>
+                <li>TCP 110 — POP3</li>
+                <li>TCP 995 — POP3 over TLS</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Unencrypted POP3 can expose email credentials and message contents.</p>
+            <p>Secure configurations should use TLS and strong authentication.</p>
+            <h2>15. IMAP (Internet Message Access Protocol)</h2>
+            <p>IMAP allows users to access and manage email directly on a mail server.</p>
+            <p>Unlike traditional POP3 usage, IMAP keeps messages synchronised across multiple devices.</p>
+            <p><strong>Common ports:</strong></p>
+            <ul>
+                <li>TCP 143 — IMAP</li>
+                <li>TCP 993 — IMAP over TLS</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Compromised email accounts can expose sensitive information, reset links, business communications, and other valuable data.</p>
+            <p>Strong authentication, MFA, and secure mail server configurations are essential.</p>
+            <h2>16. SNMP (Simple Network Management Protocol)</h2>
+            <p>SNMP is used to monitor and manage network devices such as routers, switches, printers, and servers.</p>
+            <p>It allows administrators to collect information about device performance, network interfaces, and system health.</p>
+            <p><strong>Common ports:</strong></p>
+            <ul>
+                <li>UDP 161 — Queries and management requests</li>
+                <li>UDP 162 — Notifications and traps</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Poorly configured SNMP services can expose sensitive information about network devices and infrastructure.</p>
+            <p>Older SNMP versions, especially SNMPv1 and SNMPv2c, rely on community strings that are not encrypted.</p>
+            <p>SNMPv3 provides stronger security features, including authentication and encryption.</p>
+            <h2>17. NTP (Network Time Protocol)</h2>
+            <p>NTP synchronises the clocks of computers and network devices over a network.</p>
+            <p>Accurate time is essential for maintaining consistency across systems.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Synchronising server clocks</li>
+                <li>Maintaining accurate event timestamps</li>
+                <li>Supporting security log analysis</li>
+                <li>Coordinating distributed systems</li>
+            </ul>
+            <p><strong>Default port:</strong> UDP 123.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Incorrect system time can make security investigations difficult because events across different devices may appear out of order.</p>
+            <p>Misconfigured NTP servers can also be abused in reflection and amplification attacks.</p>
+            <h2>18. LDAP (Lightweight Directory Access Protocol)</h2>
+            <p>LDAP is a protocol used to access and manage directory information.</p>
+            <p>Organisations commonly use directory services to store information about users, groups, computers, and permissions.</p>
+            <p>Microsoft Active Directory supports LDAP for directory access.</p>
+            <p><strong>Common ports:</strong></p>
+            <ul>
+                <li>TCP/UDP 389 — LDAP</li>
+                <li>TCP 636 — LDAP over TLS (LDAPS)</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>LDAP is important in enterprise security because it often connects to authentication and access-management infrastructure.</p>
+            <p>Misconfigured directory permissions or exposed directory information can help attackers understand an organisation's users, groups, and systems.</p>
+            <h2>19. SMB (Server Message Block)</h2>
+            <p>SMB is a network protocol used for sharing files, printers, and other resources between devices.</p>
+            <p>It is widely used in Windows environments and enterprise networks.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>File sharing</li>
+                <li>Printer sharing</li>
+                <li>Accessing network folders</li>
+                <li>Communication with Windows file servers</li>
+            </ul>
+            <p><strong>Default port:</strong> TCP 445.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Exposed or outdated SMB services can introduce serious security risks.</p>
+            <p>SMB has been associated with vulnerabilities and attacks such as the exploitation of EternalBlue in older Windows systems.</p>
+            <p>Security administrators should patch systems, restrict unnecessary SMB exposure, and enforce appropriate authentication and access controls.</p>
+            <h2>20. RDP (Remote Desktop Protocol)</h2>
+            <p>RDP is Microsoft's protocol for remotely accessing and controlling Windows desktops and servers.</p>
+            <p>It allows users to interact with a remote computer as if they were physically sitting in front of it.</p>
+            <p><strong>Default port:</strong> TCP 3389. Modern RDP can also use UDP 3389.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Remote system administration</li>
+                <li>Technical support</li>
+                <li>Accessing office computers</li>
+                <li>Managing Windows servers</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Exposed RDP services are frequently targeted through password attacks and exploitation of vulnerable systems.</p>
+            <p>Organisations should avoid exposing RDP directly to the public internet, use MFA and network-level restrictions, and keep systems updated.</p>
+            <h2>21. TLS (Transport Layer Security)</h2>
+            <p>TLS is a cryptographic protocol that protects communication between systems.</p>
+            <p>It provides three important security properties:</p>
+            <ul>
+                <li>Confidentiality — Protects data from being read by unauthorised parties.</li>
+                <li>Integrity — Helps detect unauthorised modification of transmitted data.</li>
+                <li>Authentication — Helps verify the identity of communicating parties, commonly through digital certificates.</li>
+            </ul>
+            <p>TLS is used by HTTPS and many other secure network services.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>Secure websites</li>
+                <li>Email encryption in transit</li>
+                <li>Secure application communication</li>
+                <li>API communication</li>
+            </ul>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>Outdated TLS versions, weak cipher configurations, expired certificates, and certificate-validation problems can introduce security risks.</p>
+            <p>Understanding TLS is important when analysing encrypted traffic and assessing the security of web applications.</p>
+            <h2>22. QUIC (Quick UDP Internet Connections)</h2>
+            <p>QUIC is a modern transport protocol designed to improve the performance and security of internet communication.</p>
+            <p>It operates over UDP and integrates TLS 1.3 security into its connection establishment.</p>
+            <p>HTTP/3 uses QUIC instead of TCP as its transport.</p>
+            <p><strong>Common uses:</strong></p>
+            <ul>
+                <li>HTTP/3 communication</li>
+                <li>Modern web browsing</li>
+                <li>Low-latency connections</li>
+                <li>Improved connection handling on changing networks</li>
+            </ul>
+            <p><strong>Default port:</strong> UDP 443 for HTTP/3 in common deployments.</p>
+            <p><strong>Cybersecurity perspective:</strong></p>
+            <p>QUIC encrypts much of its transport information, which can make traditional network traffic inspection more challenging.</p>
+            <p>Security teams need monitoring tools that understand modern encrypted protocols to investigate network activity effectively.</p>
+            <h2>Quick Reference: Common Network Ports</h2>
+            <p>Knowing common ports is an important part of networking and penetration testing.</p>
             <table>
                 <thead>
                     <tr>
-                        <th>feature</th>
-                        <th>TCP</th>
-                        <th>UDP</th>
+                        <th>Protocol</th>
+                        <th>Port</th>
+                        <th>Transport</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>connection</td>
-                        <td>connection-oriented (3-way handshake)</td>
-                        <td>connectionless</td>
+                        <td>HTTP</td>
+                        <td>80</td>
+                        <td>TCP</td>
                     </tr>
                     <tr>
-                        <td>reliability</td>
-                        <td>guarantees order &amp; retransmits lost packets</td>
-                        <td>best-effort; dropped packets stay dropped</td>
+                        <td>HTTPS</td>
+                        <td>443</td>
+                        <td>TCP</td>
                     </tr>
                     <tr>
-                        <td>overhead</td>
-                        <td>higher (headers, ACKs, flow control)</td>
-                        <td>minimal (8-byte header)</td>
+                        <td>FTP</td>
+                        <td>20, 21</td>
+                        <td>TCP</td>
                     </tr>
                     <tr>
-                        <td>best for</td>
-                        <td>HTTP/HTTPS, SSH, email, file transfer</td>
-                        <td>DNS queries, video calls, online gaming</td>
+                        <td>SFTP / SSH</td>
+                        <td>22</td>
+                        <td>TCP</td>
+                    </tr>
+                    <tr>
+                        <td>DNS</td>
+                        <td>53</td>
+                        <td>UDP / TCP</td>
+                    </tr>
+                    <tr>
+                        <td>DHCP</td>
+                        <td>67, 68</td>
+                        <td>UDP</td>
+                    </tr>
+                    <tr>
+                        <td>SMTP</td>
+                        <td>25, 465, 587</td>
+                        <td>TCP</td>
+                    </tr>
+                    <tr>
+                        <td>POP3</td>
+                        <td>110, 995</td>
+                        <td>TCP</td>
+                    </tr>
+                    <tr>
+                        <td>IMAP</td>
+                        <td>143, 993</td>
+                        <td>TCP</td>
+                    </tr>
+                    <tr>
+                        <td>SNMP</td>
+                        <td>161, 162</td>
+                        <td>UDP</td>
+                    </tr>
+                    <tr>
+                        <td>NTP</td>
+                        <td>123</td>
+                        <td>UDP</td>
+                    </tr>
+                    <tr>
+                        <td>LDAP</td>
+                        <td>389</td>
+                        <td>TCP / UDP</td>
+                    </tr>
+                    <tr>
+                        <td>LDAPS</td>
+                        <td>636</td>
+                        <td>TCP</td>
+                    </tr>
+                    <tr>
+                        <td>SMB</td>
+                        <td>445</td>
+                        <td>TCP</td>
+                    </tr>
+                    <tr>
+                        <td>RDP</td>
+                        <td>3389</td>
+                        <td>TCP / UDP</td>
                     </tr>
                 </tbody>
             </table>
-
-            <h3>the tcp three-way handshake</h3>
-            <p>
-                before sending application data, TCP establishes a reliable session in three steps:
-            </p>
-            <ol>
-                <li><strong>SYN</strong> — client asks to open a connection with an initial sequence number.</li>
-                <li><strong>SYN-ACK</strong> — server acknowledges the request and sends its own sequence number.</li>
-                <li><strong>ACK</strong> — client confirms, and the bidirectional stream is open.</li>
-            </ol>
-
-            <blockquote>
-                every protocol trades something off—usually speed, reliability, or security.
-            </blockquote>
-
-            <h2>3. core application protocols</h2>
-            <ul>
-                <li><strong>DNS (port 53)</strong> — resolves human-readable domain names into IP addresses. classic DNS is plaintext, while DoH/DoT encrypts lookups.</li>
-                <li><strong>HTTP (port 80)</strong> — the request/response protocol of the web (methods like <code>GET</code>, <code>POST</code>, headers, and <a href="/blog/http-status-codes/">status codes</a>).</li>
-                <li><strong>HTTPS (port 443)</strong> — HTTP wrapped inside <strong>TLS</strong>, encrypting traffic and verifying server identity via certificates.</li>
-                <li><strong>SSH (port 22)</strong> — encrypted remote shell and file transfer (<code>scp</code>/<code>sftp</code>), replacing insecure plaintext Telnet and FTP.</li>
-                <li><strong>DHCP (ports 67/68)</strong> — automatically assigns IP addresses, subnet masks, and DNS servers when a device joins a network.</li>
-                <li><strong>SMTP / IMAP (ports 25, 587, 993)</strong> — sending and retrieving email across mail servers.</li>
-            </ul>
-
-            <h2>4. why encryption matters</h2>
-            <p>
-                plaintext protocols like HTTP, Telnet, and unencrypted FTP send credentials, cookies, and payloads in
-                readable text. anyone on the same Wi-Fi network or sitting on an intermediate router can capture them
-                with a packet sniffer like Wireshark or <code>tcpdump</code>.
-            </p>
-            <p>
-                <strong>TLS (Transport Layer Security)</strong> solves three problems at once: it encrypts the stream
-                (confidentiality), detects tampering (integrity), and proves you are talking to the real domain via
-                digital certificates (authentication).
-            </p>
-            <p>
-                next up: explore <a href="/blog/http-status-codes/">HTTP status codes</a> to see how web servers
-                communicate success, redirects, client mistakes, and server failures.
-            </p>
+            <p><em>Note: Ports shown are common defaults. Services can be configured to use different ports.</em></p>
+            <h2>How to Explore These Protocols in Practice</h2>
+            <p>Reading about protocols is useful, but observing them in action is where the real learning begins.</p>
+            <p>Here are some tools you can use in an authorised lab environment:</p>
+            <p><strong>1. Wireshark</strong></p>
+            <p>Capture and inspect network packets. Identify DNS queries, TCP handshakes, HTTP requests, and other protocol activity.</p>
+            <p><strong>2. Nmap</strong></p>
+            <p>Discover hosts, scan ports, identify services, and investigate network exposure.</p>
+            <p><strong>3. Netcat</strong></p>
+            <p>Establish simple TCP or UDP connections and experiment with client-server communication.</p>
+            <p><strong>4. Linux Terminal</strong></p>
+            <p>Try commands such as:</p>
+            <pre><code>ping example.com</code></pre>
+            <p>Test network reachability.</p>
+            <pre><code>nslookup example.com</code></pre>
+            <p>Perform a DNS lookup.</p>
+            <pre><code>dig example.com</code></pre>
+            <p>Retrieve detailed DNS information.</p>
+            <pre><code>traceroute example.com</code></pre>
+            <p>Observe the network path towards a destination. On some systems, use <code>tracepath</code> or <code>tracert</code> instead.</p>
+            <pre><code>ss -tuln</code></pre>
+            <p>View listening TCP and UDP sockets.</p>
+            <pre><code>nmap -sV 127.0.0.1</code></pre>
+            <p>Identify services running on your own local machine.</p>
+            <p>Only scan systems and networks you own or have explicit permission to test.</p>
+            <h2>Conclusion</h2>
+            <p>Network protocols are the rules that make digital communication possible.</p>
+            <p>From HTTP and HTTPS powering websites to DNS resolving domain names, DHCP assigning IP addresses, SSH providing secure remote access, and TCP ensuring reliable delivery, every protocol has a specific responsibility.</p>
+            <p>For cybersecurity professionals, understanding these protocols means understanding how systems behave, where weaknesses can appear, and how suspicious activity can be identified.</p>
+            <p>You don't need to memorise every protocol overnight. Start with the fundamentals, observe them through practical tools, and gradually understand how they work together.</p>
+            <p>Because when you understand the language of networks, you are one step closer to understanding the language of cybersecurity.</p>
+            <h2><strong>Secure Today. Safe Tomorrow.</strong></h2>
         </div>
 
         <div class="post-footer">
@@ -127,7 +512,6 @@
                 <span>#protocols</span>
                 <span>#networking</span>
                 <span>#cybersecurity</span>
-                <span>#encryption</span>
             </div>
         </div>
     </article>

@@ -1,3 +1,13 @@
+/* ==========================================================================
+   Main Site Script
+   1. Theme Toggle (Global)
+   2. Hover Preview & Social Links (Home)
+   3. Home Page Enhancements (Scroll Reveal)
+   4. Blog Search & Tag Filter
+   5. Post Footer Tags & Responsive Tables
+   6. About Photo Toggle
+   ========================================================================== */
+
 // =========================
 // THEME TOGGLE (GLOBAL)
 // =========================
